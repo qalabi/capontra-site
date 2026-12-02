@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://qalabi.github.io/capontra-site/sitemap.xml
