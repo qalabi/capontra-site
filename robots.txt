@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://alam-alden.github.io/capontra-site/sitemap.xml
