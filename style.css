@@ -111,3 +111,7 @@ button.link:disabled{text-decoration:none;background:transparent}
 .install span{flex:1}
 [hidden]{display:none!important}
 @media(max-width:600px){.page{padding:32px 16px 48px}.stats{gap:8px}.stats div{padding:12px}.stats b{font-size:22px}}
+
+/* capontra: waitlist card + homepage demo video (additive) */
+.card{display:flex;flex-direction:column;gap:12px;padding:20px;background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
+.demo{display:block;width:100%;max-width:300px;aspect-ratio:9/16;margin:0 auto 8px;border-radius:16px;border:1px solid var(--line-2);background:#0b1f4d}
