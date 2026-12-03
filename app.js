@@ -4,16 +4,18 @@
   'use strict';
   var app = document.getElementById('app');
   var nav = document.getElementById('nav');
+  var VID = D.video || { src: 'demo.mp4', poster: 'poster.jpg' };
   var S = {
     home: { role: 'investor' },
     reg: { role: 'entrepreneur', name: '', step: 1, agree: false, doc: 'id', docDone: false, selfie: false, cr: false, idNo: '', submitted: false },
     proj: { sector: 'all', q: '', open: null, saved: [], intro: [] },
     feed: { filter: 'all', liked: [], openC: [], expanded: [], contact: [], shared: [], reported: [], drafts: {}, extra: {}, mine: [], post: '' },
     chat: { id: 1, consent: {}, msgs: {}, draft: '' },
+    wl: { email: '', name: '', status: '', hp: '', t0: 0 },
     reports: [], modal: null
   };
   var REASONS = ['محتوى مزعج أو إعلاني', 'احتيال أو انتحال صفة', 'محتوى مسيء', 'معلومات مضللة', 'سبب آخر'];
-  var routes = [['/', 'الرئيسية'], ['/register', 'التسجيل'], ['/projects', 'المشاريع'], ['/forum', 'المنتدى'], ['/chat', 'المحادثات'], ['/plan', 'الخطة']];
+  var routes = [['/', 'الرئيسية'], ['/register', 'التسجيل'], ['/projects', 'المشاريع'], ['/forum', 'المنتدى'], ['/chat', 'المحادثات'], ['/problems', 'المشاكل'], ['/plan', 'الخطة'], ['/waitlist', 'قائمة الانتظار']];
 
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function has(a, x) { return a.indexOf(x) !== -1; }
@@ -45,6 +47,7 @@
   function home() {
     var info = D.roleInfo[S.home.role];
     return '<div class="stats"><div><b>6</b><span>مشاريع نموذجية</span></div><div><b>4</b><span>أنواع حسابات</span></div><div><b>12+</b><span>لغة (مرحلة لاحقة)</span></div></div>' +
+      group('شاهد', 'شرح قصير للمنصة', '<video class="demo" src="' + esc(VID.src) + '" poster="' + esc(VID.poster) + '" muted autoplay loop playsinline controls preload="metadata" aria-label="فيديو يشرح كابونترا"></video><p class="muted">الفيديو بدون صوت، ومدته أقل من دقيقة.</p>') +
       group('ابدأ', 'من أنت على المنصة؟', chips(D.roles, S.home.role, 'home-role') +
         '<div class="panel"><h3>' + esc(info.title) + '</h3><p>' + esc(info.text) + '</p>' + ol(info.steps) + '<a class="btn" href="#/register">ابدأ التسجيل</a></div>') +
       group('لماذا', 'كل الأطراف في مكان واحد', '<div class="grid">' + [
@@ -98,7 +101,7 @@
   function forum() {
     var f = S.feed;
     var opts = [{ value: 'all', label: 'الكل' }].concat(D.forumSections.map(function (x) { return { value: x.name, label: x.name }; }));
-    var mine = f.mine.map(function (m) { return { id: m.id, name: 'أنت', role: 'عضو موثق', place: 'مصر', time: 'الآن', section: m.section, text: m.text, likes: 0, comments: [] }; });
+    var mine = f.mine.map(function (m) { return { id: m.id, name: 'أنت', role: 'عضو موثق', place: 'غير محدد', time: 'الآن', section: m.section, text: m.text, likes: 0, comments: [] }; });
     var all = mine.concat(D.feedPosts).filter(function (p) { return f.filter === 'all' || p.section === f.filter; });
     var posts = all.map(function (p) {
       var comments = p.comments.concat(f.extra[p.id] || []);
@@ -153,7 +156,34 @@
       projReviews(num).map(function (r) { return '<div class="rev"><span>' + nameBtn(r.who) + ' · <bdi>' + memberId(r.who) + '</bdi> · ' + r.date + '</span><span>' + r.score + ' من 5 · ' + esc(r.note) + '</span></div>'; }).join('') + '</div>';
   }
 
-  var views = { '/': home, '/register': register, '/projects': projects, '/forum': forum, '/chat': chat, '/plan': plan };
+  function waitlist() {
+    var w = S.wl;
+    if (!w.t0) w.t0 = Date.now();
+    var ready = Date.now() - w.t0 > 4000;
+    if (!ready) setTimeout(function () { if (path() === '/waitlist') render(); }, 4200);
+    if (w.status === 'done') return '<section class="card"><h2>سجّلناك في قائمة الانتظار</h2><p>شكرًا لك. هنكتبلك مرة واحدة لما التسجيل يفتح. ده مش شراء، ومفيش أي حاجة شغالة للجمهور لسه، ومفيش فلوس بتتحرك على الموقع.</p><p class="muted">لو عايز نشيل بريدك في أي وقت، رد على أي رسالة مننا بكلمة «شيلوا بريدي» وبنشيله.</p></section>';
+    return '<section class="card"><h2>انضم إلى قائمة الانتظار</h2>' +
+      '<p>كابونترا فكرة في بدايتها: مكان يلتقي فيه المستثمرين وأصحاب المشاريع. لسه عرض تجريبي، ومش بيتعامل مع أي فلوس. سيب إيميلك ونكتبلك أول ما التسجيل يفتح.</p>' +
+      '<p class="muted">الانضمام مش شراء، ومفيش أي حاجة شغالة للجمهور لسه. بنحتفظ بالبريد عشان نكتبلك مرة واحدة، ولو عايز نشيله رد على أي رسالة مننا وبنشيله.</p>' +
+      '<label class="field"><span class="label">بريدك الإلكتروني</span><input type="text" dir="ltr" inputmode="email" autocomplete="email" data-key="wl.email" value="' + esc(w.email) + '"></label>' +
+      '<div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden" aria-hidden="true"><label>لا تملأ هذا الحقل<input type="text" tabindex="-1" autocomplete="off" data-key="wl.hp" value="' + esc(w.hp || '') + '"></label></div>' +
+      (w.status === 'error' ? '<p class="muted" role="alert">تعذّر الإرسال. تأكد من البريد وحاول مرة أخرى.</p>' : '') +
+      '<div class="row">' + btn(w.status === 'sending' ? 'جارٍ الإرسال...' : (ready ? 'انضم إلى القائمة' : 'لحظة...'), 'wl-send', { primary: true, disabled: w.status === 'sending' || !ready }) + '</div></section>';
+  }
+
+  var PROB = [{"label": "المستثمرون", "title": "ما الذي يتعبهم فعلًا", "items": [["قلة المشاريع الجيدة، وصعوبة الوصول إليها", "تقرير عن الملاك المستثمرين في الأسواق الناشئة يذكر ضعف تدفق الصفقات وتكلفة الاستثمار العالية وفجوات المعرفة. المصدر يغطي الأسواق الناشئة في أفريقيا وآسيا وأمريكا اللاتينية، وهذا أقرب ما وجدته لمصدر عالمي في هذا الموضوع.", "part", "مكان واحد فيه مشاريع بصفحة واضحة (المبلغ، الاستخدام، الفريق) وحسابات موثقة.", "لا نضمن جودة أي مشروع ولا نعد بعدد معين من المشاريع.", [["DGGF: angel investing in emerging markets", "https://triplejump.eu/wp-content/uploads/2025/12/DGGF-EM-Angel-Report-Updated.pdf"]]], ["الفحص النافي للجهالة يأخذ وقتًا", "الفحص (الإدارة والسوق ونموذج العمل) قد يأخذ أسابيع إلى شهور، بحسب دليل جامعة ديوك عن شبكات الملاك. القواعد القانونية للفحص تختلف من بلد إلى آخر.", "part", "نراجع هوية الحساب ونعرض ما رُفع من مستندات في مكان واحد.", "لا نقوم بالفحص القانوني أو المالي. هذا عمل محامٍ ومحاسب مرخصين. قد نربطك بهم لاحقًا.", [["Duke Fuqua: angel networks in emerging markets", "https://case.fuqua.duke.edu/wp-content/uploads/2025/03/Angel-Networks-in-Emerging-Markets-Guide_Final.pdf"]]], ["الاحتيال والمنصات المزيفة", "في 2024 كان الاحتيال الاستثماري أكثر الجرائم الإلكترونية كلفة في تقرير مكتب التحقيقات الأمريكي: نحو 6.6 مليار دولار من إجمالي 16.6 مليار. هذه شكاوى أمريكية، لكنها أكبر بيانات عامة متاحة. لم أجد رقمًا عالميًا موحدًا.", "part", "حسابات موثقة، وزر إبلاغ، ورسالة واضحة أن الاتفاق المالي يتم خارج المنصة.", "التوثيق ليس ضمانًا. لا نستطيع منع كل محاولة احتيال. تحقق دائمًا من الجهة في قائمة تحذيرات الجهة الرقابية في بلدها قبل أي تحويل.", [["FBI IC3: 2024 Internet Crime Report (US)", "https://www.fbi.gov/news/press-releases/fbi-releases-annual-internet-crime-report"], ["Cybersecurity Dive: investment fraud losses 2024", "https://www.cybersecuritydive.com/news/fbi-internet-crime-bec-scams-investment-fraud-losses/746181/"]]], ["الخروج وتحويل الاستثمار إلى سيولة", "محدودية فرص الخروج وطول المدة قبل استرداد الأموال من التحديات المتكررة للملاك المستثمرين في الأسواق الناشئة.", "no", "", "لا نقدر على هذه. هي مشكلة سوق وليست مشكلة منصة تعارف. لن نعد بحلها.", [["DGGF: angel investing in emerging markets", "https://triplejump.eu/wp-content/uploads/2025/12/DGGF-EM-Angel-Report-Updated.pdf"]]], ["الترخيص: من يحق له تسهيل جمع الأموال", "في نظامين قرأتهما: في الاتحاد الأوروبي لا يقدم خدمات التمويل الجماعي إلا كيان مؤسس في الاتحاد ومرخص، وفي أمريكا يجب أن تسجل بوابة التمويل لدى هيئة الأوراق المالية. أي أن الواجب يتبع الشركة التي تدير المنصة وأين تعمل، وليس أين يعيش المستخدمون.", "later", "نبقى منصة تعارف فقط: لا نمسك أموالًا ولا نعرض أسهمًا للجمهور.", "لو أردنا يومًا أن نكون جزءًا من التمويل نفسه سنحتاج ترخيصًا أو شريكًا مرخصًا في بلد تسجيل الشركة. لم أفحص كل الدول، وقد تنظم بعضها العروض الموجهة لسكانها أيضًا. يؤكد ذلك محامٍ قبل أي خطوة.", [["EU Regulation 2020/1503", "https://eur-lex.europa.eu/eli/reg/2020/1503/oj/eng"], ["Central Bank of Ireland: crowdfunding providers", "https://www.centralbank.ie/regulation/industry-market-sectors/crowdfunding-service-providers"], ["SEC: registration of funding portals", "https://www.sec.gov/resources-small-businesses/small-business-compliance-guides/registration-funding-portals"]]]]}, {"label": "أصحاب المشاريع والعاملون", "title": "ما الذي يتعبهم فعلًا", "items": [["إيجاد من يموّل المشروع", "فجوة تمويل المشاريع الصغيرة والمتوسطة الرسمية في الاقتصادات الناشئة والنامية بلغت نحو 4 تريليونات دولار في 2023، أي نحو 72٪ من الطلب المحتمل (البنك الدولي). هذا رقم للاقتصادات الناشئة والنامية وليس للعالم كله.", "part", "صفحة مشروع واضحة أمام مستثمرين جادين في مكان واحد.", "لا نعد بتمويل. نزيد فرصة أن يراك الشخص المناسب فقط.", [["World Bank: MSME credit gap", "https://blogs.worldbank.org/en/psd/gap-financing-msmes-jobs-growth"]]], ["التأخر في الدفع أو عدم الدفع", "في مسح Remote لعام 2025 قال 85٪ من العاملين الأحرار إن فواتيرهم تأخرت أحيانًا. وفي بريطانيا قال 35٪ إنهم لم يُدفع لهم في الموعد خلال 12 شهرًا (IPSE). وفي دراسة أمريكية قديمة (2014) قال واحد من كل اثنين إنهم واجهوا صعوبة في الحصول على أجرهم.", "no", "", "لا نقدر. المنصة لا تمسك أموالًا ولا تضمن الدفع، وهذا قرار ثابت. أقصى ما يمكن لاحقًا: ربط الطرفين بجهة ضمان مرخصة طرف ثالث، وهذا غير مبني الآن.", [["Remote: late payment culture (global survey)", "https://remote.com/blog/contractor-management/reversing-late-payment-culture"], ["IPSE: late payment in the self-employed sector (UK)", "https://www.ipse.co.uk/campaigns/prompt-payment/late-payment-within-the-self-employed-sector"], ["Freelancers Union: nonpayment study (US, 2014)", "https://www.onlabor.org/wp-content/uploads/2017/05/FU_NonpaymentReport_r3.pdf"]]], ["أن يثق بك أحد وليس لك سجل سابق", "من يبدأ بلا تاريخ يصعب عليه إقناع مستثمر أو عميل، خصوصًا مع حجم الاحتيال الاستثماري المذكور أعلاه. هذا استنتاج منطقي، ولم أجد رقمًا مستقلًا يقيسه.", "part", "شارة توثيق للهوية، وصفحة مشروع منظمة، ومحادثة خاصة لا تبدأ إلا بموافقة الطرفين.", "التوثيق يثبت من أنت وليس أنك ناجح. لا نبني تقييمات للأشخاص الآن.", [["FBI IC3: 2024 Internet Crime Report (US)", "https://www.fbi.gov/news/press-releases/fbi-releases-annual-internet-crime-report"]]], ["الدفع عبر الحدود والضرائب", "دليل منظمة العمل الدولية يذكر أن العاملين عبر الإنترنت مع عملاء في دول أخرى قد يواجهون ازدواجًا ضريبيًا ومشاكل عملة واختلاف قوانين الضرائب بين الدول.", "no", "", "خارج نطاقنا. هذه مشكلة بنوك وخدمات دفع ومحاسبين. لا نقدم استشارة ضريبية.", [["ILO: exploring the gig economy", "https://www.ilo.org/sites/default/files/2025-06/ILO%20-%20Mini%20Guide_%28Digital%29_13jun.pdf"]]], ["الأوراق والوضع القانوني والحماية", "تقرير لمنظمة العمل الدولية يقول إن عمال المنصات عادة أقل تغطية بالحماية الاجتماعية، لأنهم يُصنفون غالبًا كعاملين لحسابهم.", "later", "يمكن لاحقًا عرض قوالب إرشادية بسيطة وروابط للجهات الرسمية.", "لا نقدم استشارة قانونية. هذا مكان المستشارين المرخصين (انظر القسم التالي).", [["ILO: social protection for platform workers", "https://www.ilo.org/sites/default/files/wcmsp5/groups/public/%40dgreports/%40ddg_p/documents/publication/wcms_867535.pdf"]]]]}, {"label": "المستشارون (اتجاه، غير مبني)", "title": "أشخاص يعطون نصيحة مدفوعة", "items": [["هل البحث يدعم الفكرة؟", "المصطلح نفسه غامض: مستشار، مدرب، موجّه، مستشار شركة ناشئة. وأسواق الاستشارات الجاهزة تُوصف بأنها لقاءات منفصلة تبدأ كل مرة من الصفر، والنصيحة الجيدة تحتاج معرفة بالمؤسس والمشروع.", "later", "اتجاه معقول لأن مشكلتين فوق (الفحص والأوراق) تحتاجان خبراء. القسم يعرض مستشارين موثقين بمجال محدد وسعر يتفق عليه الطرفان خارج المنصة.", "لا نمسك أتعابهم، ولا نضمن جودة نصيحتهم، ولا نبنيه قبل قرار منك وقبل مراجعة قانونية لدور المنصة.", [["Startups.com: should you hire startup consultants", "https://www.startups.com/articles/should-you-hire-startup-consultants"], ["MentorMe: mentorship programs 2026", "https://mentorme.com/blog/best-startup-mentorship-programs-2026"]]]]}, {"label": "البنوك والمؤسسات المالية", "title": "مجهّزة في الهيكل، غير مبنية", "items": [["فجوة تمويل المشاريع الصغيرة والمتوسطة", "المشاريع الصغيرة والمتوسطة تمثل أكثر من 90٪ من الشركات وحوالي 70٪ من التوظيف عالميًا (IFC). وفجوة التمويل في الاقتصادات الناشئة والنامية نحو 4 تريليونات دولار (البنك الدولي).", "later", "جاهز الآن: «بنك / مؤسسة مالية» نوع حساب موجود، وصفحة المشروع يمكن أن تكفي لاحقًا لعرض بيانات منظمة على جهة تمويل.", "غير مبني: لا طلبات تمويل، لا تقييم ائتماني، لا اتصال بأي بنك. وأي دور مستقبلي يحتاج موافقة الجهة الرقابية في بلد تسجيل الشركة، ومستشارًا قانونيًا قبل البدء.", [["World Bank: MSME credit gap", "https://blogs.worldbank.org/en/psd/gap-financing-msmes-jobs-growth"], ["IFC: MSME finance gap", "https://www.ifc.org/content/dam/ifc/doclink/latest/msme-s-factsheet-ifc-financial-institutions-group.pdf"]]]]}];
+  var LV = { part: ['نقدر نساعد جزئيًا', 'ok'], no: ['لا نقدر', 'pend'], later: ['اتجاه لاحق', 'pend'] };
+  function problems() {
+    return '<section><div><div class="label">المشاكل الحقيقية</div><h2>نبني على المشاكل وليس على الميزات</h2></div><div class="callout"><b>قاعدة هذه الصفحة</b>كل مشكلة عليها مصدر. وإن كنا لا نقدر على حلها نكتب ذلك صراحة. المصادر عالمية قدر الإمكان، وحيث الرقم لبلد أو لمجموعة دول نذكر ذلك بجانبه.</div><p class="muted">بلد تسجيل الشركة لم يُحدد بعد. هو وحده الذي يحدد الجهة الرقابية المختصة.</p></section>' +
+      PROB.map(function (g) {
+        return group(g.label, g.title, g.items.map(function (i) {
+          var lv = LV[i[2]];
+          return '<div class="item"><h3>' + esc(i[0]) + '</h3><span class="badge ' + lv[1] + '">' + lv[0] + '</span><p>' + esc(i[1]) + '</p>' + (i[3] ? '<p><b>ما نقدمه:</b> ' + esc(i[3]) + '</p>' : '') + '<p><b>ما لا نقدر عليه:</b> ' + esc(i[4]) + '</p><p class="muted">المصادر: ' + i[5].map(function (x) { return '<a href="' + x[1] + '" target="_blank" rel="noopener noreferrer"><bdi>' + esc(x[0]) + '</bdi></a>'; }).join(' · ') + '</p></div>';
+        }).join(''));
+      }).join('');
+  }
+
+  var views = { '/': home, '/register': register, '/projects': projects, '/forum': forum, '/chat': chat, '/plan': plan, '/waitlist': waitlist, '/problems': problems };
   function path() { var h = location.hash.replace(/^#/, ''); return views[h] ? h : '/'; }
 
   function render() {
@@ -172,6 +202,23 @@
 
   var ACTIONS = {
     'home-role': function (a) { S.home.role = a; },
+    'wl-send': function () {
+      var w = S.wl, em = (w.email || '').trim();
+      if ((w.hp || '').trim()) { w.status = 'error'; return; }
+      if (!w.t0 || Date.now() - w.t0 < 4000) { return; }
+      var now = Date.now(), KEY = 'capontra-wl-sends', hist = [];
+      try { hist = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { hist = []; }
+      hist = hist.filter(function (x) { return now - x < 3600000; });
+      if (hist.length >= 3) { w.status = 'error'; return; }
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { w.status = 'error'; return; }
+      hist.push(now);
+      try { localStorage.setItem(KEY, JSON.stringify(hist)); } catch (e) {}
+      w.status = 'sending';
+      fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({ access_key: 'e7067274-05b6-41ab-8166-37b385cc2ce0', subject: 'Capontra \u2014 waitlist: ' + (w.source || 'website'), from_name: 'Capontra', name: 'Capontra waitlist', email: em, message: 'Waitlist signup from the Capontra page.' }) })
+        .then(function (r) { return r.json(); })
+        .then(function (j) { w.status = j && j.success ? 'done' : 'error'; render(); })
+        .catch(function () { w.status = 'error'; render(); });
+    },
     'reg-role': function (a) { S.reg.role = a; },
     'reg-go': function (a) { S.reg.step = Number(a); if (Number(a) >= 3) S.reg.idNo = ''; },
     'reg-doc': function (a) { S.reg.doc = a; },
@@ -239,7 +286,8 @@
     var k = ev.target.getAttribute && ev.target.getAttribute('data-key');
     if (!k) return;
     var v = ev.target.value;
-    if (k === 'reg.name') S.reg.name = v;
+    if (k === 'wl.email') { S.wl.email = v; if (S.wl.status === 'error') S.wl.status = ''; }
+    else if (k === 'reg.name') S.reg.name = v;
     else if (k === 'reg.idNo') S.reg.idNo = v.replace(/[^0-9]/g, '');
     else if (k === 'proj.q') S.proj.q = v;
     else if (k === 'feed.post') S.feed.post = v;
