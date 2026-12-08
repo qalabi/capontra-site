@@ -126,7 +126,7 @@
           field('اكتب تعليقًا', 'feed.draft.' + p.id, draft) + btn('نشر التعليق', 'f-addc', { arg: p.id, compact: true, disabled: !draft.trim() }) + '</div>' : '') + '</article>';
     }).join('');
     return group('المنتدى', 'آخر المنشورات',
-      '<div class="post composer"><div class="head">' + av('أنت') + '<div class="who"><b>أنت</b><span>رقم العضوية: <bdi>' + MY_ID + '</bdi></span></div></div>' + field('شارك فكرة أو سؤالًا مع الأعضاء', 'feed.post', f.post) + btn('نشر', 'f-post', { compact: true, disabled: !f.post.trim() }) + '</div>' +
+      '<div class="post composer"><div class="head">' + av('أنت') + '<div class="who"><b>أنت</b></div></div>' + field('شارك فكرة أو سؤالًا مع الأعضاء', 'feed.post', f.post) + btn('نشر', 'f-post', { compact: true, disabled: !f.post.trim() }) + '</div>' +
       chips(opts, f.filter, 'f-filter') + posts + callout('الإشراف', 'المحتوى العام يُراقب بفلترة آلية وبلاغات المستخدمين ويراجعه مشرفون. المنشورات والأسماء هنا أمثلة.'));
   }
 
@@ -266,7 +266,8 @@
   function render() {
     var p = path();
     var st = S.reg.step > 3 ? 'قيد المراجعة' : 'غير موثق';
-    document.getElementById('acct').innerHTML = '<span class="av sm" aria-hidden="true">أ</span><span><b>حسابك</b> · رقم العضوية <bdi>' + MY_ID + '</bdi> (مثال)</span><span class="badge' + (S.reg.step > 3 ? ' pend' : '') + '">' + st + '</span><button type="button" class="link" data-a="profile" data-arg="أنت">حسابي</button>';
+    var sample = !(S.reg.submitted || S.reg.step > 1 || String(S.reg.name || '').trim());
+    document.getElementById('acct').innerHTML = '<span class="av sm" aria-hidden="true">أ</span><span><b>حسابك</b>' + (sample ? ' · مثال' : ' · رقم العضوية <bdi>' + MY_ID + '</bdi>') + '</span><span class="badge' + (S.reg.step > 3 ? ' pend' : '') + '">' + (sample ? 'مثال' : st) + '</span><button type="button" class="link" data-a="profile" data-arg="أنت">حسابي</button>';
     nav.innerHTML = routes.map(function (r) { return '<a href="#' + r[0] + '"' + (r[0] === p ? ' class="on" aria-current="page"' : '') + '>' + r[1] + '</a>'; }).join('');
     var focus = document.activeElement && document.activeElement.getAttribute && document.activeElement.getAttribute('data-key');
     var pos = focus ? document.activeElement.selectionStart : null;
