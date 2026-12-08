@@ -94,7 +94,7 @@
     var list = D.projects.filter(function (x) { return (p.sector === 'all' || x.sector === p.sector) && (p.q === '' || x.name.indexOf(p.q) !== -1 || x.country.indexOf(p.q) !== -1); });
     var cards = list.map(function (x) {
       var open = p.open === x.number;
-      return '<div class="panel"><div><span class="pnum">' + x.number + '.</span><b>' + esc(x.name) + '</b><div class="muted">' + esc(x.sector + ' · ' + x.country + ' · ' + x.stage) + '</div><div class="muted">صاحب المشروع: ' + nameBtn(owner(x)) + ' · رقم العضوية: <bdi>' + memberId(owner(x)) + '</bdi></div></div>' +
+      return '<div class="panel"><div><span class="pnum">' + x.number + '.</span><b>' + esc(x.name) + '</b><div class="muted">' + esc(x.sector + ' · ' + x.country + ' · ' + x.stage) + '</div><div class="muted">صاحب المشروع: ' + nameBtn(owner(x)) + '</div></div>' +
         '<p>المبلغ المطلوب: ' + x.ask.toLocaleString('en-US') + ' ألف دولار</p>' +
         (open ? '<p>' + esc(x.summary) + '</p>' + projReviewsHtml(x.number) + facts([['الإيرادات', x.revenue], ['الفريق', x.team], ['المرحلة', x.stage]]) + btn(has(p.intro, x.number) ? 'تم إرسال طلب التعارف' : 'اطلب التعارف', 'p-intro', { arg: x.number, primary: has(p.intro, x.number) }) : '') +
         '<div class="row">' + btn(open ? 'إخفاء التفاصيل' : 'التفاصيل', 'p-open', { arg: x.number, compact: true }) + btn(has(p.saved, x.number) ? 'محفوظ' : 'احفظ', 'p-save', { arg: x.number, compact: true, sel: has(p.saved, x.number) }) + rbtn('project:' + x.number, 'link') + '</div></div>';
@@ -112,7 +112,7 @@
     var posts = all.map(function (p) {
       var comments = p.comments.concat(f.extra[p.id] || []);
       var liked = has(f.liked, p.id), exp = has(f.expanded, p.id), openC = has(f.openC, p.id), draft = f.drafts[p.id] || '';
-      return '<article class="post"><div class="head">' + av(p.name) + '<div class="who">' + nameBtn(p.name) + '<span>رقم العضوية: <bdi>' + memberId(p.name) + '</bdi></span><span>' + esc(p.role + ' · ' + p.place) + '</span><span>' + esc(p.time + ' · ' + p.section) + '</span></div>' + rbtn('post:' + p.id, 'link rep') + '</div>' +
+      return '<article class="post"><div class="head">' + av(p.name) + '<div class="who">' + nameBtn(p.name) + '<span>' + esc(p.role + ' · ' + p.place) + '</span><span>' + esc(p.time + ' · ' + p.section) + '</span></div>' + rbtn('post:' + p.id, 'link rep') + '</div>' +
         '<p class="text' + (exp ? '' : ' clamp') + '">' + esc(p.text) + '</p>' +
         (p.text.length > 90 ? '<button type="button" class="link" data-a="f-exp" data-arg="' + p.id + '">' + (exp ? 'عرض أقل' : 'عرض المزيد') + '</button>' : '') +
         '<div class="counts"><span>' + (p.likes + (liked ? 1 : 0)) + ' إعجاب</span><span>' + comments.length + ' تعليقات</span></div>' +
@@ -122,7 +122,7 @@
         '<button type="button" class="' + (has(f.shared, p.id) ? 'on' : '') + '" data-a="f-share" data-arg="' + p.id + '">' + (has(f.shared, p.id) ? 'تمت المشاركة' : 'مشاركة') + '</button>' +
         '<button type="button" class="' + (has(f.contact, p.id) ? 'on' : '') + '" data-a="f-contact" data-arg="' + p.id + '">' + (has(f.contact, p.id) ? 'تم الطلب' : 'تواصل') + '</button></div>' +
         (has(f.contact, p.id) ? '<p class="muted">أُرسل طلب تواصل إلى ' + esc(p.name) + '. تُفتح المحادثة الخاصة بعد موافقة الطرفين على الإشراف.</p>' : '') +
-        (openC ? '<div class="comments">' + comments.map(function (c, ci) { return '<div class="comment">' + av(c.n, true) + '<div class="bubble">' + nameBtn(c.n) + '<span>رقم العضوية: <bdi>' + memberId(c.n) + '</bdi> · ' + esc(c.r) + '</span><p>' + esc(c.t) + '</p>' + rbtn('comment:' + p.id + ':' + ci, 'link') + '</div></div>'; }).join('') +
+        (openC ? '<div class="comments">' + comments.map(function (c, ci) { return '<div class="comment">' + av(c.n, true) + '<div class="bubble">' + nameBtn(c.n) + '<span>' + esc(c.r) + '</span><p>' + esc(c.t) + '</p>' + rbtn('comment:' + p.id + ':' + ci, 'link') + '</div></div>'; }).join('') +
           field('اكتب تعليقًا', 'feed.draft.' + p.id, draft) + btn('نشر التعليق', 'f-addc', { arg: p.id, compact: true, disabled: !draft.trim() }) + '</div>' : '') + '</article>';
     }).join('');
     return group('المنتدى', 'آخر المنشورات',
@@ -134,10 +134,10 @@
     var c = S.chat, ch = D.chats.filter(function (x) { return x.id === c.id; })[0];
     var cs = c.consent[c.id] || [false, false], both = cs[0] && cs[1];
     var body = chips(D.chats.map(function (x) { return { value: x.id, label: x.who }; }), c.id, 'c-pick') +
-      facts([['العضو الآخر', ch.who + ' · رقم العضوية ' + memberId(ch.who)], ['الموضوع', ch.about], ['موافقتك (الطرف الأول)', cs[0] ? 'تمت' : 'لم تتم'], ['موافقة الطرف الآخر', cs[1] ? 'تمت' : 'لم تتم']]) +
+      facts([['العضو الآخر', ch.who], ['الموضوع', ch.about], ['موافقتك (الطرف الأول)', cs[0] ? 'تمت' : 'لم تتم'], ['موافقة الطرف الآخر', cs[1] ? 'تمت' : 'لم تتم']]) +
       '<div class="row">' + btn(cs[0] ? 'موافقتك مسجلة' : 'أوافق على الإشراف', 'c-consent', { arg: 0, compact: true, sel: cs[0] }) + btn(cs[1] ? 'الطرف الآخر وافق' : 'محاكاة: الطرف الآخر يوافق', 'c-consent', { arg: 1, compact: true, sel: cs[1] }) + '</div>';
     if (!both) body += callout('المحادثة مغلقة', 'تفتح بعد موافقة الطرفين. تُسجل الموافقة بالوقت لحماية حق الطرفين.', true);
-    else body += '<div class="panel"><div class="msg"><div class="muted">' + nameBtn(ch.who) + ' · رقم العضوية: <bdi>' + memberId(ch.who) + '</bdi></div>' + esc(ch.first) + '<div>' + rbtn('msg:' + c.id + ':0', 'link') + '</div></div>' + (c.msgs[c.id] || []).map(function (m, i) { return '<div class="msg me">' + esc(m) + '<div>' + rbtn('msg:' + c.id + ':' + (i + 1), 'link light') + '</div></div>'; }).join('') +
+    else body += '<div class="panel"><div class="msg"><div class="muted">' + nameBtn(ch.who) + '</div>' + esc(ch.first) + '<div>' + rbtn('msg:' + c.id + ':0', 'link') + '</div></div>' + (c.msgs[c.id] || []).map(function (m, i) { return '<div class="msg me">' + esc(m) + '<div>' + rbtn('msg:' + c.id + ':' + (i + 1), 'link light') + '</div></div>'; }).join('') +
       field('رسالتك', 'chat.draft', c.draft) + btn('إرسال', 'c-send', { compact: true, disabled: !c.draft.trim() }) + '<p class="muted">الإشراف بفلترة آلية فقط. تُفتح المحادثة للمراجعة عند وجود بلاغ.</p></div>';
     return group('المحادثات الخاصة', 'موافقة الطرفين أولًا', body);
   }
@@ -159,7 +159,7 @@
   function projRating(num) { var r = projReviews(num), t = 0; r.forEach(function (x) { t += x.score; }); return (t / r.length).toFixed(1); }
   function projReviewsHtml(num) {
     return '<div class="item"><b>تقييم المشروع: ' + projRating(num) + ' من 5</b><span class="muted">تقييم للمشروع نفسه وليس للأشخاص. يظهر اسم المراجع ورقم عضويته وتاريخ المراجعة.</span>' +
-      projReviews(num).map(function (r) { return '<div class="rev"><span>' + nameBtn(r.who) + ' · <bdi>' + memberId(r.who) + '</bdi> · ' + r.date + '</span><span>' + r.score + ' من 5 · ' + esc(r.note) + '</span></div>'; }).join('') + '</div>';
+      projReviews(num).map(function (r) { return '<div class="rev"><span>' + nameBtn(r.who) + ' · ' + r.date + '</span><span>' + r.score + ' من 5 · ' + esc(r.note) + '</span></div>'; }).join('') + '</div>';
   }
 
   function waitlist() {
@@ -267,7 +267,7 @@
     var p = path();
     var st = S.reg.step > 3 ? 'قيد المراجعة' : 'غير موثق';
     var sample = !(S.reg.submitted || S.reg.step > 1 || String(S.reg.name || '').trim());
-    document.getElementById('acct').innerHTML = '<span class="av sm" aria-hidden="true">أ</span><span><b>حسابك</b>' + (sample ? ' · مثال' : ' · رقم العضوية <bdi>' + MY_ID + '</bdi>') + '</span><span class="badge' + (S.reg.step > 3 ? ' pend' : '') + '">' + (sample ? 'مثال' : st) + '</span><button type="button" class="link" data-a="profile" data-arg="أنت">حسابي</button>';
+    document.getElementById('acct').innerHTML = '<span class="av sm" aria-hidden="true">أ</span><span><b>حسابك</b>' + (sample ? ' · مثال' : '') + '</span><span class="badge' + (S.reg.step > 3 ? ' pend' : '') + '">' + (sample ? 'مثال' : st) + '</span><button type="button" class="link" data-a="profile" data-arg="أنت">حسابي</button>';
     nav.innerHTML = routes.map(function (r) { return '<a href="#' + r[0] + '"' + (r[0] === p ? ' class="on" aria-current="page"' : '') + '>' + r[1] + '</a>'; }).join('');
     var focus = document.activeElement && document.activeElement.getAttribute && document.activeElement.getAttribute('data-key');
     var pos = focus ? document.activeElement.selectionStart : null;
@@ -341,7 +341,7 @@
         ? '<h3>تم الإبلاغ</h3><p>شكرًا. سيراجع المشرفون البلاغ. (عرض تجريبي: لم يُرسل شيء.)</p><div class="row">' + btn('إغلاق', 'm-close', { primary: true }) + '</div>'
         : '<h3>سبب الإبلاغ</h3><p class="muted">اختر السبب الأقرب.</p><div class="reasons">' + REASONS.map(function (r) { return btn(r, 'm-reason', { arg: r, sel: m.reason === r }); }).join('') + '</div><div class="row">' + btn('إرسال البلاغ', 'm-send', { primary: true, disabled: !m.reason }) + btn('إلغاء', 'm-close') + '</div>';
     } else {
-      body = '<div class="head">' + av(m.name) + '<div class="who"><b>' + esc(m.name) + '</b><span>رقم العضوية: <bdi>' + memberId(m.name) + '</bdi></span><span>' + (m.name === 'أنت' ? 'حالتك: ' + (S.reg.step > 3 ? 'قيد المراجعة' : 'غير موثق') : 'عضو موثق (مثال)') + '</span>'  + '</div></div>' + '<p class="muted">ملف تجريبي ببيانات وهمية.</p><div class="row">' + (m.name === 'أنت' ? '' : rbtn('member:' + m.name, 'compact')) + btn('إغلاق', 'm-close') + '</div>';
+      body = '<div class="head">' + av(m.name) + '<div class="who"><b>' + esc(m.name) + '</b><span>' + (m.name === 'أنت' ? 'حالتك: ' + (S.reg.step > 3 ? 'قيد المراجعة' : 'غير موثق') : 'عضو موثق (مثال)') + '</span>'  + '</div></div>' + '<p class="muted">ملف تجريبي ببيانات وهمية.</p><div class="row">' + (m.name === 'أنت' ? '' : rbtn('member:' + m.name, 'compact')) + btn('إغلاق', 'm-close') + '</div>';
     }
     modal.innerHTML = '<div class="sheet" role="dialog" aria-modal="true">' + body + '</div>';
   }
