@@ -47,11 +47,11 @@
   function field(label, key, value) {
     return '<label class="field"><span class="label">' + esc(t(label)) + '</span><input type="text" data-key="' + esc(key) + '" value="' + esc(value) + '"></label>';
   }
-  function callout(title, text, warn) { return '<div class="callout' + (warn ? ' warn' : '') + '"><b>' + esc(t(title)) + '</b>' + text + '</div>'; }
+  function callout(title, text, warn) { return '<div class="callout' + (warn ? ' warn' : '') + '"><b>' + esc(t(title)) + '</b>' + t(text) + '</div>'; }
   function facts(items) { return '<div class="facts">' + items.map(function (i) { return '<div><span>' + esc(i[0]) + '</span><span>' + esc(i[1]) + '</span></div>'; }).join('') + '</div>'; }
   function ol(items) { return '<ol class="list">' + items.map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('') + '</ol>'; }
   function group(label, heading, body) { return '<section><div><div class="label">' + esc(t(label)) + '</div><h2>' + esc(t(heading)) + '</h2></div>' + body + '</section>'; }
-  function av(name, sm) { return '<span class="av' + (sm ? ' sm' : '') + '" aria-hidden="true">' + esc(name.trim().charAt(0)) + '</span>'; }
+  function av(name, sm) { return '<span class="av' + (sm ? ' sm' : '') + '" aria-hidden="true">' + esc((t(name) || name).trim().charAt(0)) + '</span>'; }
   function mid(name) { var h = 0, i; for (i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) % 900000; return 'CP-' + String(100000 + h); }
   var MY_ID = 'CP-482913';
   function memberId(name) { return name === 'أنت' ? MY_ID : mid(name); }
@@ -79,7 +79,7 @@
 
   function register() {
     var r = S.reg, labels = ['بيانات الحساب', 'توثيق الهوية (KYC)', 'الموافقة'];
-    var body = '<div class="steps">' + labels.map(function (l, i) { return '<span class="' + (i + 1 <= r.step ? 'on' : '') + '">' + (i + 1) + '. ' + l + '</span>'; }).join('') + '</div>';
+    var body = '<div class="steps">' + labels.map(function (l, i) { return '<span class="' + (i + 1 <= r.step ? 'on' : '') + '">' + (i + 1) + '. ' + t(l) + '</span>'; }).join('') + '</div>';
     if (r.step === 1) body += chips(D.roles, r.role, 'reg-role') + field('الاسم أو اسم المؤسسة', 'reg.name', r.name) + btn('التالي', 'reg-go', { arg: 2, disabled: r.name.trim().length < 2, primary: true });
     var idOk = /^[0-9]{8,14}$/.test(r.idNo);
     var ready = r.docDone && r.selfie && idOk && (r.role === 'investor' || r.cr);
@@ -97,8 +97,8 @@
     if (r.step === 3) body += '<p>المحادثات الخاصة لا تُراقب إلا بموافقة الطرفين صراحة. تُسجل الموافقة بالوقت.</p>' +
       btn(r.agree ? 'وافقت على الشروط' : 'أوافق على الشروط وسياسة الخصوصية', 'reg-agree', { sel: r.agree }) +
       '<div class="row">' + btn('رجوع', 'reg-go', { arg: 2 }) + btn('إنهاء', 'reg-go', { arg: 4, disabled: !r.agree, primary: true }) + '</div>';
-    if (r.step === 4) body += callout('تم استلام الطلب', 'شكرًا ' + esc(r.name) + '. حسابك (' + roleLabel(r.role) + ') قيد المراجعة، ورقم عضويتك ' + MY_ID + ' (مثال). هذه محاكاة ولم يُحفظ أي شيء.') + btn('ابدأ من جديد', 'reg-reset', { compact: true });
-    return group('التسجيل', r.step > 3 ? 'تم الإرسال' : 'الخطوة ' + r.step + ' من 3: ' + labels[r.step - 1], body);
+    if (r.step === 4) body += callout('تم استلام الطلب', 'شكرًا ' + esc(r.name) + t('. حسابك (') + roleLabel(r.role) + t(') قيد المراجعة، ورقم عضويتك ') + MY_ID + ' (مثال). هذه محاكاة ولم يُحفظ أي شيء.') + btn('ابدأ من جديد', 'reg-reset', { compact: true });
+    return group('التسجيل', r.step > 3 ? 'تم الإرسال' : t('الخطوة ') + r.step + t(' من 3: ') + t(labels[r.step - 1]), body);
   }
 
   var OWNERS = ['كريم عادل', 'منى الشريف', 'خالد النجار', 'أنيا شميدت', 'مايكل ترودو', 'جيمس كارتر'];
@@ -127,13 +127,13 @@
     var posts = all.map(function (p) {
       var comments = p.comments.concat(f.extra[p.id] || []);
       var liked = has(f.liked, p.id), exp = has(f.expanded, p.id), openC = has(f.openC, p.id), draft = f.drafts[p.id] || '';
-      return '<article class="post"><div class="head">' + av(p.name) + '<div class="who">' + nameBtn(p.name) + '<span>' + esc(p.role + ' · ' + p.place) + '</span><span>' + esc(p.time + ' · ' + p.section) + '</span></div>' + rbtn('post:' + p.id, 'link rep') + '</div>' +
+      return '<article class="post"><div class="head">' + av(p.name) + '<div class="who">' + nameBtn(p.name) + '<span>' + esc(t(p.role) + ' · ' + t(p.place)) + '</span><span>' + esc(t(p.time) + ' · ' + t(p.section)) + '</span></div>' + rbtn('post:' + p.id, 'link rep') + '</div>' +
         '<p class="text' + (exp ? '' : ' clamp') + '">' + esc(t(p.text)) + '</p>' +
         (p.text.length > 90 ? '<button type="button" class="link" data-a="f-exp" data-arg="' + p.id + '">' + (exp ? 'عرض أقل' : 'عرض المزيد') + '</button>' : '') +
-        '<div class="counts"><span>' + (p.likes + (liked ? 1 : 0)) + ' إعجاب</span><span>' + comments.length + ' تعليقات</span></div>' +
+        '<div class="counts"><span>' + (p.likes + (liked ? 1 : 0)) + ' ' + t('إعجاب') + '</span><span>' + comments.length + ' ' + t('تعليقات') + '</span></div>' +
         '<div class="actions">' +
         '<button type="button" class="' + (liked ? 'on' : '') + '" data-a="f-like" data-arg="' + p.id + '">' + (liked ? 'أعجبني ✓' : 'أعجبني') + '</button>' +
-        '<button type="button" data-a="f-cm" data-arg="' + p.id + '">تعليق</button>' +
+        '<button type="button" data-a="f-cm" data-arg="' + p.id + '">' + t('تعليق') + '</button>' +
         '<button type="button" class="' + (has(f.shared, p.id) ? 'on' : '') + '" data-a="f-share" data-arg="' + p.id + '">' + (has(f.shared, p.id) ? 'تمت المشاركة' : 'مشاركة') + '</button>' +
         '<button type="button" class="' + (has(f.contact, p.id) ? 'on' : '') + '" data-a="f-contact" data-arg="' + p.id + '">' + (has(f.contact, p.id) ? 'تم الطلب' : 'تواصل') + '</button></div>' +
         (has(f.contact, p.id) ? '<p class="muted">أُرسل طلب تواصل إلى ' + esc(p.name) + '. تُفتح المحادثة الخاصة بعد موافقة الطرفين على الإشراف.</p>' : '') +
@@ -159,7 +159,7 @@
 
   function plan() {
     return group('الخطة', 'النسخة الأولى (MVP)', ol(['التسجيل مع توثيق الهوية (KYC) عبر مزوّد مرخص: مستثمر، رائد أعمال، بنك، رجل أعمال.', 'عرض المشاريع مع بحث وفلاتر وطلب تعارف.', 'خلاصة منشورات بأسلوب LinkedIn: منشورات وتعليقات وإعجاب وتواصل وإبلاغ.', 'دردشة داخلية بموافقة الطرفين المسجلة.'])) +
-      group('المراحل', 'بعد النسخة الأولى', ol(['النسخة الأولى: كما فوق.', 'اللغات: أكثر من 12 لغة، واللغة حسب منطقة الزائر مع زر للتغيير.', 'أفكار تطوير: غرف بيانات آمنة للمستثمرين، تنبيهات حسب الاهتمام، تقارير للبنوك، تطبيق جوال، ولوحة إشراف وبلاغات.'])) +
+      group('المراحل', 'بعد النسخة الأولى', ol(['النسخة الأولى: كما فوق.', 'اللغات: العربية والإنجليزية، مع زر للتغيير.', 'أفكار تطوير: غرف بيانات آمنة للمستثمرين، تنبيهات حسب الاهتمام، تقارير للبنوك، تطبيق جوال، ولوحة إشراف وبلاغات.'])) +
       group('الانتشار', 'ترتيب الأسواق', ol(['أوروبا وأمريكا وكندا وأستراليا', 'آسيا', 'الخليج وباقي العالم'])) +
       callout('قبل الإطلاق الفعلي', 'الخصوصية (GDPR وغيره) والتراخيص المالية تحتاج مراجعة قانونية في كل دولة. واسم كابنترا يحتاج فحص علامة تجارية رسمي (فئات 9 و35 و36 و42) وتأكيد النطاق عند مسجّل نطاقات قبل الإطلاق.', true);
   }
@@ -182,24 +182,24 @@
     if (!w.t0) w.t0 = Date.now();
     var ready = Date.now() - w.t0 > 4000;
     if (!ready) setTimeout(function () { if (path() === '/waitlist') render(); }, 4200);
-    if (w.status === 'done') return '<section class="card"><h2>سجّلناك في قائمة الانتظار</h2><p>شكرًا لك. هنكتبلك مرة واحدة لما التسجيل يفتح. ده مش شراء، ومفيش أي حاجة شغالة للجمهور لسه، ومفيش فلوس بتتحرك على الموقع.</p><p class="muted">لو عايز نشيل بريدك في أي وقت، رد على أي رسالة مننا بكلمة «شيلوا بريدي» وبنشيله.</p></section>';
-    return '<section class="card"><h2>انضم إلى قائمة الانتظار</h2>' +
-      '<p>كابنترا فكرة في بدايتها: مكان يلتقي فيه المستثمرين وأصحاب المشاريع. لسه عرض تجريبي، ومش بيتعامل مع أي فلوس. سيب إيميلك ونكتبلك أول ما التسجيل يفتح.</p>' +
-      '<p class="muted">الانضمام مش شراء، ومفيش أي حاجة شغالة للجمهور لسه. بنحتفظ بالبريد عشان نكتبلك مرة واحدة، ولو عايز نشيله رد على أي رسالة مننا وبنشيله.</p>' +
-      '<label class="field"><span class="label">بريدك الإلكتروني</span><input type="text" dir="ltr" inputmode="email" autocomplete="email" data-key="wl.email" value="' + esc(w.email) + '"></label>' +
-      '<div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden" aria-hidden="true"><label>لا تملأ هذا الحقل<input type="text" tabindex="-1" autocomplete="off" data-key="wl.hp" value="' + esc(w.hp || '') + '"></label></div>' +
-      (w.status === 'error' ? '<p class="muted" role="alert">تعذّر الإرسال. تأكد من البريد وحاول مرة أخرى.</p>' : '') +
+    if (w.status === 'done') return '<section class="card"><h2>' + esc(t('سجّلناك في قائمة الانتظار')) + '</h2><p>' + esc(t('شكرًا لك. هنكتبلك مرة واحدة لما التسجيل يفتح. ده مش شراء، ومفيش أي حاجة شغالة للجمهور لسه، ومفيش فلوس بتتحرك على الموقع.')) + '</p><p class="muted">' + esc(t('لو عايز نشيل بريدك في أي وقت، رد على أي رسالة مننا بكلمة «شيلوا بريدي» وبنشيله.')) + '</p></section>';
+    return '<section class="card"><h2>' + esc(t('انضم إلى قائمة الانتظار')) + '</h2>' +
+      '<p>' + esc(t('كابنترا فكرة في بدايتها: مكان يلتقي فيه المستثمرين وأصحاب المشاريع. لسه عرض تجريبي، ومش بيتعامل مع أي فلوس. سيب إيميلك ونكتبلك أول ما التسجيل يفتح.')) + '</p>' +
+      '<p class="muted">' + esc(t('الانضمام مش شراء، ومفيش أي حاجة شغالة للجمهور لسه. بنحتفظ بالبريد عشان نكتبلك مرة واحدة، ولو عايز نشيله رد على أي رسالة مننا وبنشيله.')) + '</p>' +
+      '<label class="field"><span class="label">' + esc(t('بريدك الإلكتروني')) + '</span><input type="text" dir="ltr" inputmode="email" autocomplete="email" data-key="wl.email" value="' + esc(w.email) + '"></label>' +
+      '<div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden" aria-hidden="true"><label>' + esc(t('لا تملأ هذا الحقل')) + '<input type="text" tabindex="-1" autocomplete="off" data-key="wl.hp" value="' + esc(w.hp || '') + '"></label></div>' +
+      (w.status === 'error' ? '<p class="muted" role="alert">' + esc(t('تعذّر الإرسال. تأكد من البريد وحاول مرة أخرى.')) + '</p>' : '') +
       '<div class="row">' + btn(w.status === 'sending' ? 'جارٍ الإرسال...' : (ready ? 'انضم إلى القائمة' : 'لحظة...'), 'wl-send', { primary: true, disabled: w.status === 'sending' || !ready }) + '</div></section>';
   }
 
   var PROB = [{"label": "المستثمرون", "title": "ما الذي يتعبهم فعلًا", "items": [["قلة المشاريع الجيدة، وصعوبة الوصول إليها", "تقرير عن الملاك المستثمرين في الأسواق الناشئة يذكر ضعف تدفق الصفقات وتكلفة الاستثمار العالية وفجوات المعرفة. المصدر يغطي الأسواق الناشئة في أفريقيا وآسيا وأمريكا اللاتينية، وهذا أقرب ما وجدته لمصدر عالمي في هذا الموضوع.", "part", "مكان واحد فيه مشاريع بصفحة واضحة (المبلغ، الاستخدام، الفريق) وحسابات موثقة.", "لا نضمن جودة أي مشروع ولا نعد بعدد معين من المشاريع.", [["DGGF: angel investing in emerging markets", "https://triplejump.eu/wp-content/uploads/2025/12/DGGF-EM-Angel-Report-Updated.pdf"]]], ["الفحص النافي للجهالة يأخذ وقتًا", "الفحص (الإدارة والسوق ونموذج العمل) قد يأخذ أسابيع إلى شهور، بحسب دليل جامعة ديوك عن شبكات الملاك. القواعد القانونية للفحص تختلف من بلد إلى آخر.", "part", "نراجع هوية الحساب ونعرض ما رُفع من مستندات في مكان واحد.", "لا نقوم بالفحص القانوني أو المالي. هذا عمل محامٍ ومحاسب مرخصين. قد نربطك بهم لاحقًا.", [["Duke Fuqua: angel networks in emerging markets", "https://case.fuqua.duke.edu/wp-content/uploads/2025/03/Angel-Networks-in-Emerging-Markets-Guide_Final.pdf"]]], ["الاحتيال والمنصات المزيفة", "في 2024 كان الاحتيال الاستثماري أكثر الجرائم الإلكترونية كلفة في تقرير مكتب التحقيقات الأمريكي: نحو 6.6 مليار دولار من إجمالي 16.6 مليار. هذه شكاوى أمريكية، لكنها أكبر بيانات عامة متاحة. لم أجد رقمًا عالميًا موحدًا.", "part", "حسابات موثقة، وزر إبلاغ، ورسالة واضحة أن الاتفاق المالي يتم خارج المنصة.", "التوثيق ليس ضمانًا. لا نستطيع منع كل محاولة احتيال. تحقق دائمًا من الجهة في قائمة تحذيرات الجهة الرقابية في بلدها قبل أي تحويل.", [["FBI IC3: 2024 Internet Crime Report (US)", "https://www.fbi.gov/news/press-releases/fbi-releases-annual-internet-crime-report"], ["Cybersecurity Dive: investment fraud losses 2024", "https://www.cybersecuritydive.com/news/fbi-internet-crime-bec-scams-investment-fraud-losses/746181/"]]], ["الخروج وتحويل الاستثمار إلى سيولة", "محدودية فرص الخروج وطول المدة قبل استرداد الأموال من التحديات المتكررة للملاك المستثمرين في الأسواق الناشئة.", "no", "", "لا نقدر على هذه. هي مشكلة سوق وليست مشكلة منصة تعارف. لن نعد بحلها.", [["DGGF: angel investing in emerging markets", "https://triplejump.eu/wp-content/uploads/2025/12/DGGF-EM-Angel-Report-Updated.pdf"]]], ["الترخيص: من يحق له تسهيل جمع الأموال", "في نظامين قرأتهما: في الاتحاد الأوروبي لا يقدم خدمات التمويل الجماعي إلا كيان مؤسس في الاتحاد ومرخص، وفي أمريكا يجب أن تسجل بوابة التمويل لدى هيئة الأوراق المالية. أي أن الواجب يتبع الشركة التي تدير المنصة وأين تعمل، وليس أين يعيش المستخدمون.", "later", "نبقى منصة تعارف فقط: لا نمسك أموالًا ولا نعرض أسهمًا للجمهور.", "لو أردنا يومًا أن نكون جزءًا من التمويل نفسه سنحتاج ترخيصًا أو شريكًا مرخصًا في بلد تسجيل الشركة. لم أفحص كل الدول، وقد تنظم بعضها العروض الموجهة لسكانها أيضًا. يؤكد ذلك محامٍ قبل أي خطوة.", [["EU Regulation 2020/1503", "https://eur-lex.europa.eu/eli/reg/2020/1503/oj/eng"], ["Central Bank of Ireland: crowdfunding providers", "https://www.centralbank.ie/regulation/industry-market-sectors/crowdfunding-service-providers"], ["SEC: registration of funding portals", "https://www.sec.gov/resources-small-businesses/small-business-compliance-guides/registration-funding-portals"]]]]}, {"label": "أصحاب المشاريع والعاملون", "title": "ما الذي يتعبهم فعلًا", "items": [["إيجاد من يموّل المشروع", "فجوة تمويل المشاريع الصغيرة والمتوسطة الرسمية في الاقتصادات الناشئة والنامية بلغت نحو 4 تريليونات دولار في 2023، أي نحو 72٪ من الطلب المحتمل (البنك الدولي). هذا رقم للاقتصادات الناشئة والنامية وليس للعالم كله.", "part", "صفحة مشروع واضحة أمام مستثمرين جادين في مكان واحد.", "لا نعد بتمويل. نزيد فرصة أن يراك الشخص المناسب فقط.", [["World Bank: MSME credit gap", "https://blogs.worldbank.org/en/psd/gap-financing-msmes-jobs-growth"]]], ["التأخر في الدفع أو عدم الدفع", "في مسح Remote لعام 2025 قال 85٪ من العاملين الأحرار إن فواتيرهم تأخرت أحيانًا. وفي بريطانيا قال 35٪ إنهم لم يُدفع لهم في الموعد خلال 12 شهرًا (IPSE). وفي دراسة أمريكية قديمة (2014) قال واحد من كل اثنين إنهم واجهوا صعوبة في الحصول على أجرهم.", "no", "", "لا نقدر. المنصة لا تمسك أموالًا ولا تضمن الدفع، وهذا قرار ثابت. أقصى ما يمكن لاحقًا: ربط الطرفين بجهة ضمان مرخصة طرف ثالث، وهذا غير مبني الآن.", [["Remote: late payment culture (global survey)", "https://remote.com/blog/contractor-management/reversing-late-payment-culture"], ["IPSE: late payment in the self-employed sector (UK)", "https://www.ipse.co.uk/campaigns/prompt-payment/late-payment-within-the-self-employed-sector"], ["Freelancers Union: nonpayment study (US, 2014)", "https://www.onlabor.org/wp-content/uploads/2017/05/FU_NonpaymentReport_r3.pdf"]]], ["أن يثق بك أحد وليس لك سجل سابق", "من يبدأ بلا تاريخ يصعب عليه إقناع مستثمر أو عميل، خصوصًا مع حجم الاحتيال الاستثماري المذكور أعلاه. هذا استنتاج منطقي، ولم أجد رقمًا مستقلًا يقيسه.", "part", "شارة توثيق للهوية، وصفحة مشروع منظمة، ومحادثة خاصة لا تبدأ إلا بموافقة الطرفين.", "التوثيق يثبت من أنت وليس أنك ناجح. لا نبني تقييمات للأشخاص الآن.", [["FBI IC3: 2024 Internet Crime Report (US)", "https://www.fbi.gov/news/press-releases/fbi-releases-annual-internet-crime-report"]]], ["الدفع عبر الحدود والضرائب", "دليل منظمة العمل الدولية يذكر أن العاملين عبر الإنترنت مع عملاء في دول أخرى قد يواجهون ازدواجًا ضريبيًا ومشاكل عملة واختلاف قوانين الضرائب بين الدول.", "no", "", "خارج نطاقنا. هذه مشكلة بنوك وخدمات دفع ومحاسبين. لا نقدم استشارة ضريبية.", [["ILO: exploring the gig economy", "https://www.ilo.org/sites/default/files/2025-06/ILO%20-%20Mini%20Guide_%28Digital%29_13jun.pdf"]]], ["الأوراق والوضع القانوني والحماية", "تقرير لمنظمة العمل الدولية يقول إن عمال المنصات عادة أقل تغطية بالحماية الاجتماعية، لأنهم يُصنفون غالبًا كعاملين لحسابهم.", "later", "يمكن لاحقًا عرض قوالب إرشادية بسيطة وروابط للجهات الرسمية.", "لا نقدم استشارة قانونية. هذا مكان المستشارين المرخصين (انظر القسم التالي).", [["ILO: social protection for platform workers", "https://www.ilo.org/sites/default/files/wcmsp5/groups/public/%40dgreports/%40ddg_p/documents/publication/wcms_867535.pdf"]]]]}, {"label": "المستشارون (اتجاه، غير مبني)", "title": "أشخاص يعطون نصيحة مدفوعة", "items": [["هل البحث يدعم الفكرة؟", "المصطلح نفسه غامض: مستشار، مدرب، موجّه، مستشار شركة ناشئة. وأسواق الاستشارات الجاهزة تُوصف بأنها لقاءات منفصلة تبدأ كل مرة من الصفر، والنصيحة الجيدة تحتاج معرفة بالمؤسس والمشروع.", "later", "اتجاه معقول لأن مشكلتين فوق (الفحص والأوراق) تحتاجان خبراء. القسم يعرض مستشارين موثقين بمجال محدد وسعر يتفق عليه الطرفان خارج المنصة.", "لا نمسك أتعابهم، ولا نضمن جودة نصيحتهم، ولا نبنيه قبل قرار منك وقبل مراجعة قانونية لدور المنصة.", [["Startups.com: should you hire startup consultants", "https://www.startups.com/articles/should-you-hire-startup-consultants"], ["MentorMe: mentorship programs 2026", "https://mentorme.com/blog/best-startup-mentorship-programs-2026"]]]]}, {"label": "البنوك والمؤسسات المالية", "title": "مجهّزة في الهيكل، غير مبنية", "items": [["فجوة تمويل المشاريع الصغيرة والمتوسطة", "المشاريع الصغيرة والمتوسطة تمثل أكثر من 90٪ من الشركات وحوالي 70٪ من التوظيف عالميًا (IFC). وفجوة التمويل في الاقتصادات الناشئة والنامية نحو 4 تريليونات دولار (البنك الدولي).", "later", "جاهز الآن: «بنك / مؤسسة مالية» نوع حساب موجود، وصفحة المشروع يمكن أن تكفي لاحقًا لعرض بيانات منظمة على جهة تمويل.", "غير مبني: لا طلبات تمويل، لا تقييم ائتماني، لا اتصال بأي بنك. وأي دور مستقبلي يحتاج موافقة الجهة الرقابية في بلد تسجيل الشركة، ومستشارًا قانونيًا قبل البدء.", [["World Bank: MSME credit gap", "https://blogs.worldbank.org/en/psd/gap-financing-msmes-jobs-growth"], ["IFC: MSME finance gap", "https://www.ifc.org/content/dam/ifc/doclink/latest/msme-s-factsheet-ifc-financial-institutions-group.pdf"]]]]}];
   var LV = { part: ['نقدر نساعد جزئيًا', 'ok'], no: ['لا نقدر', 'pend'], later: ['اتجاه لاحق', 'pend'] };
   function problems() {
-    return '<section><div><div class="label">المشاكل الحقيقية</div><h2>نبني على المشاكل وليس على الميزات</h2></div><div class="callout"><b>قاعدة هذه الصفحة</b>كل مشكلة عليها مصدر. وإن كنا لا نقدر على حلها نكتب ذلك صراحة. المصادر عالمية قدر الإمكان، وحيث الرقم لبلد أو لمجموعة دول نذكر ذلك بجانبه.</div><p class="muted">بلد تسجيل الشركة لم يُحدد بعد. هو وحده الذي يحدد الجهة الرقابية المختصة.</p></section>' +
+    return '<section><div><div class="label">' + esc(t('المشاكل الحقيقية')) + '</div><h2>' + esc(t('نبني على المشاكل وليس على الميزات')) + '</h2></div><div class="callout"><b>' + esc(t('قاعدة هذه الصفحة')) + '</b>' + esc(t('كل مشكلة عليها مصدر. وإن كنا لا نقدر على حلها نكتب ذلك صراحة. المصادر عالمية قدر الإمكان، وحيث الرقم لبلد أو لمجموعة دول نذكر ذلك بجانبه.')) + '</div><p class="muted">' + esc(t('بلد تسجيل الشركة لم يُحدد بعد. هو وحده الذي يحدد الجهة الرقابية المختصة.')) + '</p></section>' +
       PROB.map(function (g) {
         return group(g.label, g.title, g.items.map(function (i) {
           var lv = LV[i[2]];
-          return '<div class="item"><h3>' + esc(i[0]) + '</h3><span class="badge ' + lv[1] + '">' + lv[0] + '</span><p>' + esc(i[1]) + '</p>' + (i[3] ? '<p><b>ما نقدمه:</b> ' + esc(i[3]) + '</p>' : '') + '<p><b>ما لا نقدر عليه:</b> ' + esc(i[4]) + '</p><p class="muted">المصادر: ' + i[5].map(function (x) { return '<a href="' + x[1] + '" target="_blank" rel="noopener noreferrer"><bdi>' + esc(x[0]) + '</bdi></a>'; }).join(' · ') + '</p></div>';
+          return '<div class="item"><h3>' + esc(t(i[0])) + '</h3><span class="badge ' + lv[1] + '">' + esc(t(lv[0])) + '</span><p>' + esc(t(i[1])) + '</p>' + (i[3] ? '<p><b>' + esc(t('ما نقدمه:')) + '</b> ' + esc(t(i[3])) + '</p>' : '') + '<p><b>' + esc(t('ما لا نقدر عليه:')) + '</b> ' + esc(t(i[4])) + '</p><p class="muted">' + esc(t('المصادر:')) + ' ' + i[5].map(function (x) { return '<a href="' + x[1] + '" target="_blank" rel="noopener noreferrer"><bdi>' + esc(t(x[0])) + '</bdi></a>'; }).join(' · ') + '</p></div>';
         }).join(''));
       }).join('');
   }
@@ -280,6 +280,23 @@
   var views = { '/': home, '/register': register, '/projects': projects, '/institutions': institutions, '/consultants': consultants, '/forum': forum, '/chat': chat, '/plan': plan, '/waitlist': waitlist, '/problems': problems };
   function path() { var h = location.hash.replace(/^#/, ''); return views[h] ? h : '/'; }
 
+  /* translate text nodes and attributes that were not routed through t() */
+  function translateDom(root) {
+    if (LANG !== 'en' || !root) return;
+    var d = window.I18N_EN || {}, w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), nodes = [], n;
+    while ((n = w.nextNode())) nodes.push(n);
+    nodes.forEach(function (node) {
+      var s = node.nodeValue, k = s.trim();
+      if (k && Object.prototype.hasOwnProperty.call(d, k)) node.nodeValue = s.replace(k, d[k]);
+    });
+    [].forEach.call(root.querySelectorAll('[placeholder],[aria-label],[title]'), function (el) {
+      ['placeholder', 'aria-label', 'title'].forEach(function (at) {
+        var v = el.getAttribute(at);
+        if (v && Object.prototype.hasOwnProperty.call(d, v)) el.setAttribute(at, d[v]);
+      });
+    });
+  }
+
   function render() {
     var p = path();
     var st = S.reg.step > 3 ? 'قيد المراجعة' : 'غير موثق';
@@ -290,6 +307,7 @@
     var pos = focus ? document.activeElement.selectionStart : null;
     var y = window.scrollY;
     app.innerHTML = views[p]();
+    translateDom(app);
     renderModal();
     window.scrollTo(0, y);
     if (focus) { var el = app.querySelector('[data-key="' + focus + '"]'); if (el) { el.focus(); try { el.setSelectionRange(pos, pos); } catch (e) {} } }
@@ -361,6 +379,7 @@
       body = '<div class="head">' + av(m.name) + '<div class="who"><b>' + esc(m.name) + '</b><span>' + (m.name === 'أنت' ? 'حالتك: ' + (S.reg.step > 3 ? 'قيد المراجعة' : 'غير موثق') : 'عضو موثق (مثال)') + '</span>'  + '</div></div>' + '<p class="muted">ملف تجريبي ببيانات وهمية.</p><div class="row">' + (m.name === 'أنت' ? '' : rbtn('member:' + m.name, 'compact')) + btn('إغلاق', 'm-close') + '</div>';
     }
     modal.innerHTML = '<div class="sheet" role="dialog" aria-modal="true">' + body + '</div>';
+    translateDom(modal);
   }
   ACTIONS['report'] = function (a) { S.modal = { type: 'report', key: a, reason: null, done: false }; };
   ACTIONS['profile'] = function (a) { S.modal = { type: 'profile', name: a }; };
