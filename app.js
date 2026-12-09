@@ -210,20 +210,20 @@
     return '<div class="item"><div class="tagrow"><span class="badge">' + esc(x.kind) + '</span><span class="muted">' + esc(x.place) + '</span></div>' +
       '<h3>' + esc(x.name) + '</h3><p>' + esc(x.about) + '</p>' +
       '<div class="tagrow">' + x.offers.map(function (o) { return '<span class="tag">' + esc(o) + '</span>'; }).join('') + '</div>' +
-      facts([['حجم التمويل', x.size], ['ما تحتاجه من الشركة', x.requires]]) +
-      (open ? '<div class="callout"><b>طلب تعارف (محاكاة)</b>في النسخة الحقيقية يُرسل الطلب بعد توثيق حسابك، ويظهر للمؤسسة مع ملف شركتك. لم يُرسل شيء الآن.</div>' : '') +
+      facts([[t('حجم التمويل'), x.size], [t('ما تحتاجه من الشركة'), x.requires]]) +
+      (open ? '<div class="callout"><b>' + t('طلب تعارف (محاكاة)') + '</b>' + t('في النسخة الحقيقية يُرسل الطلب بعد توثيق حسابك، ويظهر للمؤسسة مع ملف شركتك. لم يُرسل شيء الآن.') + '</div>' : '') +
       '<div class="row">' + btn(open ? 'تم الطلب (محاكاة)' : 'اطلب تعارف', 'i-ask', { arg: x.id, compact: true, sel: open }) + '</div></div>';
   }
 
   function institutions() {
     var kinds = D.institutionKinds;
     var list = D.institutions.filter(function (x) { return S.inst.kind === 'all' || x.kind === S.inst.kind; });
-    return group('المؤسسات والبنوك', 'قسم للمؤسسات المالية والبنوك', '<p>بنوك وصناديق ومؤسسات تمويل وضمان تعرض برامجها هنا، وتستقبل طلبات تعارف من شركات موثقة. كل الأسماء والأرقام في هذا العرض أمثلة.</p>') +
-      '<section><div class="stats"><div><b>' + D.institutions.length + '</b><span>مؤسسة في العرض</span></div><div><b>' + (kinds.length - 1) + '</b><span>نوع مؤسسة</span></div><div><b>0</b><span>مبلغ يُمسك على الموقع</span></div></div></section>' +
-      group('كيف يعمل', 'من التوثيق إلى الاتفاق', ol(['توثيق المؤسسة والترخيص قبل ظهور الحساب.', 'نشر برنامج تمويل أو منتج بشروطه وحدوده.', 'استقبال طلبات من شركات موثقة، ثم إتمام الاتفاق خارج المنصة أو عبر جهة مرخصة.'])) +
-      group('الدليل', 'المؤسسات في العرض (' + list.length + ')', chips(kinds, S.inst.kind, 'i-kind') + '<div class="cards">' + list.map(instCard).join('') + '</div>') +
-      callout('ما لا نفعله', 'لا نمسك أموالًا ولا نحوّلها، ولا نضمن مؤسسة أو برنامجًا. الشروط من المؤسسة نفسها، ومراجعة الاتفاق مسؤولية الطرفين.', true) +
-      '<section><div class="row"><a class="btn primary" href="#/register">سجّل مؤسستك</a><a class="btn" href="#/consultants">قسم المستشارين</a></div><p class="hint">التسجيل يمر بمراجعة الترخيص، ولا توجد رسوم على الموقع.</p></section>';
+    return group('المؤسسات والبنوك', 'قسم للمؤسسات المالية والبنوك', '<p>' + t('بنوك وصناديق ومؤسسات تمويل وضمان تعرض برامجها هنا، وتستقبل طلبات تعارف من شركات موثقة. كل الأسماء والأرقام في هذا العرض أمثلة.') + '</p>') +
+      '<section><div class="stats"><div><b>' + D.institutions.length + '</b><span>' + t('مؤسسة في العرض') + '</span></div><div><b>' + (kinds.length - 1) + '</b><span>' + t('نوع مؤسسة') + '</span></div><div><b>0</b><span>' + t('مبلغ يُمسك على الموقع') + '</span></div></div></section>' +
+      group('كيف يعمل', 'من التوثيق إلى الاتفاق', ol(['توثيق المؤسسة والترخيص قبل ظهور الحساب.', 'نشر برنامج تمويل أو منتج بشروطه وحدوده.', 'استقبال طلبات من شركات موثقة، ثم إتمام الاتفاق خارج المنصة أو عبر جهة مرخصة.'].map(t))) +
+      group('الدليل', t('المؤسسات في العرض') + ' (' + list.length + ')', chips(kinds, S.inst.kind, 'i-kind') + '<div class="cards">' + list.map(instCard).join('') + '</div>') +
+      callout('ما لا نفعله', t('لا نمسك أموالًا ولا نحوّلها، ولا نضمن مؤسسة أو برنامجًا. الشروط من المؤسسة نفسها، ومراجعة الاتفاق مسؤولية الطرفين.'), true) +
+      '<section><div class="row"><a class="btn primary" href="#/register">' + t('سجّل مؤسستك') + '</a><a class="btn" href="#/consultants">' + t('قسم المستشارين') + '</a></div><p class="hint">' + t('التسجيل يمر بمراجعة الترخيص، ولا توجد رسوم على الموقع.') + '</p></section>';
   }
 
   function consOf(name) {
