@@ -1,4 +1,4 @@
-# Capontra demo (كابونترا)
+# Capontra demo (كابنترا)
 
 A clickable demo of an investor / entrepreneur / bank platform. Arabic, right to left.
 
