@@ -174,7 +174,7 @@
   function projRating(num) { var r = projReviews(num), t = 0; r.forEach(function (x) { t += x.score; }); return (t / r.length).toFixed(1); }
   function projReviewsHtml(num) {
     return '<div class="item"><b>' + t('تقييم المشروع') + ': ' + projRating(num) + ' ' + t('من 5') + '</b><span class="muted">تقييم للمشروع نفسه وليس للأشخاص. يظهر اسم المراجع ورقم عضويته وتاريخ المراجعة.</span>' +
-      projReviews(num).map(function (r) { return '<div class="rev"><span>' + nameBtn(r.who) + ' · ' + r.date + '</span><span>' + r.score + ' ' + t('من 5') + ' · ' + esc(r.note) + '</span></div>'; }).join('') + '</div>';
+      projReviews(num).map(function (r) { return '<div class="rev"><span>' + nameBtn(r.who) + ' · ' + t(r.date) + '</span><span>' + r.score + ' ' + t('من 5') + ' · ' + esc(t(r.note)) + '</span></div>'; }).join('') + '</div>';
   }
 
   function waitlist() {

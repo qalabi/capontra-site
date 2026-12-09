@@ -629,4 +629,6 @@ window.I18N_EN = {
   "فيديو يشرح كابنترا": "Video explaining Capontra",
   "تم الإبلاغ": "Reported",
   "سبب الإبلاغ": "Reason for the report",
+  "الأردن": "Jordan",
+  "العربية": "Arabic",
 };
