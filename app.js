@@ -62,19 +62,19 @@
 
   function home() {
     var info = D.roleInfo[S.home.role];
-    return '<div class="stats"><div><b>' + D.projects.length + '</b><span>مشاريع نموذجية</span></div><div><b>' + D.roles.length + '</b><span>أنواع حسابات</span></div><div><b>' + D.institutions.length + '</b><span>مؤسسة وبنك في العرض</span></div><div><b>' + D.consultants.length + '</b><span>مستشار في العرض</span></div></div>' +
+    return '<div class="stats"><div><b>' + D.projects.length + '</b><span>' + t('مشاريع نموذجية') + '</span></div><div><b>' + D.roles.length + '</b><span>' + t('أنواع حسابات') + '</span></div><div><b>' + D.institutions.length + '</b><span>' + t('مؤسسة وبنك في العرض') + '</span></div><div><b>' + D.consultants.length + '</b><span>' + t('مستشار في العرض') + '</span></div></div>' +
       group('جديد', 'قسمان جديدان', '<div class="grid">' +
-        '<div class="panel"><h3>المؤسسات والبنوك</h3><p>برامج تمويل وضمان من بنوك وصناديق ومؤسسات تمويل، وطلب تعارف من شركات موثقة.</p><a class="btn" href="#/institutions">افتح القسم</a></div>' +
-        '<div class="panel"><h3>المستشارون</h3><p>مستشارون يقدّمون طلب انضمام بملف وخبرة، والناس تسألهم ويجيبون. الاتفاق على الأجر خارج المنصة.</p><a class="btn" href="#/consultants">افتح القسم</a></div>' +
+        '<div class="panel"><h3>' + t('المؤسسات والبنوك') + '</h3><p>' + t('برامج تمويل وضمان من بنوك وصناديق ومؤسسات تمويل، وطلب تعارف من شركات موثقة.') + '</p><a class="btn" href="#/institutions">' + t('افتح القسم') + '</a></div>' +
+        '<div class="panel"><h3>' + t('المستشارون') + '</h3><p>' + t('مستشارون يقدّمون طلب انضمام بملف وخبرة، والناس تسألهم ويجيبون. الاتفاق على الأجر خارج المنصة.') + '</p><a class="btn" href="#/consultants">' + t('افتح القسم') + '</a></div>' +
         '</div>') +
-      group('شاهد', 'شرح قصير للمنصة', '<video class="demo" src="' + esc(VID.src) + '" poster="' + esc(VID.poster) + '" muted autoplay loop playsinline controls preload="metadata" aria-label="فيديو يشرح كابنترا"></video><p class="muted">الفيديو بدون صوت، ومدته أقل من دقيقة.</p>') +
+      group('شاهد', 'شرح قصير للمنصة', '<video class="demo" src="' + esc(VID.src) + '" poster="' + esc(VID.poster) + '" muted autoplay loop playsinline controls preload="metadata" aria-label="فيديو يشرح كابنترا"></video><p class="muted">' + t('الفيديو بدون صوت، ومدته أقل من دقيقة.') + '</p>') +
       group('ابدأ', 'من أنت على المنصة؟', chips(D.roles, S.home.role, 'home-role') +
-        '<div class="panel"><h3>' + esc(info.title) + '</h3><p>' + esc(info.text) + '</p>' + ol(info.steps) + '<a class="btn" href="#/register">ابدأ التسجيل</a></div>') +
+        '<div class="panel"><h3>' + esc(t(info.title)) + '</h3><p>' + esc(t(info.text)) + '</p>' + ol(info.steps.map(t)) + '<a class="btn" href="#/register">' + t('ابدأ التسجيل') + '</a></div>') +
       group('لماذا', 'كل الأطراف في مكان واحد', '<div class="grid">' + [
         ['حسابات موثقة', 'الهوية والترخيص يُراجعان قبل ظهور الحساب.'], ['مشاريع واضحة', 'صفحة لكل مشروع فيها المبلغ والمرحلة والفريق.'],
         ['نقاش منظم', 'منتدى بأقسام، وإشراف بالفلترة والبلاغات.'], ['محادثة بموافقة', 'لا تبدأ المحادثة الخاصة إلا بموافقة الطرفين.']
-      ].map(function (c) { return '<div class="panel"><h3>' + c[0] + '</h3><p>' + c[1] + '</p></div>'; }).join('') + '</div>') +
-      callout('لا نمسك أموالًا', 'المنصة تجمع الأطراف فقط. أي اتفاق أو تحويل مالي يتم بين الطرفين مباشرة أو عبر جهة مرخصة.', true);
+      ].map(function (c) { return '<div class="panel"><h3>' + t(c[0]) + '</h3><p>' + t(c[1]) + '</p></div>'; }).join('') + '</div>') +
+      callout('لا نمسك أموالًا', t('المنصة تجمع الأطراف فقط. أي اتفاق أو تحويل مالي يتم بين الطرفين مباشرة أو عبر جهة مرخصة.'), true);
   }
 
   function register() {
@@ -282,7 +282,7 @@
     var p = path();
     var st = S.reg.step > 3 ? 'قيد المراجعة' : 'غير موثق';
     var sample = !(S.reg.submitted || S.reg.step > 1 || String(S.reg.name || '').trim());
-    document.getElementById('acct').innerHTML = '<span class="av sm" aria-hidden="true">أ</span><span><b>حسابك</b>' + (sample ? ' · مثال' : '') + '</span><span class="badge' + (S.reg.step > 3 ? ' pend' : '') + '">' + (sample ? 'مثال' : st) + '</span><button type="button" class="link" data-a="profile" data-arg="أنت">حسابي</button>';
+    document.getElementById('acct').innerHTML = '<span class="av sm" aria-hidden="true">' + (LANG === 'en' ? 'Y' : 'أ') + '</span><span><b>' + t('حسابك') + '</b>' + (sample ? ' · ' + t('مثال') : '') + '</span><span class="badge' + (S.reg.step > 3 ? ' pend' : '') + '">' + (sample ? t('مثال') : t(st)) + '</span><button type="button" class="link" data-a="profile" data-arg="أنت">' + t('حسابي') + '</button>';
     nav.innerHTML = routes.map(function (r) { return '<a href="#' + r[0] + '"' + (r[0] === p ? ' class="on" aria-current="page"' : '') + '>' + esc(t(r[1])) + '</a>'; }).join('');
     var focus = document.activeElement && document.activeElement.getAttribute && document.activeElement.getAttribute('data-key');
     var pos = focus ? document.activeElement.selectionStart : null;
@@ -402,6 +402,10 @@
     else if (k.indexOf('feed.draft.') === 0) S.feed.drafts[k.slice(11)] = v;
     render();
   });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-i18n]'), function (el) {
+    el.textContent = t(el.getAttribute('data-i18n'));
+  });
+  if (LANG === 'en') { document.title = 'Capontra · preview build'; }
   document.documentElement.lang = LANG === 'en' ? 'en' : 'ar';
   document.documentElement.dir = LANG === 'en' ? 'ltr' : 'rtl';
   var langA = document.getElementById('lang-switch');

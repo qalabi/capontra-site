@@ -1,3 +1,12 @@
+  function L(s) {
+    try {
+      var q = /[?&]lang=([a-z]{2})/.exec(location.search);
+      var lang = q ? q[1] : localStorage.getItem('capontra-lang');
+      if (lang !== 'en') return s;
+      var d = window.I18N_EN || {};
+      return Object.prototype.hasOwnProperty.call(d, s) ? d[s] : s;
+    } catch (e) { return s; }
+  }
 (function () {
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
     navigator.serviceWorker.register('sw.js').catch(function () {});
@@ -12,8 +21,8 @@
   function show() { bar.hidden = false; fitBar(); }
   window.addEventListener('resize', function () { if (!bar.hidden) fitBar(); });
   try { if (sessionStorage.getItem('cp-install-hide')) return; } catch (e) {}
-  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); evt = e; txt.textContent = 'أضف كابنترا إلى الشاشة الرئيسية لفتحه كتطبيق.'; go.hidden = false; show(); });
-  if (ios) { txt.textContent = 'أضف كابنترا إلى الشاشة الرئيسية: اضغط مشاركة ثم "إضافة إلى الشاشة الرئيسية".'; go.hidden = true; show(); }
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); evt = e; txt.textContent = L('أضف كابنترا إلى الشاشة الرئيسية لفتحه كتطبيق.'); go.hidden = false; show(); });
+  if (ios) { txt.textContent = L('أضف كابنترا إلى الشاشة الرئيسية: اضغط مشاركة ثم "إضافة إلى الشاشة الرئيسية".'); go.hidden = true; show(); }
   go.addEventListener('click', function () { if (!evt) return; evt.prompt(); evt.userChoice.then(function () { hideBar(); evt = null; }); });
   x.addEventListener('click', function () { hideBar(); try { sessionStorage.setItem('cp-install-hide', '1'); } catch (e) {} });
   window.addEventListener('appinstalled', function () { hideBar(); });
