@@ -1,6 +1,18 @@
 (function () {
   'use strict';
   var D = window.DATA;
+  var LANG = (function () {
+    try {
+      var q = /[?&]lang=([a-z]{2})/.exec(location.search);
+      if (q) { var v = q[1] === 'en' ? 'en' : 'ar'; localStorage.setItem('capontra-lang', v); return v; }
+      return localStorage.getItem('capontra-lang') === 'en' ? 'en' : 'ar';
+    } catch (e) { return 'ar'; }
+  })();
+  function t(s) {
+    if (LANG !== 'en' || s == null) return s;
+    var d = window.I18N_EN || {};
+    return Object.prototype.hasOwnProperty.call(d, s) ? d[s] : s;
+  }
   'use strict';
   var app = document.getElementById('app');
   var nav = document.getElementById('nav');
@@ -24,6 +36,7 @@
   function has(a, x) { return a.indexOf(x) !== -1; }
   function flip(a, x) { var i = a.indexOf(x); if (i === -1) a.push(x); else a.splice(i, 1); }
   function btn(label, action, o) {
+    label = t(label);
     o = o || {};
     var cls = [o.primary ? 'primary' : '', o.sel ? 'sel' : '', o.compact ? 'compact' : ''].join(' ').trim();
     return '<button type="button" data-a="' + action + '"' + (o.arg !== undefined ? ' data-arg="' + esc(o.arg) + '"' : '') + (cls ? ' class="' + cls + '"' : '') + (o.disabled ? ' disabled' : '') + '>' + esc(label) + '</button>';
@@ -32,12 +45,12 @@
     return '<div class="chips">' + options.map(function (o) { return btn(o.label, action, { arg: o.value, sel: o.value === value }); }).join('') + '</div>';
   }
   function field(label, key, value) {
-    return '<label class="field"><span class="label">' + esc(label) + '</span><input type="text" data-key="' + esc(key) + '" value="' + esc(value) + '"></label>';
+    return '<label class="field"><span class="label">' + esc(t(label)) + '</span><input type="text" data-key="' + esc(key) + '" value="' + esc(value) + '"></label>';
   }
-  function callout(title, text, warn) { return '<div class="callout' + (warn ? ' warn' : '') + '"><b>' + esc(title) + '</b>' + text + '</div>'; }
+  function callout(title, text, warn) { return '<div class="callout' + (warn ? ' warn' : '') + '"><b>' + esc(t(title)) + '</b>' + text + '</div>'; }
   function facts(items) { return '<div class="facts">' + items.map(function (i) { return '<div><span>' + esc(i[0]) + '</span><span>' + esc(i[1]) + '</span></div>'; }).join('') + '</div>'; }
   function ol(items) { return '<ol class="list">' + items.map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('') + '</ol>'; }
-  function group(label, heading, body) { return '<section><div><div class="label">' + esc(label) + '</div><h2>' + esc(heading) + '</h2></div>' + body + '</section>'; }
+  function group(label, heading, body) { return '<section><div><div class="label">' + esc(t(label)) + '</div><h2>' + esc(t(heading)) + '</h2></div>' + body + '</section>'; }
   function av(name, sm) { return '<span class="av' + (sm ? ' sm' : '') + '" aria-hidden="true">' + esc(name.trim().charAt(0)) + '</span>'; }
   function mid(name) { var h = 0, i; for (i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) % 900000; return 'CP-' + String(100000 + h); }
   var MY_ID = 'CP-482913';
@@ -270,7 +283,7 @@
     var st = S.reg.step > 3 ? 'قيد المراجعة' : 'غير موثق';
     var sample = !(S.reg.submitted || S.reg.step > 1 || String(S.reg.name || '').trim());
     document.getElementById('acct').innerHTML = '<span class="av sm" aria-hidden="true">أ</span><span><b>حسابك</b>' + (sample ? ' · مثال' : '') + '</span><span class="badge' + (S.reg.step > 3 ? ' pend' : '') + '">' + (sample ? 'مثال' : st) + '</span><button type="button" class="link" data-a="profile" data-arg="أنت">حسابي</button>';
-    nav.innerHTML = routes.map(function (r) { return '<a href="#' + r[0] + '"' + (r[0] === p ? ' class="on" aria-current="page"' : '') + '>' + r[1] + '</a>'; }).join('');
+    nav.innerHTML = routes.map(function (r) { return '<a href="#' + r[0] + '"' + (r[0] === p ? ' class="on" aria-current="page"' : '') + '>' + esc(t(r[1])) + '</a>'; }).join('');
     var focus = document.activeElement && document.activeElement.getAttribute && document.activeElement.getAttribute('data-key');
     var pos = focus ? document.activeElement.selectionStart : null;
     var y = window.scrollY;
@@ -389,6 +402,14 @@
     else if (k.indexOf('feed.draft.') === 0) S.feed.drafts[k.slice(11)] = v;
     render();
   });
+  document.documentElement.lang = LANG === 'en' ? 'en' : 'ar';
+  document.documentElement.dir = LANG === 'en' ? 'ltr' : 'rtl';
+  var langA = document.getElementById('lang-switch');
+  if (langA) {
+    langA.textContent = LANG === 'en' ? 'العربية' : 'English';
+    langA.setAttribute('href', LANG === 'en' ? '?lang=ar' : '?lang=en');
+    langA.setAttribute('aria-label', LANG === 'en' ? 'التبديل إلى العربية' : 'Switch to English');
+  }
   window.addEventListener('hashchange', function () { window.scrollTo(0, 0); render(); });
   render();
 })();
