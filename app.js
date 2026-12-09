@@ -48,7 +48,7 @@
 
   function home() {
     var info = D.roleInfo[S.home.role];
-    return '<div class="stats"><div><b>6</b><span>مشاريع نموذجية</span></div><div><b>4</b><span>أنواع حسابات</span></div><div><b>12+</b><span>لغة (مرحلة لاحقة)</span></div></div>' +
+    return '<div class="stats"><div><b>' + D.projects.length + '</b><span>مشاريع نموذجية</span></div><div><b>' + D.roles.length + '</b><span>أنواع حسابات</span></div><div><b>' + D.institutions.length + '</b><span>مؤسسة وبنك في العرض</span></div><div><b>' + D.consultants.length + '</b><span>مستشار في العرض</span></div></div>' +
       group('جديد', 'قسمان جديدان', '<div class="grid">' +
         '<div class="panel"><h3>المؤسسات والبنوك</h3><p>برامج تمويل وضمان من بنوك وصناديق ومؤسسات تمويل، وطلب تعارف من شركات موثقة.</p><a class="btn" href="#/institutions">افتح القسم</a></div>' +
         '<div class="panel"><h3>المستشارون</h3><p>مستشارون يقدّمون طلب انضمام بملف وخبرة، والناس تسألهم ويجيبون. الاتفاق على الأجر خارج المنصة.</p><a class="btn" href="#/consultants">افتح القسم</a></div>' +
