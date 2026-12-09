@@ -56,7 +56,7 @@
   var MY_ID = 'CP-482913';
   function memberId(name) { return name === 'أنت' ? MY_ID : mid(name); }
   function isReported(k) { return has(S.reports, k); }
-  function rbtn(key, cls) { return '<button type="button" class="' + (cls || 'link') + '" data-a="report" data-arg="' + esc(key) + '"' + (isReported(key) ? ' disabled' : '') + '>' + (isReported(key) ? 'تم الإبلاغ' : 'إبلاغ') + '</button>'; }
+  function rbtn(key, cls) { return '<button type="button" class="' + (cls || 'link') + '" data-a="report" data-arg="' + esc(key) + '"' + (isReported(key) ? ' disabled' : '') + '>' + t(isReported(key) ? 'تم الإبلاغ' : 'إبلاغ') + '</button>'; }
   function nameBtn(name) { return '<button type="button" class="name" data-a="profile" data-arg="' + esc(name) + '">' + esc(name) + '</button>'; }
   function roleLabel(v) { return D.roles.filter(function (r) { return r.value === v; })[0].label; }
 
@@ -108,14 +108,14 @@
     var list = D.projects.filter(function (x) { return (p.sector === 'all' || x.sector === p.sector) && (p.q === '' || x.name.indexOf(p.q) !== -1 || x.country.indexOf(p.q) !== -1); });
     var cards = list.map(function (x) {
       var open = p.open === x.number;
-      return '<div class="panel"><div><span class="pnum">' + x.number + '.</span><b>' + esc(x.name) + '</b><div class="muted">' + esc(x.sector + ' · ' + x.country + ' · ' + x.stage) + '</div><div class="muted">صاحب المشروع: ' + nameBtn(owner(x)) + '</div></div>' +
-        '<p>المبلغ المطلوب: ' + x.ask.toLocaleString('en-US') + ' ألف دولار</p>' +
-        (open ? '<p>' + esc(x.summary) + '</p>' + projReviewsHtml(x.number) + facts([['الإيرادات', x.revenue], ['الفريق', x.team], ['المرحلة', x.stage]]) + btn(has(p.intro, x.number) ? 'تم إرسال طلب التعارف' : 'اطلب التعارف', 'p-intro', { arg: x.number, primary: has(p.intro, x.number) }) : '') +
+      return '<div class="panel"><div><span class="pnum">' + x.number + '.</span><b>' + esc(x.name) + '</b><div class="muted">' + esc(x.sector + ' · ' + x.country + ' · ' + x.stage) + '</div><div class="muted">' + t('صاحب المشروع') + ': ' + nameBtn(owner(x)) + '</div></div>' +
+        '<p>' + t('المبلغ المطلوب') + ': ' + x.ask.toLocaleString('en-US') + ' ' + t('ألف دولار') + '</p>' +
+        (open ? '<p>' + esc(x.summary) + '</p>' + projReviewsHtml(x.number) + facts([[t('الإيرادات'), x.revenue], [t('الفريق'), x.team], [t('المرحلة'), x.stage]]) + btn(has(p.intro, x.number) ? 'تم إرسال طلب التعارف' : 'اطلب التعارف', 'p-intro', { arg: x.number, primary: has(p.intro, x.number) }) : '') +
         '<div class="row">' + btn(open ? 'إخفاء التفاصيل' : 'التفاصيل', 'p-open', { arg: x.number, compact: true }) + btn(has(p.saved, x.number) ? 'محفوظ' : 'احفظ', 'p-save', { arg: x.number, compact: true, sel: has(p.saved, x.number) }) + rbtn('project:' + x.number, 'link') + '</div></div>';
     }).join('');
-    return group('المشاريع', list.length + ' مشاريع موثقة', field('بحث بالاسم أو الدولة', 'proj.q', p.q) + chips(D.sectors, p.sector, 'p-sector') +
+    return group('المشاريع', list.length + ' ' + t('مشاريع موثقة'), field('بحث بالاسم أو الدولة', 'proj.q', p.q) + chips(D.sectors, p.sector, 'p-sector') +
       (list.length ? '' : callout('لا نتائج', 'غيّر البحث أو القطاع.')) + '<div class="grid">' + cards + '</div>' +
-      '<p class="muted">المحفوظ: ' + p.saved.length + ' · طلبات التعارف: ' + p.intro.length + '. كل المشاريع أمثلة للعرض، والمبالغ بالألف دولار.</p>');
+      '<p class="muted">' + t('المحفوظ') + ': ' + p.saved.length + ' · ' + t('طلبات التعارف') + ': ' + p.intro.length + '. ' + t('كل المشاريع أمثلة للعرض، والمبالغ بالألف دولار.') + '</p>');
   }
 
   function forum() {
@@ -173,8 +173,8 @@
   }
   function projRating(num) { var r = projReviews(num), t = 0; r.forEach(function (x) { t += x.score; }); return (t / r.length).toFixed(1); }
   function projReviewsHtml(num) {
-    return '<div class="item"><b>تقييم المشروع: ' + projRating(num) + ' من 5</b><span class="muted">تقييم للمشروع نفسه وليس للأشخاص. يظهر اسم المراجع ورقم عضويته وتاريخ المراجعة.</span>' +
-      projReviews(num).map(function (r) { return '<div class="rev"><span>' + nameBtn(r.who) + ' · ' + r.date + '</span><span>' + r.score + ' من 5 · ' + esc(r.note) + '</span></div>'; }).join('') + '</div>';
+    return '<div class="item"><b>' + t('تقييم المشروع') + ': ' + projRating(num) + ' ' + t('من 5') + '</b><span class="muted">تقييم للمشروع نفسه وليس للأشخاص. يظهر اسم المراجع ورقم عضويته وتاريخ المراجعة.</span>' +
+      projReviews(num).map(function (r) { return '<div class="rev"><span>' + nameBtn(r.who) + ' · ' + r.date + '</span><span>' + r.score + ' ' + t('من 5') + ' · ' + esc(r.note) + '</span></div>'; }).join('') + '</div>';
   }
 
   function waitlist() {
