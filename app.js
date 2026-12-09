@@ -57,7 +57,7 @@
   function memberId(name) { return name === 'أنت' ? MY_ID : mid(name); }
   function isReported(k) { return has(S.reports, k); }
   function rbtn(key, cls) { return '<button type="button" class="' + (cls || 'link') + '" data-a="report" data-arg="' + esc(key) + '"' + (isReported(key) ? ' disabled' : '') + '>' + t(isReported(key) ? 'تم الإبلاغ' : 'إبلاغ') + '</button>'; }
-  function nameBtn(name) { return '<button type="button" class="name" data-a="profile" data-arg="' + esc(name) + '">' + esc(name) + '</button>'; }
+  function nameBtn(name) { return '<button type="button" class="name" data-a="profile" data-arg="' + esc(name) + '">' + esc(t(name)) + '</button>'; }
   function roleLabel(v) { return D.roles.filter(function (r) { return r.value === v; })[0].label; }
 
   function home() {
@@ -108,9 +108,9 @@
     var list = D.projects.filter(function (x) { return (p.sector === 'all' || x.sector === p.sector) && (p.q === '' || x.name.indexOf(p.q) !== -1 || x.country.indexOf(p.q) !== -1); });
     var cards = list.map(function (x) {
       var open = p.open === x.number;
-      return '<div class="panel"><div><span class="pnum">' + x.number + '.</span><b>' + esc(x.name) + '</b><div class="muted">' + esc(x.sector + ' · ' + x.country + ' · ' + x.stage) + '</div><div class="muted">' + t('صاحب المشروع') + ': ' + nameBtn(owner(x)) + '</div></div>' +
+      return '<div class="panel"><div><span class="pnum">' + x.number + '.</span><b>' + esc(t(x.name)) + '</b><div class="muted">' + esc(t(x.sector) + ' · ' + t(x.country) + ' · ' + t(x.stage)) + '</div><div class="muted">' + t('صاحب المشروع') + ': ' + nameBtn(owner(x)) + '</div></div>' +
         '<p>' + t('المبلغ المطلوب') + ': ' + x.ask.toLocaleString('en-US') + ' ' + t('ألف دولار') + '</p>' +
-        (open ? '<p>' + esc(x.summary) + '</p>' + projReviewsHtml(x.number) + facts([[t('الإيرادات'), x.revenue], [t('الفريق'), x.team], [t('المرحلة'), x.stage]]) + btn(has(p.intro, x.number) ? 'تم إرسال طلب التعارف' : 'اطلب التعارف', 'p-intro', { arg: x.number, primary: has(p.intro, x.number) }) : '') +
+        (open ? '<p>' + esc(t(x.summary)) + '</p>' + projReviewsHtml(x.number) + facts([[t('الإيرادات'), t(x.revenue)], [t('الفريق'), t(x.team)], [t('المرحلة'), t(x.stage)]]) + btn(has(p.intro, x.number) ? 'تم إرسال طلب التعارف' : 'اطلب التعارف', 'p-intro', { arg: x.number, primary: has(p.intro, x.number) }) : '') +
         '<div class="row">' + btn(open ? 'إخفاء التفاصيل' : 'التفاصيل', 'p-open', { arg: x.number, compact: true }) + btn(has(p.saved, x.number) ? 'محفوظ' : 'احفظ', 'p-save', { arg: x.number, compact: true, sel: has(p.saved, x.number) }) + rbtn('project:' + x.number, 'link') + '</div></div>';
     }).join('');
     return group('المشاريع', list.length + ' ' + t('مشاريع موثقة'), field('بحث بالاسم أو الدولة', 'proj.q', p.q) + chips(D.sectors, p.sector, 'p-sector') +
@@ -128,7 +128,7 @@
       var comments = p.comments.concat(f.extra[p.id] || []);
       var liked = has(f.liked, p.id), exp = has(f.expanded, p.id), openC = has(f.openC, p.id), draft = f.drafts[p.id] || '';
       return '<article class="post"><div class="head">' + av(p.name) + '<div class="who">' + nameBtn(p.name) + '<span>' + esc(p.role + ' · ' + p.place) + '</span><span>' + esc(p.time + ' · ' + p.section) + '</span></div>' + rbtn('post:' + p.id, 'link rep') + '</div>' +
-        '<p class="text' + (exp ? '' : ' clamp') + '">' + esc(p.text) + '</p>' +
+        '<p class="text' + (exp ? '' : ' clamp') + '">' + esc(t(p.text)) + '</p>' +
         (p.text.length > 90 ? '<button type="button" class="link" data-a="f-exp" data-arg="' + p.id + '">' + (exp ? 'عرض أقل' : 'عرض المزيد') + '</button>' : '') +
         '<div class="counts"><span>' + (p.likes + (liked ? 1 : 0)) + ' إعجاب</span><span>' + comments.length + ' تعليقات</span></div>' +
         '<div class="actions">' +
@@ -137,7 +137,7 @@
         '<button type="button" class="' + (has(f.shared, p.id) ? 'on' : '') + '" data-a="f-share" data-arg="' + p.id + '">' + (has(f.shared, p.id) ? 'تمت المشاركة' : 'مشاركة') + '</button>' +
         '<button type="button" class="' + (has(f.contact, p.id) ? 'on' : '') + '" data-a="f-contact" data-arg="' + p.id + '">' + (has(f.contact, p.id) ? 'تم الطلب' : 'تواصل') + '</button></div>' +
         (has(f.contact, p.id) ? '<p class="muted">أُرسل طلب تواصل إلى ' + esc(p.name) + '. تُفتح المحادثة الخاصة بعد موافقة الطرفين على الإشراف.</p>' : '') +
-        (openC ? '<div class="comments">' + comments.map(function (c, ci) { return '<div class="comment">' + av(c.n, true) + '<div class="bubble">' + nameBtn(c.n) + '<span>' + esc(c.r) + '</span><p>' + esc(c.t) + '</p>' + rbtn('comment:' + p.id + ':' + ci, 'link') + '</div></div>'; }).join('') +
+        (openC ? '<div class="comments">' + comments.map(function (c, ci) { return '<div class="comment">' + av(c.n, true) + '<div class="bubble">' + nameBtn(c.n) + '<span>' + esc(t(c.r)) + '</span><p>' + esc(t(c.t)) + '</p>' + rbtn('comment:' + p.id + ':' + ci, 'link') + '</div></div>'; }).join('') +
           field('اكتب تعليقًا', 'feed.draft.' + p.id, draft) + btn('نشر التعليق', 'f-addc', { arg: p.id, compact: true, disabled: !draft.trim() }) + '</div>' : '') + '</article>';
     }).join('');
     return group('المنتدى', 'آخر المنشورات',
@@ -207,10 +207,10 @@
 
   function instCard(x) {
     var open = String(S.inst.open) === String(x.id);
-    return '<div class="item"><div class="tagrow"><span class="badge">' + esc(x.kind) + '</span><span class="muted">' + esc(x.place) + '</span></div>' +
-      '<h3>' + esc(x.name) + '</h3><p>' + esc(x.about) + '</p>' +
-      '<div class="tagrow">' + x.offers.map(function (o) { return '<span class="tag">' + esc(o) + '</span>'; }).join('') + '</div>' +
-      facts([[t('حجم التمويل'), x.size], [t('ما تحتاجه من الشركة'), x.requires]]) +
+    return '<div class="item"><div class="tagrow"><span class="badge">' + esc(t(x.kind)) + '</span><span class="muted">' + esc(t(x.place)) + '</span></div>' +
+      '<h3>' + esc(t(x.name)) + '</h3><p>' + esc(t(x.about)) + '</p>' +
+      '<div class="tagrow">' + x.offers.map(function (o) { return '<span class="tag">' + esc(t(o)) + '</span>'; }).join('') + '</div>' +
+      facts([[t('حجم التمويل'), t(x.size)], [t('ما تحتاجه من الشركة'), t(x.requires)]]) +
       (open ? '<div class="callout"><b>' + t('طلب تعارف (محاكاة)') + '</b>' + t('في النسخة الحقيقية يُرسل الطلب بعد توثيق حسابك، ويظهر للمؤسسة مع ملف شركتك. لم يُرسل شيء الآن.') + '</div>' : '') +
       '<div class="row">' + btn(open ? 'تم الطلب (محاكاة)' : 'اطلب تعارف', 'i-ask', { arg: x.id, compact: true, sel: open }) + '</div></div>';
   }
@@ -235,15 +235,15 @@
 
   function consCard(c) {
     var sel = S.cons.to === c.name;
-    return '<div class="item"><div class="tagrow"><span class="badge">' + esc(c.spec) + '</span><span class="muted">' + esc(c.place) + '</span></div>' +
-      '<h3>' + esc(c.name) + '</h3><p>' + esc(c.bio) + '</p>' +
-      '<div class="kv"><span>' + esc(c.years) + '</span><span>' + esc(c.langs) + '</span><span>' + esc(c.answers) + '</span></div>' +
+    return '<div class="item"><div class="tagrow"><span class="badge">' + esc(t(c.spec)) + '</span><span class="muted">' + esc(t(c.place)) + '</span></div>' +
+      '<h3>' + esc(t(c.name)) + '</h3><p>' + esc(t(c.bio)) + '</p>' +
+      '<div class="kv"><span>' + esc(t(c.years)) + '</span><span>' + esc(t(c.langs)) + '</span><span>' + esc(t(c.answers)) + '</span></div>' +
       '<div class="row">' + btn(sel ? 'مختار لسؤالك' : 'اسأل هذا المستشار', 'con-pick', { arg: c.name, compact: true, sel: sel }) + '</div></div>';
   }
 
   function qaHtml(q) {
-    return '<div class="qa"><b>' + esc(q.text) + '</b><div class="kv"><span>' + esc(q.spec) + '</span><span>' + esc(q.by) + '</span><span>' + esc(q.days) + '</span></div>' +
-      (q.answer ? '<div class="ans"><b>' + esc(q.answer.by) + '</b><span>' + esc(q.answer.role) + '</span><p>' + esc(q.answer.text) + '</p></div>' : '<span class="badge pend">' + t('بانتظار الرد') + '</span>') + '</div>';
+    return '<div class="qa"><b>' + esc(t(q.text)) + '</b><div class="kv"><span>' + esc(t(q.spec)) + '</span><span>' + esc(t(q.by)) + '</span><span>' + esc(t(q.days)) + '</span></div>' +
+      (q.answer ? '<div class="ans"><b>' + esc(t(q.answer.by)) + '</b><span>' + esc(t(q.answer.role)) + '</span><p>' + esc(t(q.answer.text)) + '</p></div>' : '<span class="badge pend">' + t('بانتظار الرد') + '</span>') + '</div>';
   }
 
   function consultants() {
