@@ -154,5 +154,7 @@ window.I18N_EN = {
   'ابحث بالاسم أو التخصص': "Search by name or specialty",
   'غيّر البحث أو التخصص.': "Change the search or the specialty.",
   'أرسل سؤالك': "Send your question",
-  'سؤالك': "Your question"
+  'سؤالك': "Your question",
+  'ابحث بالاسم أو النوع': 'Search by name or type',
+  'غيّر البحث أو النوع.': 'Change the search or the type.'
 };

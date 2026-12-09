@@ -24,7 +24,7 @@
     feed: { filter: 'all', q: '', liked: [], openC: [], expanded: [], contact: [], shared: [], reported: [], drafts: {}, extra: {}, mine: [], post: '' },
     chat: { id: 1, consent: {}, msgs: {}, draft: '' },
     wl: { email: '', name: '', status: '', hp: '', t0: 0 },
-    inst: { kind: 'all', open: null },
+    inst: { kind: 'all', open: null, q: '' },
     cons: { spec: 'all', to: '', q: '', mine: [], joined: false, jname: '', jspec: 'تقييم الشركات', jyears: '', jbio: '' },
     reports: [], modal: null
   };
@@ -217,11 +217,12 @@
 
   function institutions() {
     var kinds = D.institutionKinds;
-    var list = D.institutions.filter(function (x) { return S.inst.kind === 'all' || x.kind === S.inst.kind; });
+    var nq = normAr(S.inst.q || '');
+    var list = D.institutions.filter(function (x) { return (S.inst.kind === 'all' || x.kind === S.inst.kind) && (!nq || normAr(x.name + ' ' + x.kind + ' ' + x.place + ' ' + x.about + ' ' + (x.offers || []).join(' ')).indexOf(nq) !== -1); });
     return group('المؤسسات والبنوك', 'قسم للمؤسسات المالية والبنوك', '<p>' + t('بنوك وصناديق ومؤسسات تمويل وضمان تعرض برامجها هنا، وتستقبل طلبات تعارف من شركات موثقة. كل الأسماء والأرقام في هذا العرض أمثلة.') + '</p>') +
       '<section><div class="stats"><div><b>' + D.institutions.length + '</b><span>' + t('مؤسسة في العرض') + '</span></div><div><b>' + (kinds.length - 1) + '</b><span>' + t('نوع مؤسسة') + '</span></div><div><b>0</b><span>' + t('مبلغ يُمسك على الموقع') + '</span></div></div></section>' +
       group('كيف يعمل', 'من التوثيق إلى الاتفاق', ol(['توثيق المؤسسة والترخيص قبل ظهور الحساب.', 'نشر برنامج تمويل أو منتج بشروطه وحدوده.', 'استقبال طلبات من شركات موثقة، ثم إتمام الاتفاق خارج المنصة أو عبر جهة مرخصة.'].map(t))) +
-      group('الدليل', t('المؤسسات في العرض') + ' (' + list.length + ')', chips(kinds, S.inst.kind, 'i-kind') + '<div class="cards">' + list.map(instCard).join('') + '</div>') +
+      group('الدليل', t('المؤسسات في العرض') + ' (' + list.length + ')', field('ابحث بالاسم أو النوع', 'inst.q', S.inst.q || '') + chips(kinds, S.inst.kind, 'i-kind') + (list.length ? '' : callout('لا نتائج', t('غيّر البحث أو النوع.'))) + '<div class="cards">' + list.map(instCard).join('') + '</div>') +
       callout('ما لا نفعله', t('لا نمسك أموالًا ولا نحوّلها، ولا نضمن مؤسسة أو برنامجًا. الشروط من المؤسسة نفسها، ومراجعة الاتفاق مسؤولية الطرفين.'), true) +
       '<section><div class="row"><a class="btn primary" href="#/register">' + t('سجّل مؤسستك') + '</a><a class="btn" href="#/consultants">' + t('قسم المستشارين') + '</a></div><p class="hint">' + t('التسجيل يمر بمراجعة الترخيص، ولا توجد رسوم على الموقع.') + '</p></section>';
   }
@@ -393,7 +394,7 @@
     else if (k === 'reg.name') S.reg.name = v;
     else if (k === 'reg.idNo') S.reg.idNo = v.replace(/[^0-9]/g, '');
     else if (k === 'cons.q') S.cons.q = v;
-    else if (k === 'cons.q') S.cons.q = v;
+    else if (k === 'inst.q') S.inst.q = v;
     else if (k === 'cons.jname') S.cons.jname = v;
     else if (k === 'cons.jyears') S.cons.jyears = v;
     else if (k === 'cons.jbio') S.cons.jbio = v;
