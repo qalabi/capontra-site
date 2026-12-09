@@ -114,7 +114,7 @@
         '<div class="row">' + btn(open ? 'إخفاء التفاصيل' : 'التفاصيل', 'p-open', { arg: x.number, compact: true }) + btn(has(p.saved, x.number) ? 'محفوظ' : 'احفظ', 'p-save', { arg: x.number, compact: true, sel: has(p.saved, x.number) }) + rbtn('project:' + x.number, 'link') + '</div></div>';
     }).join('');
     return group('المشاريع', list.length + ' ' + t('مشاريع موثقة'), field('بحث بالاسم أو الدولة', 'proj.q', p.q) + chips(D.sectors, p.sector, 'p-sector') +
-      (list.length ? '' : callout('لا نتائج', 'غيّر البحث أو القطاع.')) + '<div class="grid">' + cards + '</div>' +
+      (list.length ? '' : callout('لا نتائج', t('غيّر البحث أو القطاع.'))) + '<div class="grid">' + cards + '</div>' +
       '<p class="muted">' + t('المحفوظ') + ': ' + p.saved.length + ' · ' + t('طلبات التعارف') + ': ' + p.intro.length + '. ' + t('كل المشاريع أمثلة للعرض، والمبالغ بالألف دولار.') + '</p>');
   }
 
@@ -242,12 +242,13 @@
 
   function qaHtml(q) {
     return '<div class="qa"><b>' + esc(q.text) + '</b><div class="kv"><span>' + esc(q.spec) + '</span><span>' + esc(q.by) + '</span><span>' + esc(q.days) + '</span></div>' +
-      (q.answer ? '<div class="ans"><b>' + esc(q.answer.by) + '</b><span>' + esc(q.answer.role) + '</span><p>' + esc(q.answer.text) + '</p></div>' : '<span class="badge pend">بانتظار الرد</span>') + '</div>';
+      (q.answer ? '<div class="ans"><b>' + esc(q.answer.by) + '</b><span>' + esc(q.answer.role) + '</span><p>' + esc(q.answer.text) + '</p></div>' : '<span class="badge pend">' + t('بانتظار الرد') + '</span>') + '</div>';
   }
 
   function consultants() {
     var specs = D.consultantSpecialties;
-    var list = D.consultants.filter(function (c) { return S.cons.spec === 'all' || c.spec === S.cons.spec; });
+    var nq = normAr(S.cons.q || '');
+    var list = D.consultants.filter(function (c) { return (S.cons.spec === 'all' || c.spec === S.cons.spec) && (!nq || normAr(c.name + ' ' + c.spec + ' ' + c.place + ' ' + c.bio + ' ' + c.langs).indexOf(nq) !== -1); });
     var qs = D.consultantQuestions.filter(function (q) { return S.cons.spec === 'all' || q.spec === S.cons.spec; });
     var answered = D.consultantQuestions.filter(function (q) { return q.answer; }).length;
     var mine = S.cons.mine.length ? '<div class="panel"><b>أسئلتك في هذا العرض</b>' + S.cons.mine.map(function (m) {
@@ -265,14 +266,14 @@
       : field('اسمك أو اسم مكتبك', 'cons.jname', S.cons.jname) + chips(specs.slice(1), S.cons.jspec, 'con-jspec') + field('سنوات الخبرة', 'cons.jyears', S.cons.jyears) +
         '<label class="field"><span class="label">نبذة قصيرة</span><textarea data-key="cons.jbio" rows="3" placeholder="التخصص، أهم الأعمال، اللغات.">' + esc(S.cons.jbio) + '</textarea></label>' +
         '<div class="row">' + btn('أرسل طلب الانضمام', 'con-join', { primary: true, disabled: !S.cons.jname.trim() || !S.cons.jbio.trim() }) + '</div>';
-    return group('المستشارون', 'قسم المستشارين', '<p>المستشار يقدّم طلب انضمام بملف فيه تخصصه وخبرته، ويظهر في الدليل، ويستقبل أسئلة من الزوار والمستثمرين ويجيب عنها. الاتفاق على الأجر يتم بين المستشار والعميل خارج المنصة.</p>') +
-      '<section><div class="stats"><div><b>' + D.consultants.length + '</b><span>مستشار في العرض</span></div><div><b>' + (specs.length - 1) + '</b><span>تخصص</span></div><div><b>' + answered + '</b><span>سؤالًا مجابًا</span></div></div></section>' +
-      group('كيف يعمل', 'أربع خطوات', ol(['يقدّم المستشار طلب انضمام: التخصص، سنوات الخبرة، والمستندات.', 'يُراجع الطلب ويظهر ملفه مع تخصصه ولغاته.', 'الزوار يرسلون أسئلة، والمستشار يجيب علنًا أو في محادثة بموافقة الطرفين.', 'الأجر والاتفاق بين المستشار والعميل خارج المنصة.'])) +
-      group('الدليل', 'المستشارون في العرض (' + list.length + ')', chips(specs, S.cons.spec, 'con-spec') + '<div class="cards">' + list.map(consCard).join('') + '</div>') +
+    return group('المستشارون', 'قسم المستشارين', '<p>' + t('المستشار يقدّم طلب انضمام بملف فيه تخصصه وخبرته، ويظهر في الدليل، ويستقبل أسئلة من الزوار والمستثمرين ويجيب عنها. الاتفاق على الأجر يتم بين المستشار والعميل خارج المنصة.') + '</p>') +
+      '<section><div class="stats"><div><b>' + D.consultants.length + '</b><span>' + t('مستشار في العرض') + '</span></div><div><b>' + (specs.length - 1) + '</b><span>' + t('تخصص') + '</span></div><div><b>' + answered + '</b><span>' + t('سؤالًا مجابًا') + '</span></div></div></section>' +
+      group('كيف يعمل', 'أربع خطوات', ol(['يقدّم المستشار طلب انضمام: التخصص، سنوات الخبرة، والمستندات.', 'يُراجع الطلب ويظهر ملفه مع تخصصه ولغاته.', 'الزوار يرسلون أسئلة، والمستشار يجيب علنًا أو في محادثة بموافقة الطرفين.', 'الأجر والاتفاق بين المستشار والعميل خارج المنصة.'].map(t))) +
+      group('الدليل', t('المستشارون في العرض') + ' (' + list.length + ')', field('ابحث بالاسم أو التخصص', 'cons.q', S.cons.q || '') + chips(specs, S.cons.spec, 'con-spec') + (list.length ? '' : callout('لا نتائج', t('غيّر البحث أو التخصص.'))) + '<div class="cards">' + list.map(consCard).join('') + '</div>') +
       group('اسأل', 'أرسل سؤالك', '<div class="split"><div class="panel">' + ask + '</div><div class="panel"><b>قبل أن ترسل</b><p class="hint">الأسئلة علنية في النسخة الحقيقية، فلا تضع بيانات شخصية أو أرقام حسابات. المنصة لا تضمن جودة الاستشارة، والمسؤولية على المستشار والعميل.</p></div></div>' + mine) +
-      group('الأسئلة والأجوبة', 'أسئلة وصلت للمستشارين (' + qs.length + ')', qs.length ? qs.map(qaHtml).join('') : '<p class="hint">لا توجد أسئلة في هذا التخصص بعد.</p>') +
+      group('الأسئلة والأجوبة', t('أسئلة وصلت للمستشارين') + ' (' + qs.length + ')', qs.length ? qs.map(qaHtml).join('') : '<p class="hint">' + t('لا توجد أسئلة في هذا التخصص بعد.') + '</p>') +
       group('انضم', 'انضم كمستشار', join) +
-      callout('لا مدفوعات على الموقع', 'لا توجد مدفوعات ولا حجوزات مدفوعة داخل المنصة. المستشار يتفق مع العميل مباشرة، وأي تحويل يتم خارج المنصة أو عبر جهة مرخصة.', true);
+      callout('لا مدفوعات على الموقع', t('لا توجد مدفوعات ولا حجوزات مدفوعة داخل المنصة. المستشار يتفق مع العميل مباشرة، وأي تحويل يتم خارج المنصة أو عبر جهة مرخصة.'), true);
   }
 
   var views = { '/': home, '/register': register, '/projects': projects, '/institutions': institutions, '/consultants': consultants, '/forum': forum, '/chat': chat, '/plan': plan, '/waitlist': waitlist, '/problems': problems };
@@ -391,6 +392,7 @@
     if (k === 'wl.email') { S.wl.email = v; if (S.wl.status === 'error') S.wl.status = ''; }
     else if (k === 'reg.name') S.reg.name = v;
     else if (k === 'reg.idNo') S.reg.idNo = v.replace(/[^0-9]/g, '');
+    else if (k === 'cons.q') S.cons.q = v;
     else if (k === 'cons.q') S.cons.q = v;
     else if (k === 'cons.jname') S.cons.jname = v;
     else if (k === 'cons.jyears') S.cons.jyears = v;
