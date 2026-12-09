@@ -9,7 +9,7 @@
     home: { role: 'investor' },
     reg: { role: 'entrepreneur', name: '', step: 1, agree: false, doc: 'id', docDone: false, selfie: false, cr: false, idNo: '', submitted: false },
     proj: { sector: 'all', q: '', open: null, saved: [], intro: [] },
-    feed: { filter: 'all', liked: [], openC: [], expanded: [], contact: [], shared: [], reported: [], drafts: {}, extra: {}, mine: [], post: '' },
+    feed: { filter: 'all', q: '', liked: [], openC: [], expanded: [], contact: [], shared: [], reported: [], drafts: {}, extra: {}, mine: [], post: '' },
     chat: { id: 1, consent: {}, msgs: {}, draft: '' },
     wl: { email: '', name: '', status: '', hp: '', t0: 0 },
     inst: { kind: 'all', open: null },
@@ -19,6 +19,7 @@
   var REASONS = ['محتوى مزعج أو إعلاني', 'احتيال أو انتحال صفة', 'محتوى مسيء', 'معلومات مضللة', 'سبب آخر'];
   var routes = [['/', 'الرئيسية'], ['/projects', 'المشاريع'], ['/institutions', 'المؤسسات والبنوك'], ['/consultants', 'المستشارون'], ['/forum', 'المنتدى'], ['/chat', 'المحادثات'], ['/register', 'التسجيل'], ['/problems', 'المشاكل'], ['/plan', 'الخطة'], ['/waitlist', 'قائمة الانتظار']];
 
+  function normAr(s) { return String(s == null ? '' : s).toLowerCase().replace(/[\u064B-\u0652\u0640\u0670]/g, '').replace(/[\u0623\u0625\u0622\u0671]/g, '\u0627').replace(/\u0649/g, '\u064A').replace(/\u0629/g, '\u0647').replace(/[^\w\u0600-\u06FF ]+/g, ' ').replace(/\s+/g, ' ').trim(); }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function has(a, x) { return a.indexOf(x) !== -1; }
   function flip(a, x) { var i = a.indexOf(x); if (i === -1) a.push(x); else a.splice(i, 1); }
@@ -108,7 +109,8 @@
     var f = S.feed;
     var opts = [{ value: 'all', label: 'الكل' }].concat(D.forumSections.map(function (x) { return { value: x.name, label: x.name }; }));
     var mine = f.mine.map(function (m) { return { id: m.id, name: 'أنت', role: 'عضو موثق', place: 'غير محدد', time: 'الآن', section: m.section, text: m.text, likes: 0, comments: [] }; });
-    var all = mine.concat(D.feedPosts).filter(function (p) { return f.filter === 'all' || p.section === f.filter; });
+    var nq = normAr(f.q || '');
+    var all = mine.concat(D.feedPosts).filter(function (p) { return (f.filter === 'all' || p.section === f.filter) && (!nq || normAr(p.text + ' ' + p.name + ' ' + p.section).indexOf(nq) !== -1); });
     var posts = all.map(function (p) {
       var comments = p.comments.concat(f.extra[p.id] || []);
       var liked = has(f.liked, p.id), exp = has(f.expanded, p.id), openC = has(f.openC, p.id), draft = f.drafts[p.id] || '';
@@ -127,7 +129,7 @@
     }).join('');
     return group('المنتدى', 'آخر المنشورات',
       '<div class="post composer"><div class="head">' + av('أنت') + '<div class="who"><b>أنت</b></div></div>' + field('شارك فكرة أو سؤالًا مع الأعضاء', 'feed.post', f.post) + btn('نشر', 'f-post', { compact: true, disabled: !f.post.trim() }) + '</div>' +
-      chips(opts, f.filter, 'f-filter') + posts + callout('الإشراف', 'المحتوى العام يُراقب بفلترة آلية وبلاغات المستخدمين ويراجعه مشرفون. المنشورات والأسماء هنا أمثلة.'));
+      chips(opts, f.filter, 'f-filter') + field('ابحث في المنشورات أو الأسماء', 'feed.q', f.q || '') + (posts ? '' : callout('لا نتائج', 'غيّر البحث أو القسم.')) + posts + callout('الإشراف', 'المحتوى العام يُراقب بفلترة آلية وبلاغات المستخدمين ويراجعه مشرفون. المنشورات والأسماء هنا أمثلة.'));
   }
 
   function chat() {
@@ -382,6 +384,7 @@
     else if (k === 'cons.jbio') S.cons.jbio = v;
     else if (k === 'proj.q') S.proj.q = v;
     else if (k === 'feed.post') S.feed.post = v;
+    else if (k === 'feed.q') S.feed.q = v;
     else if (k === 'chat.draft') S.chat.draft = v;
     else if (k.indexOf('feed.draft.') === 0) S.feed.drafts[k.slice(11)] = v;
     render();
