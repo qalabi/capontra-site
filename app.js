@@ -1,3 +1,38 @@
+/* QFORM — نقطة استقبال طلبات المواقع.
+   كل طلب بيتحفظ في شيت عند صاحب المواقع، وبيوصله بريد من حسابه هو نفسه.
+   مفيش وسيط بريد تالت طرف، فمفيش سبام. */
+var QFORM = (function () {
+  var URL = 'https://script.google.com/macros/s/AKfycbw3fU9VHVd9YzD7nPCxQSh5SZqvLqXXOEkNzSjlmUiDmdhr5C62ba9LsJzamLESYcUy/exec';
+  var T = 'qf-2026-9c41d7b2';
+  function send(site, form, fields) {
+    var f = {}, k;
+    fields = fields || {};
+    for (k in fields) {
+      if (!Object.prototype.hasOwnProperty.call(fields, k)) continue;
+      if (k === 'access_key' || k === 'from_name' || k === 'subject') continue;
+      f[k] = fields[k];
+    }
+    var name = form || fields.subject || 'طلب جديد';
+    return fetch(URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ t: T, site: site, form: name, fields: f })
+    }).then(function (r) {
+      if (!r.ok) return bad(r.status);
+      return r.json().then(function (j) {
+        var ok = !!(j && j.ok);
+        return { ok: ok, status: r.status, json: function () { return Promise.resolve({ success: ok }); } };
+      }, function () {
+        return { ok: true, status: r.status, json: function () { return Promise.resolve({ success: true }); } };
+      });
+    }).catch(function () { return bad(0); });
+  }
+  function bad(status) {
+    return { ok: false, status: status, json: function () { return Promise.resolve({ success: false }); } };
+  }
+  return { send: send };
+})();
+
 (function () {
   'use strict';
   var D = window.DATA;
@@ -336,7 +371,7 @@
       hist.push(now);
       try { localStorage.setItem(KEY, JSON.stringify(hist)); } catch (e) {}
       w.status = 'sending';
-      fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({ access_key: 'e7067274-05b6-41ab-8166-37b385cc2ce0', subject: 'Capontra \u2014 waitlist: ' + (w.source || 'website'), from_name: 'Capontra', name: 'Capontra waitlist', email: em, message: 'Waitlist signup from the Capontra page.' }) })
+      QFORM.send('capontra-site', null, { access_key: 'e7067274-05b6-41ab-8166-37b385cc2ce0', subject: 'Capontra \u2014 waitlist: ' + (w.source || 'website'), from_name: 'Capontra', name: 'Capontra waitlist', email: em, message: 'Waitlist signup from the Capontra page.' })
         .then(function (r) { return r.json(); })
         .then(function (j) { w.status = j && j.success ? 'done' : 'error'; render(); })
         .catch(function () { w.status = 'error'; render(); });
