@@ -629,4 +629,6 @@ window.I18N_EN = {
   "سبب الإبلاغ": "Reason for the report",
   "الأردن": "Jordan",
   "العربية": "Arabic",
+  ') قيد المراجعة.': ') is under review.',
+  'دي محاكاة: مفيش رقم عضوية ومفيش بيانات اتحفظت. لما المنصة تفتح، هتلاقيها على قائمة الانتظار.': 'This is a simulation: there is no membership number and nothing was saved. When the platform opens, you will find it on the waitlist.',
 };

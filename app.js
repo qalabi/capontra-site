@@ -87,9 +87,6 @@ var QFORM = (function () {
   function ol(items) { return '<ol class="list">' + items.map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('') + '</ol>'; }
   function group(label, heading, body) { return '<section><div><div class="label">' + esc(t(label)) + '</div><h2>' + esc(t(heading)) + '</h2></div>' + body + '</section>'; }
   function av(name, sm) { return '<span class="av' + (sm ? ' sm' : '') + '" aria-hidden="true">' + esc((t(name) || name).trim().charAt(0)) + '</span>'; }
-  function mid(name) { var h = 0, i; for (i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) % 900000; return 'CP-' + String(100000 + h); }
-  var MY_ID = 'CP-482913';
-  function memberId(name) { return name === 'أنت' ? MY_ID : mid(name); }
   function isReported(k) { return has(S.reports, k); }
   function rbtn(key, cls) { return '<button type="button" class="' + (cls || 'link') + '" data-a="report" data-arg="' + esc(key) + '"' + (isReported(key) ? ' disabled' : '') + '>' + t(isReported(key) ? 'تم الإبلاغ' : 'إبلاغ') + '</button>'; }
   function nameBtn(name) { return '<button type="button" class="name" data-a="profile" data-arg="' + esc(name) + '">' + esc(t(name)) + '</button>'; }
@@ -132,7 +129,7 @@ var QFORM = (function () {
     if (r.step === 3) body += '<p>المحادثات الخاصة لا تُراقب إلا بموافقة الطرفين صراحة. تُسجل الموافقة بالوقت.</p>' +
       btn(r.agree ? 'وافقت على الشروط' : 'أوافق على الشروط وسياسة الخصوصية', 'reg-agree', { sel: r.agree }) +
       '<div class="row">' + btn('رجوع', 'reg-go', { arg: 2 }) + btn('إنهاء', 'reg-go', { arg: 4, disabled: !r.agree, primary: true }) + '</div>';
-    if (r.step === 4) body += callout('تم استلام الطلب', 'شكرًا ' + esc(r.name) + t('. حسابك (') + roleLabel(r.role) + t(') قيد المراجعة، ورقم عضويتك ') + MY_ID + ' (مثال). هذه محاكاة ولم يُحفظ أي شيء.') + btn('ابدأ من جديد', 'reg-reset', { compact: true });
+    if (r.step === 4) body += callout('تم استلام الطلب', 'شكرًا ' + esc(r.name) + t('. حسابك (') + roleLabel(r.role) + t(') قيد المراجعة.') + ' ' + t('دي محاكاة: مفيش رقم عضوية ومفيش بيانات اتحفظت. لما المنصة تفتح، هتلاقيها على قائمة الانتظار.')) + btn('ابدأ من جديد', 'reg-reset', { compact: true });
     return group('التسجيل', r.step > 3 ? 'تم الإرسال' : t('الخطوة ') + r.step + t(' من 3: ') + t(labels[r.step - 1]), body);
   }
 
