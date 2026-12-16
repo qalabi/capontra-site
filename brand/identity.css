@@ -26,7 +26,7 @@
 /* ------------------------------------------------------------------ identity
    حزمة الهوية ١ — الصفحة ٧ (١٥ ديسمبر ٢٠٢٦). اللون من الحزمة، والخطوط
    مستضافة مع الموقع نفسه، والأيقونات كلها من brand/. */
-body{font-family:'Sora','IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',sans-serif}
-h1,h2,h3,.brand,.wordmark,.site-name{font-family:'Sora','IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',sans-serif}
+body{font-family:'IBM Plex Sans Arabic','Sora',system-ui,-apple-system,'Segoe UI',sans-serif}
+h1,h2,h3,.brand,.wordmark,.site-name{font-family:'IBM Plex Sans Arabic','Sora',system-ui,-apple-system,'Segoe UI',sans-serif}
 header img[src$="brand/mark.svg"],.topbar img[src$="mark.svg"]{height:34px;width:34px}
 
