@@ -2,6 +2,10 @@
    Keys are the Arabic UI strings used in app.js. Missing keys fall back to Arabic,
    so the page never breaks while the dictionary grows. */
 window.I18N_EN = {
+  /* أمثلة توضيحية */
+  'مثال توضيحي': 'Illustrative example',
+  'عضو': 'Member',
+
   /* ترتيب المنشورات */
   'الأحدث': 'Newest',
   'الأكثر تفاعلًا': 'Most engaged',
