@@ -56,7 +56,7 @@ var QFORM = (function () {
     home: { role: 'investor' },
     reg: { role: 'entrepreneur', name: '', step: 1, agree: false, doc: 'id', docDone: false, selfie: false, cr: false, idNo: '', submitted: false },
     proj: { sector: 'all', q: '', open: null, saved: [], intro: [] },
-    feed: { filter: 'all', q: '', liked: [], openC: [], expanded: [], contact: [], shared: [], reported: [], saved: [], drafts: {}, extra: {}, mine: [], post: '' },
+    feed: { filter: 'all', sort: 'new', q: '', liked: [], openC: [], expanded: [], contact: [], shared: [], reported: [], saved: [], drafts: {}, extra: {}, mine: [], post: '' },
     chat: { id: 1, consent: {}, msgs: {}, draft: '' },
     wl: { email: '', name: '', status: '', hp: '', t0: 0 },
     inst: { kind: 'all', open: null, q: '' },
@@ -156,6 +156,13 @@ var QFORM = (function () {
     var mine = f.mine.map(function (m) { return { id: m.id, name: 'أنت', role: 'عضو موثق', place: 'غير محدد', time: 'الآن', section: m.section, text: m.text, likes: 0, comments: [] }; });
     var nq = normAr(f.q || '');
     var all = mine.concat(D.feedPosts).filter(function (p) { return (f.filter === 'all' || (f.filter === 'saved' ? has(f.saved, p.id) : p.section === f.filter)) && (!nq || normAr(p.text + ' ' + p.name + ' ' + p.section).indexOf(nq) !== -1); });
+    if ((f.sort || 'new') === 'top') {
+      all = all.slice().sort(function (a, b) {
+        var ea = a.likes + a.comments.length + (has(f.liked, a.id) ? 1 : 0) + (f.extra[a.id] || []).length;
+        var eb = b.likes + b.comments.length + (has(f.liked, b.id) ? 1 : 0) + (f.extra[b.id] || []).length;
+        return eb - ea;
+      });
+    }
     var posts = all.map(function (p) {
       var comments = p.comments.concat(f.extra[p.id] || []);
       var liked = has(f.liked, p.id), exp = has(f.expanded, p.id), openC = has(f.openC, p.id), draft = f.drafts[p.id] || '';
@@ -175,7 +182,7 @@ var QFORM = (function () {
     }).join('');
     return group('المنتدى', 'آخر المنشورات',
       '<div class="post composer"><div class="head">' + av('أنت') + '<div class="who"><b>أنت</b></div></div>' + field('شارك فكرة أو سؤالًا مع الأعضاء', 'feed.post', f.post) + btn('نشر', 'f-post', { compact: true, disabled: !f.post.trim() }) + '</div>' +
-      chips(opts, f.filter, 'f-filter') + field('ابحث في المنشورات أو الأسماء', 'feed.q', f.q || '') + (posts ? '' : callout('لا نتائج', 'غيّر البحث أو القسم.')) + posts + callout('الإشراف', 'المحتوى العام يُراقب بفلترة آلية وبلاغات المستخدمين ويراجعه مشرفون. المنشورات والأسماء هنا أمثلة.'));
+      chips(opts, f.filter, 'f-filter') + chips([{ value: 'new', label: 'الأحدث' }, { value: 'top', label: 'الأكثر تفاعلًا' }], f.sort || 'new', 'f-sort') + field('ابحث في المنشورات أو الأسماء', 'feed.q', f.q || '') + (posts ? '' : callout('لا نتائج', 'غيّر البحث أو القسم.')) + posts + callout('الإشراف', 'المحتوى العام يُراقب بفلترة آلية وبلاغات المستخدمين ويراجعه مشرفون. المنشورات والأسماء هنا أمثلة.'));
   }
 
   function chat() {
@@ -386,6 +393,7 @@ var QFORM = (function () {
     'p-save': function (a) { flip(S.proj.saved, Number(a)); },
     'p-intro': function (a) { flip(S.proj.intro, Number(a)); },
     'f-filter': function (a) { S.feed.filter = a; },
+    'f-sort': function (a) { S.feed.sort = a; },
     'f-exp': function (a) { flip(S.feed.expanded, Number(a)); },
     'f-like': function (a) { flip(S.feed.liked, Number(a)); },
     'f-cm': function (a) { flip(S.feed.openC, Number(a)); },
