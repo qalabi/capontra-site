@@ -275,7 +275,7 @@ var QFORM = (function () {
 
   function consCard(c) {
     var sel = S.cons.to === c.name;
-    return '<div class="item"><div class="tagrow"><span class="badge">' + esc(t(c.spec)) + '</span><span class="muted">' + esc(t(c.place)) + '</span></div>' +
+    return '<div class="item"><div class="tagrow"><span class="exbadge">' + t('مثال توضيحي') + '</span><span class="badge">' + esc(t(c.spec)) + '</span><span class="muted">' + esc(t(c.place)) + '</span></div>' +
       '<h3>' + esc(t(c.name)) + '</h3><p>' + esc(t(c.bio)) + '</p>' +
       '<div class="kv"><span>' + esc(t(c.years)) + '</span><span>' + esc(t(c.langs)) + '</span><span>' + esc(t(c.answers)) + '</span></div>' +
       '<div class="row">' + btn(sel ? 'مختار لسؤالك' : 'اسأل هذا المستشار', 'con-pick', { arg: c.name, compact: true, sel: sel }) + '</div></div>';
