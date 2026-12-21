@@ -56,7 +56,7 @@ var QFORM = (function () {
     home: { role: 'investor' },
     reg: { role: 'entrepreneur', name: '', step: 1, agree: false, doc: 'id', docDone: false, selfie: false, cr: false, idNo: '', submitted: false },
     proj: { sector: 'all', q: '', open: null, saved: [], intro: [] },
-    feed: { filter: 'all', q: '', liked: [], openC: [], expanded: [], contact: [], shared: [], reported: [], drafts: {}, extra: {}, mine: [], post: '' },
+    feed: { filter: 'all', q: '', liked: [], openC: [], expanded: [], contact: [], shared: [], reported: [], saved: [], drafts: {}, extra: {}, mine: [], post: '' },
     chat: { id: 1, consent: {}, msgs: {}, draft: '' },
     wl: { email: '', name: '', status: '', hp: '', t0: 0 },
     inst: { kind: 'all', open: null, q: '' },
@@ -152,10 +152,10 @@ var QFORM = (function () {
 
   function forum() {
     var f = S.feed;
-    var opts = [{ value: 'all', label: 'الكل' }].concat(D.forumSections.map(function (x) { return { value: x.name, label: x.name }; }));
+    var opts = [{ value: 'all', label: 'الكل' }, { value: 'saved', label: 'المحفوظات' }].concat(D.forumSections.map(function (x) { return { value: x.name, label: x.name }; }));
     var mine = f.mine.map(function (m) { return { id: m.id, name: 'أنت', role: 'عضو موثق', place: 'غير محدد', time: 'الآن', section: m.section, text: m.text, likes: 0, comments: [] }; });
     var nq = normAr(f.q || '');
-    var all = mine.concat(D.feedPosts).filter(function (p) { return (f.filter === 'all' || p.section === f.filter) && (!nq || normAr(p.text + ' ' + p.name + ' ' + p.section).indexOf(nq) !== -1); });
+    var all = mine.concat(D.feedPosts).filter(function (p) { return (f.filter === 'all' || (f.filter === 'saved' ? has(f.saved, p.id) : p.section === f.filter)) && (!nq || normAr(p.text + ' ' + p.name + ' ' + p.section).indexOf(nq) !== -1); });
     var posts = all.map(function (p) {
       var comments = p.comments.concat(f.extra[p.id] || []);
       var liked = has(f.liked, p.id), exp = has(f.expanded, p.id), openC = has(f.openC, p.id), draft = f.drafts[p.id] || '';
@@ -167,6 +167,7 @@ var QFORM = (function () {
         '<button type="button" class="' + (liked ? 'on' : '') + '" data-a="f-like" data-arg="' + p.id + '">' + (liked ? 'أعجبني ✓' : 'أعجبني') + '</button>' +
         '<button type="button" data-a="f-cm" data-arg="' + p.id + '">' + t('تعليق') + '</button>' +
         '<button type="button" class="' + (has(f.shared, p.id) ? 'on' : '') + '" data-a="f-share" data-arg="' + p.id + '">' + (has(f.shared, p.id) ? 'تمت المشاركة' : 'مشاركة') + '</button>' +
+        '<button type="button" class="' + (has(f.saved, p.id) ? 'on' : '') + '" data-a="f-save" data-arg="' + p.id + '">' + (has(f.saved, p.id) ? t('محفوظ ✓') : t('حفظ')) + '</button>' +
         '<button type="button" class="' + (has(f.contact, p.id) ? 'on' : '') + '" data-a="f-contact" data-arg="' + p.id + '">' + (has(f.contact, p.id) ? 'تم الطلب' : 'تواصل') + '</button></div>' +
         (has(f.contact, p.id) ? '<p class="muted">أُرسل طلب تواصل إلى ' + esc(p.name) + '. تُفتح المحادثة الخاصة بعد موافقة الطرفين على الإشراف.</p>' : '') +
         (openC ? '<div class="comments">' + comments.map(function (c, ci) { return '<div class="comment">' + av(c.n, true) + '<div class="bubble">' + nameBtn(c.n) + '<span>' + esc(t(c.r)) + '</span><p>' + esc(t(c.t)) + '</p>' + rbtn('comment:' + p.id + ':' + ci, 'link') + '</div></div>'; }).join('') +
@@ -389,6 +390,7 @@ var QFORM = (function () {
     'f-like': function (a) { flip(S.feed.liked, Number(a)); },
     'f-cm': function (a) { flip(S.feed.openC, Number(a)); },
     'f-share': function (a) { flip(S.feed.shared, Number(a)); },
+    'f-save': function (a) { flip(S.feed.saved, Number(a)); },
     'f-contact': function (a) { flip(S.feed.contact, Number(a)); },
     'f-addc': function (a) { var t = (S.feed.drafts[a] || '').trim(); if (t) { (S.feed.extra[a] = S.feed.extra[a] || []).push({ n: 'أنت', r: 'عضو موثق', t: t }); S.feed.drafts[a] = ''; } },
     'f-post': function () { var t = S.feed.post.trim(); if (t) { S.feed.mine.unshift({ id: 100 + S.feed.mine.length, text: t, section: S.feed.filter === 'all' ? D.forumSections[0].name : S.feed.filter }); S.feed.post = ''; } },
