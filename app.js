@@ -327,7 +327,11 @@ var QFORM = (function () {
     while ((n = w.nextNode())) nodes.push(n);
     nodes.forEach(function (node) {
       var s = node.nodeValue, k = s.trim();
-      if (k && Object.prototype.hasOwnProperty.call(d, k)) node.nodeValue = s.replace(k, d[k]);
+      if (!k) return;
+      if (Object.prototype.hasOwnProperty.call(d, k)) { node.nodeValue = s.replace(k, d[k]); return; }
+      /* whitespace inside a node can differ from the dictionary key: try a normalised match */
+      var kn = k.replace(/\s+/g, ' ');
+      if (kn !== k && Object.prototype.hasOwnProperty.call(d, kn)) node.nodeValue = s.replace(k, d[kn]);
     });
     [].forEach.call(root.querySelectorAll('[placeholder],[aria-label],[title]'), function (el) {
       ['placeholder', 'aria-label', 'title'].forEach(function (at) {
