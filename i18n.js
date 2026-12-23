@@ -743,3 +743,8 @@ Object.assign(window.I18N_EN, {
   'ملف مشروع': 'project profile',
   'ملفات المشاريع': 'Project profiles'
 });
+
+Object.assign(window.I18N_EN, {
+  "الهوية والترخيص هيتُراجعوا قبل ظهور الحساب. المراجعة نفسها مش مبنية في النسخة التجريبية.": "Identity and licence will be reviewed before an account appears. That review itself is not built in this preview.",
+  "توثيق المؤسسة والترخيص قبل ظهور الحساب (مخطط للإطلاق، مش مبني في العرض التجريبي).": "Verify the institution and licence before the account appears (planned for launch, not built in this preview)."
+});
