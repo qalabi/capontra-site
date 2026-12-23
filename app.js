@@ -99,7 +99,7 @@ var QFORM = (function () {
         '<div class="panel"><h3>' + t('المؤسسات والبنوك') + '</h3><p>' + t('برامج تمويل وضمان من بنوك وصناديق ومؤسسات تمويل، وطلب تعارف من شركات موثقة.') + '</p><a class="btn" href="#/institutions">' + t('افتح القسم') + '</a></div>' +
         '<div class="panel"><h3>' + t('المستشارون') + '</h3><p>' + t('مستشارون يقدّمون طلب انضمام بملف وخبرة، والناس تسألهم ويجيبون. الاتفاق على الأجر خارج المنصة.') + '</p><a class="btn" href="#/consultants">' + t('افتح القسم') + '</a></div>' +
         '</div>') +
-      group('شاهد', 'شرح قصير للمنصة', '<video class="demo" src="' + esc(VID.src) + '" poster="' + esc(VID.poster) + '" muted autoplay loop playsinline controls preload="metadata" aria-label="فيديو يشرح كابنترا"></video><p class="muted">' + t('الفيديو بدون صوت، ومدته أقل من دقيقة.') + '</p>') +
+      (LANG === 'en' ? '' : group('شاهد', 'شرح قصير للمنصة', '<video class="demo" src="' + esc(VID.src) + '" poster="' + esc(VID.poster) + '" muted autoplay loop playsinline controls preload="metadata" aria-label="فيديو يشرح كابنترا"></video><p class="muted">' + t('الفيديو بدون صوت، ومدته أقل من دقيقة.') + '</p>')) +
       group('ابدأ', 'من أنت على المنصة؟', chips(D.roles, S.home.role, 'home-role') +
         '<div class="panel"><h3>' + esc(t(info.title)) + '</h3><p>' + esc(t(info.text)) + '</p>' + ol(info.steps.map(t)) + '<a class="btn" href="#/register">' + t('ابدأ التسجيل') + '</a></div>') +
       group('لماذا', 'كل الأطراف في مكان واحد', '<div class="grid">' + [
@@ -475,7 +475,7 @@ var QFORM = (function () {
   Array.prototype.forEach.call(document.querySelectorAll('[data-i18n]'), function (el) {
     el.textContent = t(el.getAttribute('data-i18n'));
   });
-  if (LANG === 'en') { document.title = 'Capontra · preview build'; }
+  if (LANG === 'en') { document.title = 'Capontra — connecting investors, founders and banks'; }
   document.documentElement.lang = LANG === 'en' ? 'en' : 'ar';
   document.documentElement.dir = LANG === 'en' ? 'ltr' : 'rtl';
   var langA = document.getElementById('lang-switch');
