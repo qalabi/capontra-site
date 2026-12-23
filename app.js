@@ -55,7 +55,7 @@ var QFORM = (function () {
   var S = {
     home: { role: 'investor' },
     reg: { role: 'entrepreneur', name: '', step: 1, agree: false, doc: 'id', docDone: false, selfie: false, cr: false, idNo: '', submitted: false },
-    proj: { sector: 'all', q: '', open: null, saved: [], intro: [] },
+    proj: { sector: 'all', q: '', open: null, saved: [], intro: [], demo: false },
     feed: { filter: 'all', sort: 'new', q: '', liked: [], openC: [], expanded: [], contact: [], shared: [], reported: [], saved: [], drafts: {}, extra: {}, mine: [], post: '' },
     chat: { id: 1, consent: {}, msgs: {}, draft: '' },
     wl: { email: '', name: '', status: '', hp: '', t0: 0 },
@@ -64,7 +64,7 @@ var QFORM = (function () {
     reports: [], modal: null
   };
   var REASONS = ['محتوى مزعج أو إعلاني', 'احتيال أو انتحال صفة', 'محتوى مسيء', 'معلومات مضللة', 'سبب آخر'];
-  var routes = [['/', 'الرئيسية'], ['/projects', 'المشاريع'], ['/institutions', 'المؤسسات والبنوك'], ['/consultants', 'المستشارون'], ['/forum', 'المنتدى'], ['/chat', 'المحادثات'], ['/register', 'التسجيل'], ['/problems', 'المشاكل'], ['/plan', 'الخطة'], ['/waitlist', 'قائمة الانتظار']];
+  var routes = [['/', 'الرئيسية'], ['/projects', 'المشاريع'], ['/account', 'حسابي'], ['/institutions', 'المؤسسات والبنوك'], ['/consultants', 'المستشارون'], ['/forum', 'المنتدى'], ['/chat', 'المحادثات'], ['/register', 'التسجيل'], ['/problems', 'المشاكل'], ['/plan', 'الخطة'], ['/waitlist', 'قائمة الانتظار']];
 
   function normAr(s) { return String(s == null ? '' : s).toLowerCase().replace(/[\u064B-\u0652\u0640\u0670]/g, '').replace(/[\u0623\u0625\u0622\u0671]/g, '\u0627').replace(/\u0649/g, '\u064A').replace(/\u0629/g, '\u0647').replace(/[^\w\u0600-\u06FF ]+/g, ' ').replace(/\s+/g, ' ').trim(); }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -109,7 +109,7 @@ var QFORM = (function () {
       callout('لا نمسك أموالًا', t('المنصة تجمع الأطراف فقط. أي اتفاق أو تحويل مالي يتم بين الطرفين مباشرة أو عبر جهة مرخصة.'), true);
   }
 
-  function register() {
+  function registerSim() {
     var r = S.reg, labels = ['بيانات الحساب', 'توثيق الهوية (KYC)', 'الموافقة'];
     var body = '<div class="steps">' + labels.map(function (l, i) { return '<span class="' + (i + 1 <= r.step ? 'on' : '') + '">' + (i + 1) + '. ' + t(l) + '</span>'; }).join('') + '</div>';
     if (r.step === 1) body += chips(D.roles, r.role, 'reg-role') + field('الاسم أو اسم المؤسسة', 'reg.name', r.name) + btn('التالي', 'reg-go', { arg: 2, disabled: r.name.trim().length < 2, primary: true });
@@ -135,7 +135,7 @@ var QFORM = (function () {
 
   var OWNERS = ['صاحب مشروع (مثال ١)', 'صاحبة مشروع (مثال ٢)', 'صاحب مشروع (مثال ٣)', 'صاحبة مشروع (مثال ٤)', 'صاحب مشروع (مثال ٥)', 'صاحبة مشروع (مثال ٦)'];
   function owner(x) { return OWNERS[(x.number - 1) % OWNERS.length]; }
-  function projects() {
+  function demoProjects() {
     var p = S.proj;
     var list = D.projects.filter(function (x) { return (p.sector === 'all' || x.sector === p.sector) && (p.q === '' || x.name.indexOf(p.q) !== -1 || x.country.indexOf(p.q) !== -1); });
     var cards = list.map(function (x) {
@@ -317,7 +317,19 @@ var QFORM = (function () {
       callout('لا مدفوعات على الموقع', t('لا توجد مدفوعات ولا حجوزات مدفوعة داخل المنصة. المستشار يتفق مع العميل مباشرة، وأي تحويل يتم خارج المنصة أو عبر جهة مرخصة.'), true);
   }
 
-  var views = { '/': home, '/register': register, '/projects': projects, '/institutions': institutions, '/consultants': consultants, '/forum': forum, '/chat': chat, '/plan': plan, '/waitlist': waitlist, '/problems': problems };
+  /* الحسابات الحقيقية وملفات المشاريع: الشغل كله في auth.js */
+  function projects() {
+    var p = S.proj;
+    var head = group('المشاريع', window.CapAuth ? CapAuth.projectsHeading() : '', window.CapAuth ? CapAuth.projectsHtml() : '');
+    var demo = p.demo
+      ? '<section><div class="label">' + t('عرض توضيحي') + '</div><div class="callout warn"><b>' + t('بيانات وهمية للعرض فقط') + '</b>' + t('دي ملفات مشاريع أمثلة من النسخة القديمة، بأرقام وهمية. مش حسابات حقيقية ومش عروض تمويل، ومفيش أي رقم عضوية.') + '</div></section>' + demoProjects()
+      : '<section><div class="row">' + btn('عرض توضيحي ببيانات وهمية', 'p-demo', { compact: true }) + '</div></section>';
+    return head + demo;
+  }
+  function register() { return window.CapAuth ? CapAuth.view('register') : ''; }
+  function account() { return window.CapAuth ? CapAuth.view('account') : ''; }
+
+  var views = { '/': home, '/register': register, '/register-sim': registerSim, '/account': account, '/projects': projects, '/institutions': institutions, '/consultants': consultants, '/forum': forum, '/chat': chat, '/plan': plan, '/waitlist': waitlist, '/problems': problems };
   function path() { var h = location.hash.replace(/^#/, ''); return views[h] ? h : '/'; }
 
   /* translate text nodes and attributes that were not routed through t() */
@@ -345,7 +357,7 @@ var QFORM = (function () {
     var p = path();
     var st = S.reg.step > 3 ? 'قيد المراجعة' : 'غير موثق';
     var sample = !(S.reg.submitted || S.reg.step > 1 || String(S.reg.name || '').trim());
-    document.getElementById('acct').innerHTML = '<span class="av sm" aria-hidden="true">' + (LANG === 'en' ? 'Y' : 'أ') + '</span><span><b>' + t('حسابك') + '</b>' + (sample ? ' · ' + t('مثال') : '') + '</span><span class="badge' + (S.reg.step > 3 ? ' pend' : '') + '">' + (sample ? t('مثال') : t(st)) + '</span><button type="button" class="link" data-a="profile" data-arg="أنت">' + t('حسابي') + '</button>';
+    document.getElementById('acct').innerHTML = window.CapAuth ? CapAuth.acct() : '';
     nav.innerHTML = routes.map(function (r) { return '<a href="#' + r[0] + '"' + (r[0] === p ? ' class="on" aria-current="page"' : '') + '>' + esc(t(r[1])) + '</a>'; }).join('');
     var focus = document.activeElement && document.activeElement.getAttribute && document.activeElement.getAttribute('data-key');
     var pos = focus ? document.activeElement.selectionStart : null;
@@ -398,6 +410,7 @@ var QFORM = (function () {
     'p-open': function (a) { a = Number(a); S.proj.open = S.proj.open === a ? null : a; },
     'p-save': function (a) { flip(S.proj.saved, Number(a)); },
     'p-intro': function (a) { flip(S.proj.intro, Number(a)); },
+    'p-demo': function () { S.proj.demo = !S.proj.demo; },
     'f-filter': function (a) { S.feed.filter = a; },
     'f-sort': function (a) { S.feed.sort = a; },
     'f-exp': function (a) { flip(S.feed.expanded, Number(a)); },

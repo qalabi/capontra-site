@@ -731,3 +731,15 @@ Object.assign(window.I18N_EN, {
   if (document.readyState === 'complete') setTimeout(pass, 400);
   else window.addEventListener('load', function () { setTimeout(pass, 400); });
 })();
+
+/* نصوص الحسابات الحقيقية وملفات المشاريع — 2026-12-23 */
+Object.assign(window.I18N_EN, {
+  'حسابي': 'My account',
+  'عرض توضيحي': 'Illustrative view',
+  'عرض توضيحي ببيانات وهمية': 'Illustrative view with sample data',
+  'بيانات وهمية للعرض فقط': 'Sample data for illustration only',
+  'دي ملفات مشاريع أمثلة من النسخة القديمة، بأرقام وهمية. مش حسابات حقيقية ومش عروض تمويل، ومفيش أي رقم عضوية.': 'These are sample project profiles from the earlier version, with invented numbers. They are not real accounts and not funding offers, and there is no membership number.',
+  'سجّل دخولك تشوف ملفات المشاريع': 'Sign in to see project profiles',
+  'ملف مشروع': 'project profile',
+  'ملفات المشاريع': 'Project profiles'
+});
