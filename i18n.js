@@ -28,7 +28,7 @@ window.I18N_EN = {
   'قائمة الانتظار': 'Waitlist',
   /* header */
   'كابنترا · Capontra': 'Capontra',
-  'نسخة تجريبية': 'Preview build',
+  'نسخة تجريبية': 'Preview: sample data only',
   'مكان واحد يجمع المستثمرين ورجال الأعمال والبنوك ورواد الأعمال. كل البيانات في هذا العرض أمثلة.': 'One place for investors, business owners, banks and founders. Every record in this preview is sample data.',
   'عرض تجريبي. لا يوجد تسجيل حقيقي ولا أموال. الشيء الوحيد الذي يُرسل هو بريدك في صفحة قائمة الانتظار.': 'Preview build. No real registration and no money. The only thing that is sent is your email on the waitlist page.',
   /* home stats */
