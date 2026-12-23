@@ -348,6 +348,8 @@ var QFORM = (function () {
     var y = window.scrollY;
     app.innerHTML = views[p]();
     translateDom(app);
+    /* also translate the static markup that lives in index.html outside #app */
+    translateDom(document.body);
     renderModal();
     window.scrollTo(0, y);
     if (focus) { var el = app.querySelector('[data-key="' + focus + '"]'); if (el) { el.focus(); try { el.setSelectionRange(pos, pos); } catch (e) {} } }
