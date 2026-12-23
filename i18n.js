@@ -707,3 +707,27 @@ Object.assign(window.I18N_EN, {
  "© 2026 كابنترا · Capontra — جميع الحقوق محفوظة. يُمنع نسخ الموقع أو تصميمه أو بياناته أو إعادة نشره دون إذن كتابي. · All rights reserved.": "© 2026 Capontra — All rights reserved. Copying the site, its design or its data, or republishing them without written permission, is not allowed.",
  "من يبدأ بلا تاريخ يصعب عليه إقناع مستثمر أو عميل، خصوصًا مع حجم الاحتيال الاستثماري المذكور أعلاه. هذا استنتاج منطقي، ولم أجد رقمًا مستقلًا يقيسه.": "Starting with no history makes it hard to convince an investor or a client, especially given the scale of investment fraud above. This is a logical inference, and I found no independent number that measures it."
 });
+
+/* Late pass: some markup (the footer, blocks added after the first render) is written
+   after app.js has already translated the page. Re-run the same lookup once the page
+   has fully loaded, only in English. */
+(function () {
+  function pass() {
+    try {
+      if ((document.documentElement.lang || '') !== 'en') return;
+      var d = window.I18N_EN || {};
+      var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null), n, nodes = [];
+      while ((n = w.nextNode())) nodes.push(n);
+      nodes.forEach(function (node) {
+        var s = node.nodeValue, k = s.trim();
+        if (!k || !/[\u0600-\u06FF]/.test(k)) return;
+        var kn = k.replace(/\s+/g, ' ');
+        var hit = Object.prototype.hasOwnProperty.call(d, k) ? d[k]
+                : Object.prototype.hasOwnProperty.call(d, kn) ? d[kn] : null;
+        if (hit) node.nodeValue = s.replace(k, hit);
+      });
+    } catch (e) {}
+  }
+  if (document.readyState === 'complete') setTimeout(pass, 400);
+  else window.addEventListener('load', function () { setTimeout(pass, 400); });
+})();
