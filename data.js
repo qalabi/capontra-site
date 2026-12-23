@@ -497,3 +497,18 @@ DATA.consultantQuestions = [
     }
   }
 ];
+
+window.DATA.investors = [
+  { id: 1, name: 'مستثمر فردي (مثال ١)', kind: 'angel', kindLabel: 'مستثمر فردي', place: 'كندا', chequeMin: 25000, chequeMax: 100000, sectors: ['تقنية', 'صحة'], stages: ['بذرة', 'نمو'], about: 'يستثمر في أول جولة خارجية، ويسأل عن عملاء فعليين قبل أي رقم توقّع.' },
+  { id: 2, name: 'صندوق رأس مال (مثال ٢)', kind: 'vc', kindLabel: 'صندوق رأس مال', place: 'الإمارات', chequeMin: 250000, chequeMax: 2000000, sectors: ['تقنية', 'طاقة'], stages: ['نمو', 'توسعة'], about: 'يشترط إيرادات متكررة ومؤشرات نمو لستة أشهر على الأقل.' },
+  { id: 3, name: 'مكتب عائلة (مثال ٣)', kind: 'family', kindLabel: 'مكتب عائلة', place: 'السعودية', chequeMin: 500000, chequeMax: 5000000, sectors: ['صناعة', 'طاقة', 'صحة'], stages: ['توسعة'], about: 'يدخل في الأصول الثقيلة، ويطلب حوكمة وقوائم مدققة.' },
+  { id: 4, name: 'بنك تنمية (مثال ٤)', kind: 'bank', kindLabel: 'بنك', place: 'ألمانيا', chequeMin: 100000, chequeMax: 1500000, sectors: ['صناعة', 'طاقة'], stages: ['توسعة'], about: 'برامج ضمان وتمويل أصول، ويطلب رخصة وترخيص النشاط قبل أي التزام.' },
+  { id: 5, name: 'مسرّعة (مثال ٥)', kind: 'accel', kindLabel: 'مسرّعة', place: 'سنغافورة', chequeMin: 50000, chequeMax: 150000, sectors: ['تقنية'], stages: ['فكرة', 'بذرة'], about: 'تدخل بشرط برنامج تسريع ومرشد، وتشتري حصة صغيرة.' },
+  { id: 6, name: 'مستثمر فردي (مثال ٦)', kind: 'angel', kindLabel: 'مستثمر فردي', place: 'بريطانيا', chequeMin: 25000, chequeMax: 75000, sectors: ['صحة', 'تقنية'], stages: ['بذرة'], about: 'خلفية تشغيلية في الخدمات الصحية، ويسأل عن تكلفة الاستحواذ على العميل.' },
+  { id: 7, name: 'صندوق رأس مال (مثال ٧)', kind: 'vc', kindLabel: 'صندوق رأس مال', place: 'هولندا', chequeMin: 500000, chequeMax: 3000000, sectors: ['تقنية', 'صناعة'], stages: ['نمو', 'توسعة'], about: 'يستثمر في الشركات اللي بتوسّع عبر الحدود، ويطلب خطة دخول سوق مكتوبة.' },
+  { id: 8, name: 'مكتب عائلة (مثال ٨)', kind: 'family', kindLabel: 'مكتب عائلة', place: 'تركيا', chequeMin: 250000, chequeMax: 1000000, sectors: ['صناعة', 'صحة'], stages: ['نمو', 'توسعة'], about: 'يشارك في التوسعة الإقليمية، ويسأل عن سلسلة التوريد.' },
+  { id: 9, name: 'مستثمر فردي (مثال ٩)', kind: 'angel', kindLabel: 'مستثمر فردي', place: 'ماليزيا', chequeMin: 25000, chequeMax: 50000, sectors: ['تقنية'], stages: ['فكرة', 'بذرة'], about: 'شيكات صغيرة سريعة، ويطلب فريق تنفيذي كامل قبل الدخول.' },
+  { id: 10, name: 'صندوق رأس مال (مثال ١٠)', kind: 'vc', kindLabel: 'صندوق رأس مال', place: 'جنوب أفريقيا', chequeMin: 100000, chequeMax: 750000, sectors: ['طاقة', 'تقنية'], stages: ['بذرة', 'نمو'], about: 'يركّز على الطاقة والبنية الأساسية، ويطلب أثرًا بيئيًا موثقًا.' },
+  { id: 11, name: 'بنك (مثال ١١)', kind: 'bank', kindLabel: 'بنك', place: 'الولايات المتحدة', chequeMin: 250000, chequeMax: 2000000, sectors: ['تقنية', 'صحة'], stages: ['توسعة'], about: 'تمويل دين بضمان إيرادات، ويسأل عن معدل التخلف عن السداد.' },
+  { id: 12, name: 'مسرّعة (مثال ١٢)', kind: 'accel', kindLabel: 'مسرّعة', place: 'البرازيل', chequeMin: 50000, chequeMax: 200000, sectors: ['تقنية', 'صناعة'], stages: ['فكرة', 'بذرة'], about: 'برنامج لأربعة أشهر، ودخول بمبلغ صغير مقابل إرشاد وشبكة.' }
+];
