@@ -7,6 +7,10 @@
   var SB = 'https://looepytttvyowhtenmnp.supabase.co';
   var KEY = 'sb_publishable_plh7kOsXIUyhygzfOLwrGA_udznt6Df';
   var SK = 'capontra.session';
+  /* الوضع التجريبي: جلسة وهمية محلية، قراءة بس، ومفيش أي طلب بيوصل للخادم */
+  var DK = 'capontra.demo';
+  function isDemo() { try { return localStorage.getItem(DK) === '1'; } catch (e) { return false; } }
+  function setDemo(on) { try { on ? localStorage.setItem(DK, '1') : localStorage.removeItem(DK); } catch (e) {} }
 
   var LANG = (function () {
     try {
@@ -62,6 +66,7 @@
 
   /* ---------- الجلسة ---------- */
   function read() {
+    if (isDemo()) return { demo: true, at: 'demo', rt: '', exp: 9999999999, uid: 'demo-user', email: '' };
     try { return JSON.parse(localStorage.getItem(SK) || 'null'); } catch (e) { return null; }
   }
   function save(v) {
@@ -89,14 +94,33 @@
     });
   }
   function fresh() {
+    if (s && s.demo) return Promise.resolve();
     if (!s) return Promise.reject(new Error(T('مش مسجل دخول', 'Not signed in')));
     if (s.exp && s.exp - Math.floor(Date.now() / 1000) > 90) return Promise.resolve();
     return authReq('token?grant_type=refresh_token', { refresh_token: s.rt })
       .then(function (j) { adopt(j, s.email); })
       .catch(function (e) { save(null); throw e; });
   }
+  var DEMO_ME = {
+    id: 'demo-user', account_type: 'investor',
+    display_name: T('حساب تجريبي', 'Demo account'), country: '',
+    bio: T('حساب للعرض بس. البيانات وهمية، ومفيش حفظ ولا إرسال.', 'A preview account only. The data is invented, and nothing saves or sends.')
+  };
+  var DEMO_PROJECTS = [
+    { id: 'demo-p1', owner_id: 'demo-a', owner_name: T('مشروع تجريبي أ', 'Demo project A'), name: T('مشروع تجريبي أ', 'Demo project A'), sector: 'tech', country: '', stage: 'idea', summary: T('ملف تجريبي للعرض: مشروع في مرحلة الفكرة بيدور على شريك تقني. كل الأسماء والأرقام هنا وهمية.', 'A preview profile: an idea-stage project looking for a technical partner. Every name and figure here is invented.'), seeking: T('شريك تقني', 'A technical partner'), updated_at: '2026-12-24' },
+    { id: 'demo-p2', owner_id: 'demo-b', owner_name: T('مشروع تجريبي ب', 'Demo project B'), name: T('مشروع تجريبي ب', 'Demo project B'), sector: 'trade', country: '', stage: 'growth', summary: T('ملف تجريبي للعرض: نشاط قايم وبيعمل توسّع، بيدور على خبرة في التوزيع. البيانات وهمية.', 'A preview profile: an operating business expanding, looking for distribution expertise. The data is invented.'), seeking: T('خبرة في التوزيع', 'Distribution expertise'), updated_at: '2026-12-24' }
+  ];
+  function demoApi(path, opt) {
+    if ((opt.method || 'GET').toUpperCase() !== 'GET') {
+      return Promise.reject(new Error(T('الوضع التجريبي للقراءة بس: مفيش إرسال ولا حفظ ولا تعديل.', 'Demo mode is read-only: nothing sends, saves or edits.')));
+    }
+    if (path.indexOf('capontra_profiles') === 0) return Promise.resolve([DEMO_ME]);
+    if (path.indexOf('capontra_projects') === 0) return Promise.resolve(DEMO_PROJECTS);
+    return Promise.resolve([]);
+  }
   function api(path, opt) {
     opt = opt || {};
+    if (s && s.demo) return demoApi(path, opt);
     return fresh().then(function () {
       return fetch(SB + '/rest/v1/' + path, {
         method: opt.method || 'GET',
@@ -208,6 +232,7 @@
   }
 
   function doOut() {
+    if (s && s.demo) { setDemo(false); location.reload(); return; }
     if (s) { try { authReq('logout', {}).catch(function () {}); } catch (e) {} }
     save(null); me = null; projects = null; inbox = null; sent = null;
     form = { email: '', pass: '', name: '', type: 'founder', country: '', bio: '' };
@@ -295,7 +320,8 @@
     if (!s || !me) {
       return '<span class="av sm" aria-hidden="true">' + (LANG === 'en' ? 'G' : 'ز') + '</span>'
         + '<span><b>' + T('زائر', 'Visitor') + '</b></span>'
-        + '<a class="link" href="#/register">' + T('دخول / حساب جديد', 'Sign in / Sign up') + '</a>';
+        + '<a class="link" href="#/register">' + T('دخول / حساب جديد', 'Sign in / Sign up') + '</a>'
+        + '<button type="button" class="link" data-a="ca-demo">' + T('جرّب من غير تسجيل', 'Try without signing up') + '</button>';
     }
     var role = me.account_type === 'founder' ? T('صاحب مشروع', 'Founder') : T('مستثمر', 'Investor');
     return '<span class="av sm" aria-hidden="true">' + esc((me.display_name || '?').trim().charAt(0)) + '</span>'
@@ -339,6 +365,7 @@
       + '</h2></div>'
       + '<p class="muted">' + T('بريد وكلمة سر. نوع الحساب يتحدد مرة واحدة: صاحب مشروع يعمل ملف مشروعه، ومستثمر يشوف الملفات ويبعت طلب تواصل.', 'Email and password. You pick one account type: a founder creates a project profile, an investor reads profiles and sends a contact request.') + '</p>'
       + '<div class="panel">' + body + '</div>'
+      + '<div class="row"><button type="button" class="link" data-a="ca-demo">' + T('جرّب من غير تسجيل', 'Try it without signing up') + '</button></div>'
       + '<div class="callout warn"><b>' + T('المنصة تعريف وتواصل فقط', 'Introduction and contact only') + '</b>'
       + T('مفيش أرقام مالية ولا وعود بعائد، ومفيش أموال بتعدي من المنصة. أي اتفاق أو تحويل يتم بين الطرفين خارجها.', 'No financial figures, no return promises, and no money passes through the platform. Any agreement or transfer happens between the two sides outside it.') + '</div>'
       + '</section>';
@@ -469,6 +496,8 @@
       case 'ca-up': doSignUp(); return;
       case 'ca-out': doOut(); return;
       case 'ca-account': location.hash = '#/account'; return;
+      case 'ca-demo': setDemo(true); location.reload(); return;
+      case 'ca-demo-off': setDemo(false); location.reload(); return;
       case 'ca-new': startEdit(null); return;
       case 'ca-edit': {
         var row = (projects || []).filter(function (p) { return p.id === arg; })[0];
@@ -512,6 +541,18 @@
     else if (k === 'req.msg') reqMsg = v;
     /* مش بنعيد الرسم مع كل حرف: الحقل بيفضل زي ما هو والكتابة مش بتتقطع */
   }, true);
+
+  function demoBanner() {
+    if (!isDemo() || document.getElementById('demo-banner')) return;
+    var d = document.createElement('div');
+    d.id = 'demo-banner';
+    d.setAttribute('role', 'status');
+    d.style.cssText = 'position:fixed;inset-inline:0;bottom:0;z-index:9999;background:#0f5132;color:#fff;padding:10px 14px;font:600 13px/1.5 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;text-align:center';
+    d.innerHTML = '<span>' + T('وضع تجريبي: بيانات وهمية، والحساب للقراءة فقط — مفيش إرسال ولا حفظ ولا تعديل.', 'Demo mode: invented data, read-only account - nothing sends, saves or edits.') + '</span>'
+      + '<button type="button" data-a="ca-demo-off" style="background:#fff;color:#0f5132;border:0;border-radius:999px;padding:5px 12px;font-weight:700;cursor:pointer">' + T('اخرج من التجربة', 'Leave the demo') + '</button>';
+    document.body.appendChild(d);
+  }
+  if (document.body) demoBanner(); else document.addEventListener('DOMContentLoaded', demoBanner);
 
   /* تحميل أول مرة بعد ما التطبيق يرسم */
   if (s) {
