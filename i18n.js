@@ -715,7 +715,55 @@ Object.assign(window.I18N_EN, {
   function pass() {
     try {
       if ((document.documentElement.lang || '') !== 'en') return;
-      var d = window.I18N_EN || {};
+      var d = window.I18N_EN || {
+  /* دفعة 2: نصوص كانت بتقع على العربي في النسخة الإنجليزية */
+  'أكثر من مليون': 'Over 1M',
+  'أي حجم شيك': 'Any cheque size',
+  'إعجاب': 'Like',
+  'الإشراف': 'Moderation',
+  'الانضمام مش شراء، ومفيش أي حاجة شغالة للجمهور لسه. بنحتفظ بالبريد عشان نكتبلك مرة واحدة، ولو عايز نشيله رد على أي رسالة مننا وبنشيله.': 'Joining is not a purchase, and nothing is live for the public yet. We keep your email so we can write to you once, and if you want it removed, reply to any message from us and we will remove it.',
+  'القطاع': 'Sector',
+  'القطاعات': 'Sectors',
+  'المحادثة مغلقة': 'Conversation closed',
+  'المراحل': 'Stages',
+  'المستثمرون': 'Investors',
+  'المشاكل الحقيقية': 'Real problems',
+  'المكان': 'Location',
+  'الملفات دي أمثلة للعرض، مش مستثمرين مسجلين، ومفيش رقم هنا عرض تمويل. التعارف بيبدأ من صفحة المشروع.': 'These profiles are examples for display, not registered investors, and no figure here is a funding offer. Introductions start from the project page.',
+  'النوع': 'Type',
+  'انضم إلى قائمة الانتظار': 'Join the waiting list',
+  'بريدك الإلكتروني': 'Your email',
+  'بلد تسجيل الشركة لم يُحدد بعد. هو وحده الذي يحدد الجهة الرقابية المختصة.': 'The company\'s country of registration is not set yet. It alone determines the competent regulator.',
+  'بيانات أمثلة': 'Sample data',
+  'تعذّر الإرسال. تأكد من البريد وحاول مرة أخرى.': 'Could not send. Check the email and try again.',
+  'تعليق': 'Comment',
+  'تعليقات': 'Comments',
+  'تم استلام الطلب': 'Request received',
+  'حتى ٥٠ ألف': 'Up to 50K',
+  'حجم الشيك': 'Cheque size',
+  'سجّلناك في قائمة الانتظار': 'You are on the waiting list',
+  'شكرًا لك. هنكتبلك مرة واحدة لما التسجيل يفتح. ده مش شراء، ومفيش أي حاجة شغالة للجمهور لسه، ومفيش فلوس بتتحرك على الموقع.': 'Thank you. We will write to you once, when registration opens. This is not a purchase, nothing is live for the public yet, and no money moves on the site.',
+  'صندوق رأس مال': 'Venture fund',
+  'طلبك قيد المراجعة': 'Your request is under review',
+  'عرض تجريبي فقط': 'Demo only',
+  'فلترة المستثمرين بحجم الشيك والقطاع والمرحلة': 'Filter investors by cheque size, sector and stage',
+  'قاعدة هذه الصفحة': 'The rule of this page',
+  'قبل الإطلاق الفعلي': 'Before the actual launch',
+  'كابنترا فكرة في بدايتها: مكان يلتقي فيه المستثمرين وأصحاب المشاريع. لسه عرض تجريبي، ومش بيتعامل مع أي فلوس. سيب إيميلك ونكتبلك أول ما التسجيل يفتح.': 'Capontra is an early idea: a place where investors and project owners meet. It is still a demo and does not handle any money. Leave your email and we will write when registration opens.',
+  'كل الأنواع': 'All types',
+  'كل القطاعات': 'All sectors',
+  'كل المراحل': 'All stages',
+  'كل مشكلة عليها مصدر. وإن كنا لا نقدر على حلها نكتب ذلك صراحة. المصادر عالمية قدر الإمكان، وحيث الرقم لبلد أو لمجموعة دول نذكر ذلك بجانبه.': 'Every problem carries a source. Where we cannot solve it, we say so plainly. Sources are as global as possible, and where a figure is for one country or a group of countries we say so beside it.',
+  'لا تملأ هذا الحقل': 'Leave this field empty',
+  'لو عايز نشيل بريدك في أي وقت، رد على أي رسالة مننا بكلمة «شيلوا بريدي» وبنشيله.': 'If you want your email removed at any time, reply to any message from us with "remove my email" and we will remove it.',
+  'مستثمر فردي': 'Individual investor',
+  'مسرّعة': 'Accelerator',
+  'مفيش مستثمر مطابق للفلاتر دي. وسّع الفلتر.': 'No investor matches these filters. Widen the filter.',
+  'مكتب عائلة': 'Family office',
+  'نبني على المشاكل وليس على الميزات': 'We build on problems, not features',
+  '٢٥٠ ألف–١ مليون': '250K-1M',
+  '٥٠–٢٥٠ ألف': '50K-250K',
+};
       var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null), n, nodes = [];
       while ((n = w.nextNode())) nodes.push(n);
       nodes.forEach(function (node) {
