@@ -93,6 +93,29 @@
       uid: (j.user && j.user.id) || '', email: (j.user && j.user.email) || email || ''
     });
   }
+
+  /* ---------- فصل الحساب: كابنترا وباقي المواقع حسابهم مشترك، ومدار لوحده ---------- */
+  function appGate() {
+    var uid = s && s.uid, tok = s && s.at;
+    if (!uid || !tok) return Promise.reject(new Error(T('تعذّر التحقق من الحساب.', 'Could not check the account.')));
+    var H = { apikey: KEY, Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json' };
+    return fetch(SB + '/rest/v1/app_accounts?select=app&user_id=eq.' + uid, { headers: H })
+      .then(function (r) {
+        return r.json().then(function (rows) {
+          if (!r.ok) throw new Error(T('تعذّر التحقق من الحساب.', 'Could not check the account.'));
+          rows = rows || [];
+          if (rows.length && rows[0].app !== 'sites') {
+            save(null);
+            throw new Error(T('الحساب ده حساب مدار، مش حساب كابنترا. اعمل حساب جديد هنا أو ادخل بحساب كابنترا.', 'This is a Madar account, not a Capontra account. Create an account here or sign in with a Capontra account.'));
+          }
+          if (!rows.length) {
+            return fetch(SB + '/rest/v1/app_accounts', { method: 'POST', headers: Object.assign({ Prefer: 'resolution=merge-duplicates' }, H), body: JSON.stringify([{ user_id: uid, app: 'sites' }]) })
+              .then(function (r2) { if (!r2.ok) throw new Error(T('تعذّر تسجيل الحساب.', 'Could not register the account.')); });
+          }
+        });
+      });
+  }
+
   function fresh() {
     if (s && s.demo) return Promise.resolve();
     if (!s) return Promise.reject(new Error(T('مش مسجل دخول', 'Not signed in')));
@@ -179,7 +202,7 @@
     if (!email || !pass) { msg = T('اكتب البريد وكلمة السر', 'Enter the email and password'); msgBad = true; return; }
     busy = true; msg = T('بيدخل…', 'Signing in…'); msgBad = false; rerender();
     authReq('token?grant_type=password', { email: email, password: pass })
-      .then(function (j) { adopt(j, email); return loadAll(); })
+      .then(function (j) { adopt(j, email); return appGate().then(function () { return loadAll(); }); })
       .then(function () {
         busy = false;
         if (!me) {
@@ -217,7 +240,7 @@
     if (name.length < 2) { msg = T('اكتب اسمك أو اسم المشروع', 'Enter your name or the project name'); msgBad = true; return; }
     busy = true; msg = T('بيعمل الحساب…', 'Creating the account…'); msgBad = false; rerender();
     authReq('signup', { email: email, password: pass })
-      .then(function (j) { adopt(j, email); return createProfile(form.type); })
+      .then(function (j) { adopt(j, email); return appGate().then(function () { return createProfile(form.type); }); })
       .then(function () { return loadAll(); })
       .then(function () {
         busy = false; msg = ''; form.pass = '';
