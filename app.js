@@ -40,7 +40,11 @@ var QFORM = (function () {
     try {
       var q = /[?&]lang=([a-z]{2})/.exec(location.search);
       if (q) { var v = q[1] === 'en' ? 'en' : 'ar'; localStorage.setItem('capontra-lang', v); return v; }
-      return localStorage.getItem('capontra-lang') === 'en' ? 'en' : 'ar';
+      var saved = localStorage.getItem('capontra-lang');
+      if (saved === 'en' || saved === 'ar') return saved;
+      var declared = document.documentElement.getAttribute('lang');
+      if (declared === 'en' || declared === 'ar') return declared;
+      return 'ar';
     } catch (e) { return 'ar'; }
   })();
   function t(s) {
