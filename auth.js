@@ -106,7 +106,7 @@
           rows = rows || [];
           if (rows.length && rows[0].app !== 'sites') {
             save(null);
-            throw new Error(T('الحساب ده حساب مدار، مش حساب كابنترا. اعمل حساب جديد هنا أو ادخل بحساب كابنترا.', 'This is a Madar account, not a Capontra account. Create an account here or sign in with a Capontra account.'));
+            throw new Error(T('الحساب ده حساب مدار، مش حساب كابنترا. اعمل حساب جديد هنا أو ادخل بحساب كابنترا.', 'This is a Masar account, not a Capontra account. Create an account here or sign in with a Capontra account.'));
           }
           if (!rows.length) {
             return fetch(SB + '/rest/v1/app_accounts', { method: 'POST', headers: Object.assign({ Prefer: 'resolution=merge-duplicates' }, H), body: JSON.stringify([{ user_id: uid, app: 'sites' }]) })
