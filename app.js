@@ -299,7 +299,7 @@ var QFORM = (function () {
     var answered = D.consultantQuestions.filter(function (q) { return q.answer; }).length;
     var mine = S.cons.mine.length ? '<div class="panel"><b>أسئلتك في هذا العرض</b>' + S.cons.mine.map(function (m) {
       return '<div class="qa"><b>' + esc(m.text) + '</b><div class="kv"><span>إلى ' + esc(m.to) + '</span><span class="badge pend">بانتظار الرد</span></div></div>';
-    }).join('') + '<p class="hint">لم يُرسل شيء ولم يُحفظ. هذه نسخة تجريبية.</p></div>' : '';
+    }).join('') + '<p class="hint">لم يُرسل شيء ولم يُحفظ.</p></div>' : '';
     var picked = S.cons.to ? consOf(S.cons.to) : null;
     var ask = picked
       ? '<div class="facts"><div><span>إلى</span><span>' + esc(picked.name) + '</span></div><div><span>التخصص</span><span>' + esc(picked.spec) + '</span></div></div>' +
@@ -328,7 +328,7 @@ var QFORM = (function () {
     var head = group('المشاريع', window.CapAuth ? CapAuth.projectsHeading() : '', window.CapAuth ? CapAuth.projectsHtml() : '');
     var demo = p.demo
       ? '<section><div class="label">' + t('عرض توضيحي') + '</div><div class="callout warn"><b>' + t('بيانات وهمية للعرض فقط') + '</b>' + t('هذه ملفات مشاريع أمثلة من النسخة القديمة، بأرقام وهمية. ليست حسابات حقيقية ولا عروض تمويل، ولا يوجد أي رقم عضوية.') + '</div></section>' + demoProjects()
-      : '<section><div class="row">' + btn('عرض توضيحي ببيانات وهمية', 'p-demo', { compact: true }) + '</div></section>';
+      : '';
     return head + demo;
   }
   function register() { return window.CapAuth ? CapAuth.view('register') : ''; }
@@ -375,7 +375,10 @@ var QFORM = (function () {
   }
 
   var views = { '/': home, '/register': register, '/register-sim': registerSim, '/account': account, '/projects': projects, '/investors': investors, '/institutions': institutions, '/consultants': consultants, '/forum': forum, '/chat': chat, '/plan': plan, '/waitlist': waitlist, '/problems': problems };
-  function path() { var h = location.hash.replace(/^#/, ''); return views[h] ? h : '/'; }
+  /* الموقع قيد الإعداد: صفحات البيانات التجريبية مخفية حتى توجد حسابات حقيقية */
+  var HIDDEN = ['/projects','/investors','/account','/institutions','/consultants','/forum','/chat','/register','/register-sim'];
+  routes = routes.filter(function (r) { return HIDDEN.indexOf(r[0]) < 0; });
+  function path() { var h = location.hash.replace(/^#/, ''); if (HIDDEN.indexOf(h) > -1) return '/'; return views[h] ? h : '/'; }
 
   /* translate text nodes and attributes that were not routed through t() */
   function translateDom(root) {

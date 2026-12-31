@@ -2,6 +2,14 @@
    Keys are the Arabic UI strings used in app.js. Missing keys fall back to Arabic,
    so the page never breaks while the dictionary grows. */
 window.I18N_EN = {
+  /* قيد الإعداد — قائمة انتظار بلا أرقام مزيفة */
+  'قيد الإعداد — التسجيل في قائمة الانتظار': 'In preparation — waitlist open',
+  'مكان واحد يجمع المستثمرين ورجال الأعمال والبنوك ورواد الأعمال. المنصة قيد الإعداد، والتسجيل الآن في قائمة الانتظار فقط.': 'One place for investors, business owners, banks and founders. The platform is in preparation; sign-up is the waitlist only.',
+  'التسجيل في قائمة الانتظار فقط.': 'Waitlist sign-up only.',
+  'انضم لقائمة الانتظار': 'Join the waitlist',
+  'المراجعة تُبنى قبل فتح التسجيل.': 'Verification is being built before sign-up opens.',
+  'المنصة قيد الإعداد: لا حسابات ولا بيانات على الصفحة. الشيء الوحيد الذي يُرسل هو بريدك في': 'The platform is in preparation: no accounts and no data on this page. The only thing sent is your email on the',
+
   /* أمثلة توضيحية */
   'مثال توضيحي': 'Illustrative example',
   'عضو': 'Member',
