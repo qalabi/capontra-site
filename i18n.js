@@ -623,11 +623,11 @@ window.I18N_EN = {
   "ما لا نقدر عليه:": "What we cannot do:",
   "المصادر:": "Sources:",
   "سجّلناك في قائمة الانتظار": "You are on the waitlist",
-  "شكرًا لك. هنكتبلك مرة واحدة لما التسجيل يفتح. ده مش شراء، ومفيش أي حاجة شغالة للجمهور لسه، ومفيش فلوس بتتحرك على الموقع.": "Thank you. We will write to you once when registration opens. This is not a purchase, nothing is live for the public yet, and no money moves on the site.",
+  "شكرًا لك. سنكتب إليك مرة واحدة عند فتح التسجيل. هذا ليس شراءً، ولا شيء يعمل للجمهور بعد، ولا تُحرَّك أموال على الموقع.": "Thank you. We will write to you once when registration opens. This is not a purchase, nothing is live for the public yet, and no money moves on the site.",
   "لو عايز نشيل بريدك في أي وقت، رد على أي رسالة مننا بكلمة «شيلوا بريدي» وبنشيله.": "If you want your email removed at any time, reply to any message from us with \"remove my email\" and we will remove it.",
   "انضم إلى قائمة الانتظار": "Join the waitlist",
-  "كابنترا فكرة في بدايتها: مكان يلتقي فيه المستثمرين وأصحاب المشاريع. لسه عرض تجريبي، ومش بيتعامل مع أي فلوس. سيب إيميلك ونكتبلك أول ما التسجيل يفتح.": "Capontra is an early idea: a place where investors and project owners meet. It is still a demo, and it does not handle money. Leave your email and we will write to you when registration opens.",
-  "الانضمام مش شراء، ومفيش أي حاجة شغالة للجمهور لسه. بنحتفظ بالبريد عشان نكتبلك مرة واحدة، ولو عايز نشيله رد على أي رسالة مننا وبنشيله.": "Joining is not a purchase, and nothing is live for the public yet. We keep the email only to write to you once; if you want it removed, reply to any message from us and we will remove it.",
+  "كابنترا فكرة في بدايتها: مكان يلتقي فيه المستثمرين وأصحاب المشاريع. ما زال عرضًا تجريبيًا، ولا يتعامل مع أي أموال. اترك بريدك ونكتب إليك أول ما يفتح التسجيل.": "Capontra is an early idea: a place where investors and project owners meet. It is still a demo, and it does not handle money. Leave your email and we will write to you when registration opens.",
+  "الانضمام ليس شراءً، ولا شيء يعمل للجمهور بعد. نحتفظ بالبريد لنكتب إليك مرة واحدة، وإن أردت إزالته فرد على أي رسالة منا وسنزيله.": "Joining is not a purchase, and nothing is live for the public yet. We keep the email only to write to you once; if you want it removed, reply to any message from us and we will remove it.",
   "بريدك الإلكتروني": "Your email",
   "لا تملأ هذا الحقل": "Leave this field empty",
   "تعذّر الإرسال. تأكد من البريد وحاول مرة أخرى.": "The send failed. Check the email and try again.",
@@ -643,21 +643,21 @@ window.I18N_EN = {
   "الأردن": "Jordan",
   "العربية": "Arabic",
   ') قيد المراجعة.': ') is under review.',
-  'دي محاكاة: مفيش رقم عضوية ومفيش بيانات اتحفظت. لما المنصة تفتح، هتلاقيها على قائمة الانتظار.': 'This is a simulation: there is no membership number and nothing was saved. When the platform opens, you will find it on the waitlist.',
+  'هذه محاكاة: لا رقم عضوية ولا بيانات حُفظت. وعند فتح المنصة ستجدها على ما هي.': 'This is a simulation: there is no membership number and nothing was saved. When the platform opens, you will find it on the waitlist.',
 };
 
 
 /* Batch 2: the 12-problems section (home page). Added 2026-12-23. */
 Object.assign(window.I18N_EN, {
  "ما الذي يتعبهم فعلًا: ١٢ مشكلة حقيقية بمصادرها": "What actually hurts them: 12 real problems, with sources",
- "جمعنا المشاكل اللي بتقابل المستثمر وأصحاب المشاريع والمستشارين والبنوك، وكل مشكلة معاها مصدرها. وبنقول لكل واحدة: إيه اللي بنعمله فيها، وإيه اللي مش بنوعد بيه.": "We collected the problems investors, founders, consultants and banks run into, each with its source. For every one we say what we do about it, and what we do not promise.",
+ "جمعنا المشاكل اللي بتقابل المستثمر وأصحاب المشاريع والمستشارين والبنوك، وكل مشكلة معاها مصدرها. وبنقول لكل واحدة: ما نفعله فيها، وما لا نعد به.": "We collected the problems investors, founders, consultants and banks run into, each with its source. For every one we say what we do about it, and what we do not promise.",
  "المستثمرون": "Investors",
  "ما الذي يتعبهم فعلًا": "What actually hurts them",
  "1. قلة المشاريع الجيدة، وصعوبة الوصول إليها": "1. Too few good projects, and hard to reach them",
  "تقرير عن الملاك المستثمرين في الأسواق الناشئة يذكر ضعف تدفق الصفقات وتكلفة الاستثمار العالية وفجوات المعرفة. المصدر يغطي الأسواق الناشئة في أفريقيا وآسيا وأمريكا اللاتينية، وهذا أقرب ما وجدته لمصدر عالمي في هذا الموضوع.": "A report on angel investing in emerging markets cites weak deal flow, high investing costs and knowledge gaps. The source covers emerging markets in Africa, Asia and Latin America; it is the closest thing I found to a global source on this.",
  "اللي بنعمله:": "What we do:",
  "مكان واحد فيه مشاريع بصفحة واضحة (المبلغ، الاستخدام، الفريق) وحسابات موثقة.": "One place with projects that have a clear page (amount, use of funds, team) and verified accounts.",
- "اللي مش بنوعد بيه:": "What we do not promise:",
+ "ما لا نعد به:": "What we do not promise:",
  "لا نضمن جودة أي مشروع ولا نعد بعدد معين من المشاريع.": "We do not guarantee the quality of any project, and we do not promise a set number of projects.",
  "2. الفحص النافي للجهالة يأخذ وقتًا": "2. Due diligence takes time",
  "الفحص (الإدارة والسوق ونموذج العمل) قد يأخذ أسابيع إلى شهور، بحسب دليل جامعة ديوك عن شبكات الملاك. القواعد القانونية للفحص تختلف من بلد إلى آخر.": "Due diligence (management, market, business model) can take weeks to months, according to Duke University's guide to angel networks. The legal rules for due diligence differ from country to country.",
@@ -721,7 +721,7 @@ Object.assign(window.I18N_EN, {
   'أي حجم شيك': 'Any cheque size',
   'إعجاب': 'Like',
   'الإشراف': 'Moderation',
-  'الانضمام مش شراء، ومفيش أي حاجة شغالة للجمهور لسه. بنحتفظ بالبريد عشان نكتبلك مرة واحدة، ولو عايز نشيله رد على أي رسالة مننا وبنشيله.': 'Joining is not a purchase, and nothing is live for the public yet. We keep your email so we can write to you once, and if you want it removed, reply to any message from us and we will remove it.',
+  'الانضمام ليس شراءً، ولا شيء يعمل للجمهور بعد. نحتفظ بالبريد لنكتب إليك مرة واحدة، وإن أردت إزالته فرد على أي رسالة منا وسنزيله.': 'Joining is not a purchase, and nothing is live for the public yet. We keep your email so we can write to you once, and if you want it removed, reply to any message from us and we will remove it.',
   'القطاع': 'Sector',
   'القطاعات': 'Sectors',
   'المحادثة مغلقة': 'Conversation closed',
@@ -729,7 +729,7 @@ Object.assign(window.I18N_EN, {
   'المستثمرون': 'Investors',
   'المشاكل الحقيقية': 'Real problems',
   'المكان': 'Location',
-  'الملفات دي أمثلة للعرض، مش مستثمرين مسجلين، ومفيش رقم هنا عرض تمويل. التعارف بيبدأ من صفحة المشروع.': 'These profiles are examples for display, not registered investors, and no figure here is a funding offer. Introductions start from the project page.',
+  'هذه الملفات أمثلة للعرض، وليست مستثمرين مسجلين، ولا يوجد رقم هنا عرض تمويل. التعارف بيبدأ من صفحة المشروع.': 'These profiles are examples for display, not registered investors, and no figure here is a funding offer. Introductions start from the project page.',
   'النوع': 'Type',
   'انضم إلى قائمة الانتظار': 'Join the waiting list',
   'بريدك الإلكتروني': 'Your email',
@@ -742,14 +742,14 @@ Object.assign(window.I18N_EN, {
   'حتى ٥٠ ألف': 'Up to 50K',
   'حجم الشيك': 'Cheque size',
   'سجّلناك في قائمة الانتظار': 'You are on the waiting list',
-  'شكرًا لك. هنكتبلك مرة واحدة لما التسجيل يفتح. ده مش شراء، ومفيش أي حاجة شغالة للجمهور لسه، ومفيش فلوس بتتحرك على الموقع.': 'Thank you. We will write to you once, when registration opens. This is not a purchase, nothing is live for the public yet, and no money moves on the site.',
+  'شكرًا لك. سنكتب إليك مرة واحدة عند فتح التسجيل. هذا ليس شراءً، ولا شيء يعمل للجمهور بعد، ولا تُحرَّك أموال على الموقع.': 'Thank you. We will write to you once, when registration opens. This is not a purchase, nothing is live for the public yet, and no money moves on the site.',
   'صندوق رأس مال': 'Venture fund',
   'طلبك قيد المراجعة': 'Your request is under review',
   'عرض تجريبي فقط': 'Demo only',
   'فلترة المستثمرين بحجم الشيك والقطاع والمرحلة': 'Filter investors by cheque size, sector and stage',
   'قاعدة هذه الصفحة': 'The rule of this page',
   'قبل الإطلاق الفعلي': 'Before the actual launch',
-  'كابنترا فكرة في بدايتها: مكان يلتقي فيه المستثمرين وأصحاب المشاريع. لسه عرض تجريبي، ومش بيتعامل مع أي فلوس. سيب إيميلك ونكتبلك أول ما التسجيل يفتح.': 'Capontra is an early idea: a place where investors and project owners meet. It is still a demo and does not handle any money. Leave your email and we will write when registration opens.',
+  'كابنترا فكرة في بدايتها: مكان يلتقي فيه المستثمرين وأصحاب المشاريع. ما زال عرضًا تجريبيًا، ولا يتعامل مع أي أموال. اترك بريدك ونكتب إليك أول ما يفتح التسجيل.': 'Capontra is an early idea: a place where investors and project owners meet. It is still a demo and does not handle any money. Leave your email and we will write when registration opens.',
   'كل الأنواع': 'All types',
   'كل القطاعات': 'All sectors',
   'كل المراحل': 'All stages',
@@ -758,7 +758,7 @@ Object.assign(window.I18N_EN, {
   'لو عايز نشيل بريدك في أي وقت، رد على أي رسالة مننا بكلمة «شيلوا بريدي» وبنشيله.': 'If you want your email removed at any time, reply to any message from us with "remove my email" and we will remove it.',
   'مستثمر فردي': 'Individual investor',
   'مسرّعة': 'Accelerator',
-  'مفيش مستثمر مطابق للفلاتر دي. وسّع الفلتر.': 'No investor matches these filters. Widen the filter.',
+  'لا مستثمر مطابق لهذه الفلاتر. وسّع الفلتر.': 'No investor matches these filters. Widen the filter.',
   'مكتب عائلة': 'Family office',
   'نبني على المشاكل وليس على الميزات': 'We build on problems, not features',
   '٢٥٠ ألف–١ مليون': '250K-1M',
@@ -786,15 +786,15 @@ Object.assign(window.I18N_EN, {
   'عرض توضيحي': 'Illustrative view',
   'عرض توضيحي ببيانات وهمية': 'Illustrative view with sample data',
   'بيانات وهمية للعرض فقط': 'Sample data for illustration only',
-  'دي ملفات مشاريع أمثلة من النسخة القديمة، بأرقام وهمية. مش حسابات حقيقية ومش عروض تمويل، ومفيش أي رقم عضوية.': 'These are sample project profiles from the earlier version, with invented numbers. They are not real accounts and not funding offers, and there is no membership number.',
+  'هذه ملفات مشاريع أمثلة من النسخة القديمة، بأرقام وهمية. ليست حسابات حقيقية ولا عروض تمويل، ولا يوجد أي رقم عضوية.': 'These are sample project profiles from the earlier version, with invented numbers. They are not real accounts and not funding offers, and there is no membership number.',
   'سجّل دخولك تشوف ملفات المشاريع': 'Sign in to see project profiles',
   'ملف مشروع': 'project profile',
   'ملفات المشاريع': 'Project profiles'
 });
 
 Object.assign(window.I18N_EN, {
-  "الهوية والترخيص هيتُراجعوا قبل ظهور الحساب. المراجعة نفسها مش مبنية في النسخة التجريبية.": "Identity and licence will be reviewed before an account appears. That review itself is not built in this preview.",
-  "توثيق المؤسسة والترخيص قبل ظهور الحساب (مخطط للإطلاق، مش مبني في العرض التجريبي).": "Verify the institution and licence before the account appears (planned for launch, not built in this preview)."
+  "ستُراجع الهوية والترخيص قبل ظهور الحساب. أما المراجعة نفسها فغير مبنية في النسخة التجريبية.": "Identity and licence will be reviewed before an account appears. That review itself is not built in this preview.",
+  "توثيق المؤسسة والترخيص قبل ظهور الحساب (مخطط للإطلاق، وغير مبني في العرض التجريبي).": "Verify the institution and licence before the account appears (planned for launch, not built in this preview)."
 });
 
 /* Added 2026-12-25: strings the English page still showed in Arabic */

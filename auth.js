@@ -106,7 +106,7 @@
           rows = rows || [];
           if (rows.length && rows[0].app !== 'sites') {
             save(null);
-            throw new Error(T('الحساب ده حساب مدار، مش حساب كابنترا. اعمل حساب جديد هنا أو ادخل بحساب كابنترا.', 'This is a Masar account, not a Capontra account. Create an account here or sign in with a Capontra account.'));
+            throw new Error(T('هذا الحساب حساب مدار، لا حساب كابنترا. أنشئ حسابًا جديدًا هنا أو ادخل بحساب كابنترا.', 'This is a Masar account, not a Capontra account. Create an account here or sign in with a Capontra account.'));
           }
           if (!rows.length) {
             return fetch(SB + '/rest/v1/app_accounts', { method: 'POST', headers: Object.assign({ Prefer: 'resolution=merge-duplicates' }, H), body: JSON.stringify([{ user_id: uid, app: 'sites' }]) })
@@ -118,7 +118,7 @@
 
   function fresh() {
     if (s && s.demo) return Promise.resolve();
-    if (!s) return Promise.reject(new Error(T('مش مسجل دخول', 'Not signed in')));
+    if (!s) return Promise.reject(new Error(T('غير مسجل الدخول', 'Not signed in')));
     if (s.exp && s.exp - Math.floor(Date.now() / 1000) > 90) return Promise.resolve();
     return authReq('token?grant_type=refresh_token', { refresh_token: s.rt })
       .then(function (j) { adopt(j, s.email); })
@@ -135,7 +135,7 @@
   ];
   function demoApi(path, opt) {
     if ((opt.method || 'GET').toUpperCase() !== 'GET') {
-      return Promise.reject(new Error(T('الوضع التجريبي للقراءة بس: مفيش إرسال ولا حفظ ولا تعديل.', 'Demo mode is read-only: nothing sends, saves or edits.')));
+      return Promise.reject(new Error(T('الوضع التجريبي للقراءة فقط: لا إرسال ولا حفظ ولا تعديل.', 'Demo mode is read-only: nothing sends, saves or edits.')));
     }
     if (path.indexOf('capontra_profiles') === 0) return Promise.resolve([DEMO_ME]);
     if (path.indexOf('capontra_projects') === 0) return Promise.resolve(DEMO_PROJECTS);
@@ -249,7 +249,7 @@
       })
       .catch(function (e) {
         busy = false;
-        msg = /already|registered|exists/i.test(e.message) ? T('البريد ده معمول بيه حساب قبل كده. جرّب الدخول.', 'That email already has an account. Try signing in.') : e.message;
+        msg = /already|registered|exists/i.test(e.message) ? T('هذا البريد مستخدم في حساب سابق. جرّب تسجيل الدخول.', 'That email already has an account. Try signing in.') : e.message;
         msgBad = true; rerender();
       });
   }
@@ -390,7 +390,7 @@
       + '<div class="panel">' + body + '</div>'
       + '<div class="row"><button type="button" class="link" data-a="ca-demo">' + T('جرّب من غير تسجيل', 'Try it without signing up') + '</button></div>'
       + '<div class="callout warn"><b>' + T('المنصة تعريف وتواصل فقط', 'Introduction and contact only') + '</b>'
-      + T('مفيش أرقام مالية ولا وعود بعائد، ومفيش أموال بتعدي من المنصة. أي اتفاق أو تحويل يتم بين الطرفين خارجها.', 'No financial figures, no return promises, and no money passes through the platform. Any agreement or transfer happens between the two sides outside it.') + '</div>'
+      + T('لا أرقام مالية ولا وعود بعائد، ولا أموال تعبر من المنصة. أي اتفاق أو تحويل يتم بين الطرفين خارجها.', 'No financial figures, no return promises, and no money passes through the platform. Any agreement or transfer happens between the two sides outside it.') + '</div>'
       + '</section>';
   }
 
@@ -428,7 +428,7 @@
       out += '<section><div><div class="label">' + T('مشروعي', 'My project') + '</div><h2>' + T('ملف المشروع', 'Project profile') + '</h2></div>';
       if (editing) out += projectForm();
       else if (!mine.length) {
-        out += '<p class="muted">' + T('مفيش ملف مشروع لسه. الملف هو اللي المستثمرين بيشوفوه.', 'No project profile yet. It is what investors see.') + '</p>'
+        out += '<p class="muted">' + T('لا ملف مشروع بعد. والملف هو ما يراه المستثمرون.', 'No project profile yet. It is what investors see.') + '</p>'
           + '<div class="row"><button type="button" class="primary" data-a="ca-new">' + T('اعمل ملف مشروع', 'Create a project profile') + '</button></div>';
       } else {
         out += mine.map(function (p) {
@@ -441,7 +441,7 @@
       }
       out += '</section>';
       out += '<section><div><div class="label">' + T('الطلبات', 'Requests') + '</div><h2>' + T('طلبات تواصل وصلت', 'Contact requests received') + '</h2></div>';
-      if (!inbox || !inbox.length) out += '<p class="muted">' + T('مفيش طلبات لسه.', 'No requests yet.') + '</p>';
+      if (!inbox || !inbox.length) out += '<p class="muted">' + T('لا طلبات بعد.', 'No requests yet.') + '</p>';
       else out += inbox.map(function (r) {
         var pj = (projects || []).filter(function (x) { return x.id === r.project_id; })[0];
         return '<div class="panel"><b>' + esc(r.investor_name || T('مستثمر', 'Investor')) + '</b>'
@@ -451,7 +451,7 @@
       out += '</section>';
     } else {
       out += '<section><div><div class="label">' + T('المشاريع', 'Projects') + '</div><h2>' + T('طلبات التواصل اللي بعتها', 'Contact requests you sent') + '</h2></div>';
-      if (!sent || !sent.length) out += '<p class="muted">' + T('مفيش طلبات بعتها. افتح «المشاريع» وابعت طلب تواصل من أي ملف.', 'Nothing sent yet. Open Projects and send a contact request from a profile.') + '</p>';
+      if (!sent || !sent.length) out += '<p class="muted">' + T('لا طلبات أرسلتها. افتح «المشاريع» وأرسل طلب تواصل من أي ملف.', 'Nothing sent yet. Open Projects and send a contact request from a profile.') + '</p>';
       else out += sent.map(function (r) {
         var pj = (projects || []).filter(function (x) { return x.id === r.project_id; })[0];
         return '<div class="panel"><b>' + esc(pj ? pj.name : T('مشروع', 'Project')) + '</b>'
@@ -485,7 +485,7 @@
         + '<div class="row"><a class="link" href="#/account">' + T('روح لملف مشروعي', 'Go to my project profile') + '</a></div></div>';
     }
     if (!projects || !projects.length) {
-      out += '<p class="muted">' + T('مفيش ملفات مشاريع منشورة لسه.', 'No published project profiles yet.') + '</p>';
+      out += '<p class="muted">' + T('لا ملفات مشاريع منشورة بعد.', 'No published project profiles yet.') + '</p>';
       return out;
     }
     out += '<div class="grid">' + projects.map(function (p) {
@@ -496,7 +496,7 @@
         + '<div class="muted">' + T('صاحب المشروع', 'Founder') + ': ' + esc(p.owner_name || '') + '</div></div>'
         + '<p>' + esc(p.summary) + '</p>'
         + '<div class="facts"><div><span>' + T('بيدور على', 'Looking for') + '</span><span>' + esc(p.seeking) + '</span></div></div>'
-        + (mineOwn ? '<p class="muted">' + T('ده ملفك انت.', 'This is your own profile.') + '</p>'
+        + (mineOwn ? '<p class="muted">' + T('هذا ملفك أنت.', 'This is your own profile.') + '</p>'
           : (me.account_type === 'investor'
             ? (open
               ? '<label class="field"><span class="label">' + T('رسالة قصيرة لصاحب المشروع', 'A short message to the founder') + '</span><textarea rows="3" data-ca="req.msg">' + esc(reqMsg) + '</textarea></label>'
@@ -571,7 +571,7 @@
     d.id = 'demo-banner';
     d.setAttribute('role', 'status');
     d.style.cssText = 'position:fixed;inset-inline:0;bottom:0;z-index:9999;background:#0f5132;color:#fff;padding:10px 14px;font:600 13px/1.5 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;text-align:center';
-    d.innerHTML = '<span>' + T('وضع تجريبي: بيانات وهمية، والحساب للقراءة فقط — مفيش إرسال ولا حفظ ولا تعديل.', 'Demo mode: invented data, read-only account - nothing sends, saves or edits.') + '</span>'
+    d.innerHTML = '<span>' + T('وضع تجريبي: بيانات وهمية، والحساب للقراءة فقط — لا إرسال ولا حفظ ولا تعديل.', 'Demo mode: invented data, read-only account - nothing sends, saves or edits.') + '</span>'
       + '<button type="button" data-a="ca-demo-off" style="background:#fff;color:#0f5132;border:0;border-radius:999px;padding:5px 12px;font-weight:700;cursor:pointer">' + T('اخرج من التجربة', 'Leave the demo') + '</button>';
     document.body.appendChild(d);
   }

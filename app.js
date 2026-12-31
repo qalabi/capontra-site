@@ -108,7 +108,7 @@ var QFORM = (function () {
       group('ابدأ', 'من أنت على المنصة؟', chips(D.roles, S.home.role, 'home-role') +
         '<div class="panel"><h3>' + esc(t(info.title)) + '</h3><p>' + esc(t(info.text)) + '</p>' + ol(info.steps.map(t)) + '<a class="btn" href="#/register">' + t('ابدأ التسجيل') + '</a></div>') +
       group('لماذا', 'كل الأطراف في مكان واحد', '<div class="grid">' + [
-        ['حسابات موثقة', 'الهوية والترخيص هيتُراجعوا قبل ظهور الحساب. المراجعة نفسها مش مبنية في النسخة التجريبية.'], ['مشاريع واضحة', 'صفحة لكل مشروع فيها المبلغ والمرحلة والفريق.'],
+        ['حسابات موثقة', 'ستُراجع الهوية والترخيص قبل ظهور الحساب. أما المراجعة نفسها فغير مبنية في النسخة التجريبية.'], ['مشاريع واضحة', 'صفحة لكل مشروع فيها المبلغ والمرحلة والفريق.'],
         ['نقاش منظم', 'منتدى بأقسام، وإشراف بالفلترة والبلاغات.'], ['محادثة بموافقة', 'لا تبدأ المحادثة الخاصة إلا بموافقة الطرفين.']
       ].map(function (c) { return '<div class="panel"><h3>' + t(c[0]) + '</h3><p>' + t(c[1]) + '</p></div>'; }).join('') + '</div>') +
       callout('لا نمسك أموالًا', t('المنصة تجمع الأطراف فقط. أي اتفاق أو تحويل مالي يتم بين الطرفين مباشرة أو عبر جهة مرخصة.'), true);
@@ -134,7 +134,7 @@ var QFORM = (function () {
     if (r.step === 3) body += '<p>المحادثات الخاصة لا تُراقب إلا بموافقة الطرفين صراحة. تُسجل الموافقة بالوقت.</p>' +
       btn(r.agree ? 'وافقت على الشروط' : 'أوافق على الشروط وسياسة الخصوصية', 'reg-agree', { sel: r.agree }) +
       '<div class="row">' + btn('رجوع', 'reg-go', { arg: 2 }) + btn('إنهاء', 'reg-go', { arg: 4, disabled: !r.agree, primary: true }) + '</div>';
-    if (r.step === 4) body += callout('تم استلام الطلب', 'شكرًا ' + esc(r.name) + t('. حسابك (') + roleLabel(r.role) + t(') قيد المراجعة.') + ' ' + t('دي محاكاة: مفيش رقم عضوية ومفيش بيانات اتحفظت. لما المنصة تفتح، هتلاقيها على قائمة الانتظار.')) + btn('ابدأ من جديد', 'reg-reset', { compact: true });
+    if (r.step === 4) body += callout('تم استلام الطلب', 'شكرًا ' + esc(r.name) + t('. حسابك (') + roleLabel(r.role) + t(') قيد المراجعة.') + ' ' + t('هذه محاكاة: لا رقم عضوية ولا بيانات حُفظت. وعند فتح المنصة ستجدها على ما هي.')) + btn('ابدأ من جديد', 'reg-reset', { compact: true });
     return group('التسجيل', r.step > 3 ? 'تم الإرسال' : t('الخطوة ') + r.step + t(' من 3: ') + t(labels[r.step - 1]), body);
   }
 
@@ -181,7 +181,7 @@ var QFORM = (function () {
         '<button type="button" class="' + (has(f.shared, p.id) ? 'on' : '') + '" data-a="f-share" data-arg="' + p.id + '">' + (has(f.shared, p.id) ? 'تمت المشاركة' : 'مشاركة') + '</button>' +
         '<button type="button" class="' + (has(f.saved, p.id) ? 'on' : '') + '" data-a="f-save" data-arg="' + p.id + '">' + (has(f.saved, p.id) ? t('محفوظ ✓') : t('حفظ')) + '</button>' +
         '<button type="button" class="' + (has(f.contact, p.id) ? 'on' : '') + '" data-a="f-contact" data-arg="' + p.id + '"' + (p.demo ? ' disabled title="مثال توضيحي"' : '') + '>' + (has(f.contact, p.id) ? 'تم الطلب' : 'تواصل') + '</button></div>' +
-        (has(f.contact, p.id) ? '<p class="muted">' + (p.demo ? 'ده مثال توضيحي، مفيش جهة فعلية للتواصل.' : 'أُرسل طلب تواصل إلى ' + esc(p.name) + '. تُفتح المحادثة الخاصة بعد موافقة الطرفين على الإشراف.') + '</p>' : '') +
+        (has(f.contact, p.id) ? '<p class="muted">' + (p.demo ? 'هذا مثال توضيحي، ولا توجد جهة فعلية للتواصل.' : 'أُرسل طلب تواصل إلى ' + esc(p.name) + '. تُفتح المحادثة الخاصة بعد موافقة الطرفين على الإشراف.') + '</p>' : '') +
         (openC ? '<div class="comments">' + comments.map(function (c, ci) { return '<div class="comment">' + av(p.demo ? 'عضو' : c.n, true) + '<div class="bubble">' + (p.demo ? '<span class="exmini">' + t('مثال توضيحي') + '</span>' : nameBtn(c.n) + '<span>' + esc(t(c.r)) + '</span>') + '<p>' + esc(t(c.t)) + '</p>' + (p.demo ? '' : rbtn('comment:' + p.id + ':' + ci, 'link')) + '</div></div>'; }).join('') +
           field('اكتب تعليقًا', 'feed.draft.' + p.id, draft) + btn('نشر التعليق', 'f-addc', { arg: p.id, compact: true, disabled: !draft.trim() }) + '</div>' : '') + '</article>';
     }).join('');
@@ -227,10 +227,10 @@ var QFORM = (function () {
     if (!w.t0) w.t0 = Date.now();
     var ready = Date.now() - w.t0 > 4000;
     if (!ready) setTimeout(function () { if (path() === '/waitlist') render(); }, 4200);
-    if (w.status === 'done') return '<section class="card"><h2>' + esc(t('سجّلناك في قائمة الانتظار')) + '</h2><p>' + esc(t('شكرًا لك. هنكتبلك مرة واحدة لما التسجيل يفتح. ده مش شراء، ومفيش أي حاجة شغالة للجمهور لسه، ومفيش فلوس بتتحرك على الموقع.')) + '</p><p class="muted">' + esc(t('لو عايز نشيل بريدك في أي وقت، رد على أي رسالة مننا بكلمة «شيلوا بريدي» وبنشيله.')) + '</p></section>';
+    if (w.status === 'done') return '<section class="card"><h2>' + esc(t('سجّلناك في قائمة الانتظار')) + '</h2><p>' + esc(t('شكرًا لك. سنكتب إليك مرة واحدة عند فتح التسجيل. هذا ليس شراءً، ولا شيء يعمل للجمهور بعد، ولا تُحرَّك أموال على الموقع.')) + '</p><p class="muted">' + esc(t('لو عايز نشيل بريدك في أي وقت، رد على أي رسالة مننا بكلمة «شيلوا بريدي» وبنشيله.')) + '</p></section>';
     return '<section class="card"><h2>' + esc(t('انضم إلى قائمة الانتظار')) + '</h2>' +
-      '<p>' + esc(t('كابنترا فكرة في بدايتها: مكان يلتقي فيه المستثمرين وأصحاب المشاريع. لسه عرض تجريبي، ومش بيتعامل مع أي فلوس. سيب إيميلك ونكتبلك أول ما التسجيل يفتح.')) + '</p>' +
-      '<p class="muted">' + esc(t('الانضمام مش شراء، ومفيش أي حاجة شغالة للجمهور لسه. بنحتفظ بالبريد عشان نكتبلك مرة واحدة، ولو عايز نشيله رد على أي رسالة مننا وبنشيله.')) + '</p>' +
+      '<p>' + esc(t('كابنترا فكرة في بدايتها: مكان يلتقي فيه المستثمرين وأصحاب المشاريع. ما زال عرضًا تجريبيًا، ولا يتعامل مع أي أموال. اترك بريدك ونكتب إليك أول ما يفتح التسجيل.')) + '</p>' +
+      '<p class="muted">' + esc(t('الانضمام ليس شراءً، ولا شيء يعمل للجمهور بعد. نحتفظ بالبريد لنكتب إليك مرة واحدة، وإن أردت إزالته فرد على أي رسالة منا وسنزيله.')) + '</p>' +
       '<label class="field"><span class="label">' + esc(t('بريدك الإلكتروني')) + '</span><input type="text" dir="ltr" inputmode="email" autocomplete="email" data-key="wl.email" value="' + esc(w.email) + '"></label>' +
       '<div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden" aria-hidden="true"><label>' + esc(t('لا تملأ هذا الحقل')) + '<input type="text" tabindex="-1" autocomplete="off" data-key="wl.hp" value="' + esc(w.hp || '') + '"></label></div>' +
       (w.status === 'error' ? '<p class="muted" role="alert">' + esc(t('تعذّر الإرسال. تأكد من البريد وحاول مرة أخرى.')) + '</p>' : '') +
@@ -266,7 +266,7 @@ var QFORM = (function () {
     var list = D.institutions.filter(function (x) { return (S.inst.kind === 'all' || x.kind === S.inst.kind) && (!nq || normAr(x.name + ' ' + x.kind + ' ' + x.place + ' ' + x.about + ' ' + (x.offers || []).join(' ')).indexOf(nq) !== -1); });
     return group('المؤسسات والبنوك', 'قسم للمؤسسات المالية والبنوك', '<p>' + t('بنوك وصناديق ومؤسسات تمويل وضمان تعرض برامجها هنا، وتستقبل طلبات تعارف من شركات موثقة. كل الأسماء والأرقام في هذا العرض أمثلة.') + '</p>') +
       '<section><div class="stats"><div><b>' + D.institutions.length + '</b><span>' + t('مؤسسة في العرض') + '</span></div><div><b>' + (kinds.length - 1) + '</b><span>' + t('نوع مؤسسة') + '</span></div><div><b>0</b><span>' + t('مبلغ يُمسك على الموقع') + '</span></div></div></section>' +
-      group('كيف يعمل', 'من التوثيق إلى الاتفاق', ol(['توثيق المؤسسة والترخيص قبل ظهور الحساب (مخطط للإطلاق، مش مبني في العرض التجريبي).', 'نشر برنامج تمويل أو منتج بشروطه وحدوده.', 'استقبال طلبات من شركات موثقة، ثم إتمام الاتفاق خارج المنصة أو عبر جهة مرخصة.'].map(t))) +
+      group('كيف يعمل', 'من التوثيق إلى الاتفاق', ol(['توثيق المؤسسة والترخيص قبل ظهور الحساب (مخطط للإطلاق، وغير مبني في العرض التجريبي).', 'نشر برنامج تمويل أو منتج بشروطه وحدوده.', 'استقبال طلبات من شركات موثقة، ثم إتمام الاتفاق خارج المنصة أو عبر جهة مرخصة.'].map(t))) +
       group('الدليل', t('المؤسسات في العرض') + ' (' + list.length + ')', field('ابحث بالاسم أو النوع', 'inst.q', S.inst.q || '') + chips(kinds, S.inst.kind, 'i-kind') + (list.length ? '' : callout('لا نتائج', t('غيّر البحث أو النوع.'))) + '<div class="cards">' + list.map(instCard).join('') + '</div>') +
       callout('ما لا نفعله', t('لا نمسك أموالًا ولا نحوّلها، ولا نضمن مؤسسة أو برنامجًا. الشروط من المؤسسة نفسها، ومراجعة الاتفاق مسؤولية الطرفين.'), true) +
       '<section><div class="row"><a class="btn primary" href="#/register">' + t('سجّل مؤسستك') + '</a><a class="btn" href="#/consultants">' + t('قسم المستشارين') + '</a></div><p class="hint">' + t('التسجيل يمر بمراجعة الترخيص، ولا توجد رسوم على الموقع.') + '</p></section>';
@@ -327,7 +327,7 @@ var QFORM = (function () {
     var p = S.proj;
     var head = group('المشاريع', window.CapAuth ? CapAuth.projectsHeading() : '', window.CapAuth ? CapAuth.projectsHtml() : '');
     var demo = p.demo
-      ? '<section><div class="label">' + t('عرض توضيحي') + '</div><div class="callout warn"><b>' + t('بيانات وهمية للعرض فقط') + '</b>' + t('دي ملفات مشاريع أمثلة من النسخة القديمة، بأرقام وهمية. مش حسابات حقيقية ومش عروض تمويل، ومفيش أي رقم عضوية.') + '</div></section>' + demoProjects()
+      ? '<section><div class="label">' + t('عرض توضيحي') + '</div><div class="callout warn"><b>' + t('بيانات وهمية للعرض فقط') + '</b>' + t('هذه ملفات مشاريع أمثلة من النسخة القديمة، بأرقام وهمية. ليست حسابات حقيقية ولا عروض تمويل، ولا يوجد أي رقم عضوية.') + '</div></section>' + demoProjects()
       : '<section><div class="row">' + btn('عرض توضيحي ببيانات وهمية', 'p-demo', { compact: true }) + '</div></section>';
     return head + demo;
   }
@@ -363,9 +363,9 @@ var QFORM = (function () {
       return '<div class="panel"><h3>' + esc(x.name) + '</h3>' +
         facts([[tt('النوع', 'Type'), x.kindLabel], [tt('المكان', 'Place'), x.place], [tt('حجم الشيك', 'Cheque'), money(x.chequeMin) + ' – ' + money(x.chequeMax)], [tt('القطاعات', 'Sectors'), x.sectors.join(' · ')], [tt('المراحل', 'Stages'), x.stages.join(' · ')]]) +
         '<p>' + esc(x.about) + '</p></div>';
-    }).join('') || '<div class="panel"><p>' + esc(tt('مفيش مستثمر مطابق للفلاتر دي. وسّع الفلتر.', 'No investor matches these filters. Widen them.')) + '</p></div>';
+    }).join('') || '<div class="panel"><p>' + esc(tt('لا مستثمر مطابق لهذه الفلاتر. وسّع الفلتر.', 'No investor matches these filters. Widen them.')) + '</p></div>';
     return group(tt('المستثمرون', 'Investors'), tt('فلترة المستثمرين بحجم الشيك والقطاع والمرحلة', 'Filter investors by cheque, sector and stage'),
-      callout(tt('بيانات أمثلة', 'Sample data'), tt('الملفات دي أمثلة للعرض، مش مستثمرين مسجلين، ومفيش رقم هنا عرض تمويل. التعارف بيبدأ من صفحة المشروع.', 'These profiles are display samples, not registered investors, and no figure here is a funding offer. Introductions start from a project page.'), true) +
+      callout(tt('بيانات أمثلة', 'Sample data'), tt('هذه الملفات أمثلة للعرض، وليست مستثمرين مسجلين، ولا يوجد رقم هنا عرض تمويل. التعارف بيبدأ من صفحة المشروع.', 'These profiles are display samples, not registered investors, and no figure here is a funding offer. Introductions start from a project page.'), true) +
       '<div class="row"><div class="label">' + esc(tt('النوع', 'Type')) + '</div>' + chips(kinds, v.kind, 'inv-kind') + '</div>' +
       '<div class="row"><div class="label">' + esc(tt('حجم الشيك', 'Cheque size')) + '</div>' + chips(cheques, v.cheque, 'inv-cheque') + '</div>' +
       '<div class="row"><div class="label">' + esc(tt('القطاع', 'Sector')) + '</div>' + chips(secs, v.sector, 'inv-sector') + '</div>' +
