@@ -101,8 +101,8 @@ var QFORM = (function () {
     var info = D.roleInfo[S.home.role];
     return '' +
       group('جديد', 'قسمان جديدان', '<div class="grid">' +
-        '<div class="panel"><h3>' + t('المؤسسات والبنوك') + '</h3><p>' + t('برامج تمويل وضمان من بنوك وصناديق ومؤسسات تمويل، وطلب تعارف من شركات موثقة.') + '</p><a class="btn" href="#/institutions">' + t('افتح القسم') + '</a></div>' +
-        '<div class="panel"><h3>' + t('المستشارون') + '</h3><p>' + t('مستشارون يقدّمون طلب انضمام بملف وخبرة، والناس تسألهم ويجيبون. الاتفاق على الأجر خارج المنصة.') + '</p><a class="btn" href="#/consultants">' + t('افتح القسم') + '</a></div>' +
+        '<div class="panel"><h3>' + t('المؤسسات والبنوك') + '</h3><p>' + t('برامج تمويل وضمان من بنوك وصناديق ومؤسسات تمويل، وطلب تعارف من شركات موثقة.') + '</p><a class="btn" href="#/waitlist">' + t('افتح القسم') + '</a></div>' +
+        '<div class="panel"><h3>' + t('المستشارون') + '</h3><p>' + t('مستشارون يقدّمون طلب انضمام بملف وخبرة، والناس تسألهم ويجيبون. الاتفاق على الأجر خارج المنصة.') + '</p><a class="btn" href="#/waitlist">' + t('افتح القسم') + '</a></div>' +
         '</div>') +
       (LANG === 'en' ? '' : group('شاهد', 'شرح قصير للمنصة', '<video class="demo" src="' + esc(VID.src) + '" poster="' + esc(VID.poster) + '" muted autoplay loop playsinline controls preload="metadata" aria-label="فيديو يشرح كابنترا"></video><p class="muted">' + t('الفيديو بدون صوت، ومدته أقل من دقيقة.') + '</p>')) +
       group('ابدأ', 'من أنت على المنصة؟', chips(D.roles, S.home.role, 'home-role') +
@@ -269,7 +269,7 @@ var QFORM = (function () {
       group('كيف يعمل', 'من التوثيق إلى الاتفاق', ol(['توثيق المؤسسة والترخيص قبل ظهور الحساب (مخطط للإطلاق، وغير مبني في العرض التجريبي).', 'نشر برنامج تمويل أو منتج بشروطه وحدوده.', 'استقبال طلبات من شركات موثقة، ثم إتمام الاتفاق خارج المنصة أو عبر جهة مرخصة.'].map(t))) +
       group('الدليل', t('المؤسسات في العرض') + ' (' + list.length + ')', field('ابحث بالاسم أو النوع', 'inst.q', S.inst.q || '') + chips(kinds, S.inst.kind, 'i-kind') + (list.length ? '' : callout('لا نتائج', t('غيّر البحث أو النوع.'))) + '<div class="cards">' + list.map(instCard).join('') + '</div>') +
       callout('ما لا نفعله', t('لا نمسك أموالًا ولا نحوّلها، ولا نضمن مؤسسة أو برنامجًا. الشروط من المؤسسة نفسها، ومراجعة الاتفاق مسؤولية الطرفين.'), true) +
-      '<section><div class="row"><a class="btn primary" href="#/register">' + t('سجّل مؤسستك') + '</a><a class="btn" href="#/consultants">' + t('قسم المستشارين') + '</a></div><p class="hint">' + t('التسجيل يمر بمراجعة الترخيص، ولا توجد رسوم على الموقع.') + '</p></section>';
+      '<section><div class="row"><a class="btn primary" href="#/register">' + t('سجّل مؤسستك') + '</a><a class="btn" href="#/waitlist">' + t('قسم المستشارين') + '</a></div><p class="hint">' + t('التسجيل يمر بمراجعة الترخيص، ولا توجد رسوم على الموقع.') + '</p></section>';
   }
 
   function consOf(name) {
@@ -405,7 +405,8 @@ var QFORM = (function () {
     var p = path();
     var st = S.reg.step > 3 ? 'قيد المراجعة' : 'غير موثق';
     var sample = !(S.reg.submitted || S.reg.step > 1 || String(S.reg.name || '').trim());
-    document.getElementById('acct').innerHTML = window.CapAuth ? CapAuth.acct() : '';
+    /* قائمة انتظار فقط: لا دخول ولا حساب تجريبي على الصفحة */
+    document.getElementById('acct').innerHTML = '';
     nav.innerHTML = routes.map(function (r) { return '<a href="#' + r[0] + '"' + (r[0] === p ? ' class="on" aria-current="page"' : '') + '>' + esc(t(r[1])) + '</a>'; }).join('');
     var focus = document.activeElement && document.activeElement.getAttribute && document.activeElement.getAttribute('data-key');
     var pos = focus ? document.activeElement.selectionStart : null;
