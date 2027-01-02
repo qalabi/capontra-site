@@ -238,7 +238,7 @@
     var email = (form.email || '').trim(), pass = form.pass || '', name = (form.name || '').trim();
     if (!email || pass.length < 6) { msg = T('اكتب بريد وكلمة سر ٦ حروف على الأقل', 'Enter an email and a password of 6 characters or more'); msgBad = true; return; }
     if (name.length < 2) { msg = T('اكتب اسمك أو اسم المشروع', 'Enter your name or the project name'); msgBad = true; return; }
-    busy = true; msg = T('بيعمل الحساب…', 'Creating the account…'); msgBad = false; rerender();
+    busy = true; msg = T('جارٍ إنشاء الحساب…', 'Creating the account…'); msgBad = false; rerender();
     authReq('signup', { email: email, password: pass })
       .then(function (j) { adopt(j, email); return appGate().then(function () { return createProfile(form.type); }); })
       .then(function () { return loadAll(); })
@@ -325,7 +325,7 @@
       }])
     }).then(function () {
       busy = false; reqFor = ''; reqMsg = '';
-      msg = T('اتبعت طلب التواصل. صاحب المشروع هو اللي يرد.', 'Contact request sent. The founder replies.'); msgBad = false;
+      msg = T('أُرسل طلب التواصل. وصاحب المشروع هو من يرد.', 'Contact request sent. The founder replies.'); msgBad = false;
       return loadSent();
     }).then(rerender).catch(function (e) {
       busy = false; msg = e.message; msgBad = true; rerender();
@@ -406,7 +406,7 @@
       }).join('') + '</div>'
       + '<label class="field"><span class="label">' + T('الدولة أو السوق', 'Country or market') + '</span><input type="text" data-ca="p.country" value="' + esc(draft.country) + '"></label>'
       + '<label class="field"><span class="label">' + T('ملخص المشروع (٢٠ حرف على الأقل، من غير أرقام مالية)', 'Project summary (20 characters or more, no financial figures)') + '</span><textarea rows="4" data-ca="p.summary">' + esc(draft.summary) + '</textarea></label>'
-      + '<label class="field"><span class="label">' + T('اللي بتدور عليه (شريك، خبرة، عميل أول، مستشار)', 'What you are looking for (partner, expertise, first customer, adviser)') + '</span><textarea rows="3" data-ca="p.seeking">' + esc(draft.seeking) + '</textarea></label>'
+      + '<label class="field"><span class="label">' + T('ما تبحث عنه (شريك، خبرة، عميل أول، مستشار)', 'What you are looking for (partner, expertise, first customer, adviser)') + '</span><textarea rows="3" data-ca="p.seeking">' + esc(draft.seeking) + '</textarea></label>'
       + '<div class="row"><button type="button" class="primary" data-a="ca-save"' + (busy ? ' disabled' : '') + '>' + T('احفظ الملف', 'Save profile') + '</button>'
       + '<button type="button" data-a="ca-cancel">' + T('إلغاء', 'Cancel') + '</button></div>'
       + msgHtml();
@@ -450,7 +450,7 @@
       }).join('');
       out += '</section>';
     } else {
-      out += '<section><div><div class="label">' + T('المشاريع', 'Projects') + '</div><h2>' + T('طلبات التواصل اللي بعتها', 'Contact requests you sent') + '</h2></div>';
+      out += '<section><div><div class="label">' + T('المشاريع', 'Projects') + '</div><h2>' + T('طلبات التواصل التي أرسلتها', 'Contact requests you sent') + '</h2></div>';
       if (!sent || !sent.length) out += '<p class="muted">' + T('لا طلبات أرسلتها. افتح «المشاريع» وأرسل طلب تواصل من أي ملف.', 'Nothing sent yet. Open Projects and send a contact request from a profile.') + '</p>';
       else out += sent.map(function (r) {
         var pj = (projects || []).filter(function (x) { return x.id === r.project_id; })[0];
@@ -473,7 +473,7 @@
   function projectsHtml() {
     var out = '';
     if (!s) {
-      out += '<div class="panel"><b>' + T('ملفات المشاريع بتظهر للحسابات', 'Project profiles are for accounts') + '</b>'
+      out += '<div class="panel"><b>' + T('ملفات المشاريع تظهر للحسابات', 'Project profiles are for accounts') + '</b>'
         + '<p class="muted">' + T('صاحب المشروع يعمل ملفه، والمستثمر يشوفه ويبعت طلب تواصل. التسجيل بالبريد وكلمة السر.', 'A founder creates a profile; an investor reads it and sends a contact request. Sign-up is email and password.') + '</p>'
         + '<div class="row"><a class="link" href="#/register">' + T('دخول أو حساب جديد', 'Sign in or create an account') + '</a></div></div>';
       return out;
@@ -481,7 +481,7 @@
     if (!me) return '<p class="muted">' + T('بنقرأ حسابك…', 'Reading your account…') + '</p>';
     if (me.account_type === 'founder') {
       out += '<div class="panel"><b>' + T('انت داخل كصاحب مشروع', 'You are signed in as a founder') + '</b>'
-        + '<p class="muted">' + T('ملف مشروعك بيتعمل من «حسابي»، وهو اللي المستثمرين بيشوفوه هنا.', 'Your project profile is created in My account, and it is what investors see here.') + '</p>'
+        + '<p class="muted">' + T('ملف مشروعك يُنشأ من «حسابي»، وهو الذي يراه المستثمرون هنا.', 'Your project profile is created in My account, and it is what investors see here.') + '</p>'
         + '<div class="row"><a class="link" href="#/account">' + T('روح لملف مشروعي', 'Go to my project profile') + '</a></div></div>';
     }
     if (!projects || !projects.length) {

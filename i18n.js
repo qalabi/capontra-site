@@ -658,12 +658,12 @@ window.I18N_EN = {
 /* Batch 2: the 12-problems section (home page). Added 2026-12-23. */
 Object.assign(window.I18N_EN, {
  "ما الذي يتعبهم فعلًا: ١٢ مشكلة حقيقية بمصادرها": "What actually hurts them: 12 real problems, with sources",
- "جمعنا المشاكل اللي بتقابل المستثمر وأصحاب المشاريع والمستشارين والبنوك، وكل مشكلة معاها مصدرها. وبنقول لكل واحدة: ما نفعله فيها، وما لا نعد به.": "We collected the problems investors, founders, consultants and banks run into, each with its source. For every one we say what we do about it, and what we do not promise.",
+ "جمعنا المشاكل التي تقابل المستثمر وأصحاب المشاريع والمستشارين والبنوك، وكل مشكلة معاها مصدرها. وبنقول لكل واحدة: ما نفعله فيها، وما لا نعد به.": "We collected the problems investors, founders, consultants and banks run into, each with its source. For every one we say what we do about it, and what we do not promise.",
  "المستثمرون": "Investors",
  "ما الذي يتعبهم فعلًا": "What actually hurts them",
  "1. قلة المشاريع الجيدة، وصعوبة الوصول إليها": "1. Too few good projects, and hard to reach them",
  "تقرير عن الملاك المستثمرين في الأسواق الناشئة يذكر ضعف تدفق الصفقات وتكلفة الاستثمار العالية وفجوات المعرفة. المصدر يغطي الأسواق الناشئة في أفريقيا وآسيا وأمريكا اللاتينية، وهذا أقرب ما وجدته لمصدر عالمي في هذا الموضوع.": "A report on angel investing in emerging markets cites weak deal flow, high investing costs and knowledge gaps. The source covers emerging markets in Africa, Asia and Latin America; it is the closest thing I found to a global source on this.",
- "اللي بنعمله:": "What we do:",
+ "ما نفعله:": "What we do:",
  "مكان واحد فيه مشاريع بصفحة واضحة (المبلغ، الاستخدام، الفريق) وحسابات موثقة.": "One place with projects that have a clear page (amount, use of funds, team) and verified accounts.",
  "ما لا نعد به:": "What we do not promise:",
  "لا نضمن جودة أي مشروع ولا نعد بعدد معين من المشاريع.": "We do not guarantee the quality of any project, and we do not promise a set number of projects.",
